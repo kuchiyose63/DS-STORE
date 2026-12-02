@@ -3,12 +3,13 @@
     "name": "DS STORE",
     "tagline": "Online Shop Kopi Pilihan & Kebutuhan Harian",
     "whatsapp": "6285881613647",
-    "address": "Jl. Cipadu Raya / Petukangan Selatan (Ambil di Toko)",
-    "deliveryZones": [
-      { "id": "dekat", "label": "Area Dekat (0 - 3 km)", "fee": 5000 },
-      { "id": "sedang", "label": "Area Sedang (3 - 7 km)", "fee": 10000 },
-      { "id": "jauh", "label": "Area Jauh (> 7 km)", "fee": 25000 }
-    ]
+    "address": "Jl. H Daiman No.43 (Mozarella Ds)/ Kreo Selatan (Ambil di Toko)",
+    "storeLat": -6.2458,
+    "storeLng": 106.7375,
+    "minDeliveryOrder": 30000,
+    "shippingRatePerKm": 2500,
+    "minShippingFee": 5000,
+    "maxDeliveryKm": 15
   },
   "queue": {
     "currentServing": "-",
@@ -23,7 +24,12 @@
       "price": 28000,
       "unit": "pouch",
       "stock": 15,
-      "variants": ["Biji Utuh (Roasted)", "Giling Halus", "Giling Sedang", "Giling Kasar"],
+      "variants": [
+        { "name": "Biji Utuh (Roasted)", "price": 28000 },
+        { "name": "Giling Kasar", "price": 29000 },
+        { "name": "Giling Sedang", "price": 29000 },
+        { "name": "Giling Halus", "price": 30000 }
+      ],
       "image": "images/kopi-robusta-250.jpg",
       "description": "Sangrai medium-dark, aroma kuat dan body tebal."
     },
@@ -34,7 +40,12 @@
       "price": 45000,
       "unit": "pouch",
       "stock": 10,
-      "variants": ["Biji Utuh (Roasted)", "Giling Halus", "Giling Sedang", "Giling Kasar"],
+      "variants": [
+        { "name": "Biji Utuh (Roasted)", "price": 45000 },
+        { "name": "Giling Kasar", "price": 46000 },
+        { "name": "Giling Sedang", "price": 46000 },
+        { "name": "Giling Halus", "price": 47000 }
+      ],
       "image": "images/kopi-arabika-250.jpg",
       "description": "Single origin Aceh Gayo, wangi floral & keasaman seimbang."
     },
@@ -45,7 +56,9 @@
       "price": 17500,
       "unit": "pouch",
       "stock": 20,
-      "variants": ["Pouch 1 Liter"],
+      "variants": [
+        { "name": "Pouch 1 Liter", "price": 17500 }
+      ],
       "image": "images/minyak-1l.jpg",
       "description": "Minyak goreng kelapa sawit jernih berkualitas."
     }
