@@ -14,14 +14,14 @@
   "queue": {
     "currentServing": "#A01",
     "waitingCount": 1,
-    "updatedAt": "02\/12 16:50"
+    "updatedAt": "02\/12 16:51"
   },
   "orders": {
     "DS-8550": {
       "status": "ANTREAN",
       "queue": "#A01",
       "note": "Pesanan masuk antrean toko dan sedang menunggu giliran.",
-      "updatedAt": "02\/12 16:50"
+      "updatedAt": "02\/12 16:51"
     }
   },
   "products": [
