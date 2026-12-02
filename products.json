@@ -21,9 +21,9 @@
   },
   "orders": {
     "DS-5061": {
-      "status": "MENUNGGU BAYAR",
+      "status": "SIAP DIANTAR",
       "queue": "#A01",
-      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
+      "note": "Pesanan #A01 sedang dalam perjalanan diantar kurir.",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 22:37"
     },
@@ -62,7 +62,7 @@
       "category": "Kopi",
       "price": 28000,
       "unit": "pouch",
-      "stock": 15,
+      "stock": 11,
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
