@@ -14,14 +14,14 @@
   "queue": {
     "currentServing": "-",
     "waitingCount": 0,
-    "updatedAt": "02\/12 17:48"
+    "updatedAt": "02\/12 18:17"
   },
   "orders": {
     "DS-2217": {
       "status": "BATAL",
       "queue": "#A01",
       "note": "Pesanan dibatalkan. Hubungi admin via WhatsApp jika ada pertanyaan.",
-      "updatedAt": "02\/12 17:48"
+      "updatedAt": "02\/12 18:17"
     }
   },
   "products": [
@@ -87,7 +87,7 @@
       "category": "Sembako",
       "price": 17500,
       "unit": "pouch",
-      "stock": 20,
+      "stock": 21,
       "variants": [
         {
           "name": "Pouch 1 Liter",
