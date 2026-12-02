@@ -1,14 +1,19 @@
 {
   "store": {
     "name": "DS STORE",
-    "tagline": "Kopi Pilihan & Kebutuhan Harian",
+    "tagline": "Online Shop Kopi Pilihan & Kebutuhan Harian",
     "whatsapp": "6285881613647",
-    "address": "Jl. H Daiman No.43 / Kreo Selatan (Ambil di Toko)",
+    "address": "Jl. Cipadu Raya / Petukangan Selatan (Ambil di Toko)",
     "deliveryZones": [
       { "id": "dekat", "label": "Area Dekat (0 - 3 km)", "fee": 5000 },
       { "id": "sedang", "label": "Area Sedang (3 - 7 km)", "fee": 10000 },
-      { "id": "jauh", "label": "Area Jauh (> 7 km)", "fee": 15000 }
+      { "id": "jauh", "label": "Area Jauh (> 7 km)", "fee": 25000 }
     ]
+  },
+  "queue": {
+    "currentServing": "-",
+    "waitingCount": 0,
+    "updatedAt": "-"
   },
   "products": [
     {
@@ -31,7 +36,7 @@
       "stock": 10,
       "variants": ["Biji Utuh (Roasted)", "Giling Halus", "Giling Sedang", "Giling Kasar"],
       "image": "images/kopi-arabika-250.jpg",
-      "description": "Single origin Aceh Gayo, karakter wangi floral & keasaman seimbang."
+      "description": "Single origin Aceh Gayo, wangi floral & keasaman seimbang."
     },
     {
       "code": "MNYK-1L",
