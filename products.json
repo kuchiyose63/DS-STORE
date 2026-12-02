@@ -16,23 +16,23 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "#A02",
+    "waitingCount": 1
   },
   "orders": {
+    "DS-5286": {
+      "status": "MENUNGGU BAYAR",
+      "queue": "#A02",
+      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
+      "cancelReason": "",
+      "updatedAt": "02\/12\/2026 22:40"
+    },
     "DS-5061": {
       "status": "LUNAS",
       "queue": "#A01",
       "note": "Pesanan #A01 telah selesai & lunas. Terima kasih telah berbelanja!",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 22:37"
-    },
-    "DS-5286": {
-      "status": "MENUNGGU BAYAR",
-      "queue": "#A02",
-      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
-      "cancelReason": "",
-      "updatedAt": "02\/12\/2026 22:06"
     },
     "DS-6741": {
       "status": "MENUNGGU BAYAR",
