@@ -17,22 +17,22 @@
   },
   "queue": {
     "currentServing": "#A01",
-    "waitingCount": 1
+    "waitingCount": 2
   },
   "orders": {
+    "DS-5286": {
+      "status": "MENUNGGU BAYAR",
+      "queue": "#A02",
+      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
+      "cancelReason": "",
+      "updatedAt": "02\/12\/2026 22:06"
+    },
     "DS-6741": {
       "status": "MENUNGGU BAYAR",
       "queue": "#A01",
       "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 21:17"
-    },
-    "DS-5286": {
-      "status": "BATAL",
-      "queue": "#A03",
-      "note": "Pesanan #A03 dibatalkan oleh admin.",
-      "cancelReason": "Stok produk habis",
-      "updatedAt": "02\/12\/2026 20:56"
     },
     "DS-7804": {
       "status": "LUNAS",
