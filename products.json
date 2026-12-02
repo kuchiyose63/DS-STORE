@@ -12,16 +12,22 @@
     "maxDeliveryKm": 15
   },
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0,
-    "updatedAt": "02\/12 16:52"
+    "currentServing": "#A01",
+    "waitingCount": 1,
+    "updatedAt": "02\/12 17:46"
   },
   "orders": {
+    "DS-2217": {
+      "status": "ANTREAN",
+      "queue": "#A01",
+      "note": "Pesanan masuk antrean toko dan sedang menunggu giliran.",
+      "updatedAt": "02\/12 17:46"
+    },
     "DS-8550": {
       "status": "BATAL",
       "queue": "#A01",
       "note": "Pesanan dibatalkan. Hubungi admin via WhatsApp jika ada pertanyaan.",
-      "updatedAt": "02\/12 16:52"
+      "updatedAt": "02\/12 17:46"
     }
   },
   "products": [
