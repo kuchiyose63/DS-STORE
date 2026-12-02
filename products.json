@@ -16,14 +16,14 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "#A02",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-7804": {
-      "status": "MENUNGGU BAYAR",
+      "status": "LUNAS",
       "queue": "#A02",
-      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
+      "note": "Pesanan #A02 telah selesai & lunas. Terima kasih telah berbelanja!",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 20:40"
     },
@@ -41,7 +41,7 @@
       "category": "Kopi",
       "price": 28000,
       "unit": "pouch",
-      "stock": 15,
+      "stock": 0,
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
