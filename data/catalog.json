@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 00:31:04",
+  "updatedAt": "2026-12-03 00:34:14",
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -29,23 +29,23 @@
         {
           "name": "Biji Utuh (Roasted)",
           "price": 28000,
-          "stock": -1
+          "stock": 5
         },
         {
           "name": "Giling Kasar (French Press)",
           "price": 29000,
-          "stock": -1
+          "stock": 4
         },
         {
           "name": "Giling Halus (Tubruk\/Espresso)",
           "price": 30000,
-          "stock": -1
+          "stock": 6
         }
       ],
-      "image": "",
+      "image": "images\/kopi-r250_52354.jpg",
       "description": "Sangrai medium-dark, aroma kuat dan body tebal.",
       "originalPrice": 34000,
-      "isPreOrder": false,
+      "isPreOrder": true,
       "preOrderNote": ""
     }
   ]
