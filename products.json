@@ -12,16 +12,16 @@
     "maxDeliveryKm": 15
   },
   "queue": {
-    "currentServing": "#A01",
-    "waitingCount": 1,
-    "updatedAt": "02\/12 17:47"
+    "currentServing": "-",
+    "waitingCount": 0,
+    "updatedAt": "02\/12 17:48"
   },
   "orders": {
     "DS-2217": {
-      "status": "DIPROSES",
+      "status": "BATAL",
       "queue": "#A01",
-      "note": "Pesanan Anda sedang disiapkan oleh admin.",
-      "updatedAt": "02\/12 17:47"
+      "note": "Pesanan dibatalkan. Hubungi admin via WhatsApp jika ada pertanyaan.",
+      "updatedAt": "02\/12 17:48"
     }
   },
   "products": [
