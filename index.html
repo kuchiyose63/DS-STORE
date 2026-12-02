@@ -12,6 +12,7 @@
       --accent: #16a34a;
       --accent-dark: #15803d;
       --blue: #2563eb;
+      --purple: #6d28d9;
       --warn: #d97706;
       --danger: #dc2626;
       --text: #1e293b;
@@ -41,13 +42,27 @@
       border: 1px solid #bfdbfe;
       border-radius: 12px;
       padding: 10px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.82rem;
     }
     .queue-banner strong { color: #1d4ed8; }
+
+    /* Banner Kurir Offline */
+    .courier-banner {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
 
     /* Kartu Status Order Aktif */
     .order-tracker {
@@ -85,6 +100,16 @@
 
     .tracker-msg { font-size: 0.84rem; line-height: 1.45; margin-bottom: 10px; }
     .tracker-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+    .cancel-reason-box {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
@@ -98,6 +123,7 @@
     }
     button:active { opacity: 0.8; }
     .btn-primary { background: var(--accent); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-dark { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
@@ -146,8 +172,9 @@
     }
     .product-img-wrap {
       width: 100%;
-      height: 180px;
-      background: #e2e8f0;
+      height: 190px;
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -158,7 +185,35 @@
     .product-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+    }
+    .badge-stack-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .promo-pill {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 2px 4px rgba(220,38,38,0.25);
+    }
+    .po-pill {
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 4px rgba(109,40,217,0.25);
     }
     .stock-pill {
       position: absolute;
@@ -176,8 +231,28 @@
     .product-body { padding: 13px; flex: 1; display: flex; flex-direction: column; }
     .product-cat { font-size: 0.72rem; color: var(--blue); font-weight: 700; text-transform: uppercase; }
     .product-title { font-size: 1rem; font-weight: 700; margin: 3px 0; }
-    .product-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
-    .product-price { font-size: 1rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 10px; }
+    .product-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; flex: 1; }
+    .po-info-line {
+      font-size: 0.75rem;
+      color: var(--purple);
+      font-weight: 700;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 7px;
+      padding: 4px 8px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .price-block { margin-bottom: 10px; }
+    .price-strike {
+      color: var(--danger);
+      text-decoration: line-through;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 1px;
+    }
+    .product-price { font-size: 1.02rem; font-weight: 800; color: var(--accent-dark); }
 
     /* Modal Checkout */
     .modal-backdrop {
@@ -210,6 +285,27 @@
       border-radius: 8px;
       font-size: 0.88rem;
     }
+    .payment-guide-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #14532d;
+      display: none;
+    }
+    .payment-guide-box img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      display: block;
+      margin: 8px auto;
+      padding: 4px;
+    }
     .summary-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -237,6 +333,9 @@
     <div>Dalam Antrean: <strong id="queueWaiting">0</strong></div>
   </div>
 
+  <!-- Banner Status Kurir Offline -->
+  <div id="courierOfflineBanner" class="courier-banner"></div>
+
   <!-- Kartu Status Order Aktif -->
   <div id="trackerContainer"></div>
 
@@ -263,6 +362,7 @@
 <div id="checkoutModal" class="modal-backdrop">
   <div class="modal">
     <h2 id="modalProductTitle">Pesan Produk</h2>
+    <div id="modalPoNotice" class="po-info-line" style="display:none; width:100%;"></div>
 
     <div class="field">
       <label>Pilih Varian</label>
@@ -280,6 +380,7 @@
         <option value="Ambil di Toko">Ambil di Toko</option>
         <option value="Antar Kurir Toko">Antar Kurir Toko</option>
       </select>
+      <div id="courierModalWarning" class="warn-text" style="display:none;"></div>
       <div id="minOrderWarning" class="warn-text" style="display:none;"></div>
     </div>
 
@@ -296,10 +397,11 @@
 
     <div class="field">
       <label>Metode Pembayaran</label>
-      <select id="modalPayment">
+      <select id="modalPayment" onchange="onPaymentMethodChange()">
         <option value="Tunai / COD">Tunai / COD</option>
         <option value="Transfer Bank / QRIS">Transfer Bank / QRIS</option>
       </select>
+      <div id="paymentInfoBox" class="payment-guide-box"></div>
     </div>
 
     <div class="field">
@@ -336,7 +438,11 @@
       minDeliveryOrder: 30000,
       shippingRatePerKm: 2500,
       minShippingFee: 5000,
-      maxDeliveryKm: 15
+      maxDeliveryKm: 15,
+      courierOnline: true,
+      courierOfflineMsg: "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya",
+      bankInfo: "",
+      qrisImage: ""
     },
     queue: { currentServing: "-", waitingCount: 0 },
     orders: {},
@@ -357,25 +463,38 @@
     return String(id || "").replace(/^#/, "").trim().toUpperCase();
   }
 
-  // Ambil langsung lewat GitHub REST API (0-detik cache CDN) dengan fallback ke raw & lokal
+  function isCourierAvailable() {
+    return storeData.store?.courierOnline !== false;
+  }
+
+  function getCourierOfflineMessage() {
+    return (storeData.store?.courierOfflineMsg || "").trim() ||
+      "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya";
+  }
+
+  // Hitung total stok produk: menjumlahkan stok per varian jika tersedia, atau pakai stok induk
+  function getProductEffectiveStock(p) {
+    if (Array.isArray(p.variants) && p.variants.length > 0) {
+      const trackedVariants = p.variants.filter(v => typeof v.stock === "number" && v.stock >= 0);
+      if (trackedVariants.length > 0) {
+        return trackedVariants.reduce((sum, v) => sum + Number(v.stock || 0), 0);
+      }
+    }
+    return Number(p.stock || 0);
+  }
+
   async function fetchLatestStoreData() {
     try {
       const apiRes = await fetch(API_JSON_URL, {
-        headers: {
-          "Accept": "application/vnd.github.raw+json"
-        },
+        headers: { "Accept": "application/vnd.github.raw+json" },
         cache: "no-store"
       });
-      if (apiRes.ok) {
-        return await apiRes.json();
-      }
+      if (apiRes.ok) return await apiRes.json();
     } catch (e) {}
 
     try {
       const rawRes = await fetch(RAW_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (rawRes.ok) {
-        return await rawRes.json();
-      }
+      if (rawRes.ok) return await rawRes.json();
     } catch (e) {}
 
     const fallback = await fetch("./products.json?t=" + Date.now(), { cache: "no-store" });
@@ -401,6 +520,14 @@
       document.getElementById("storeTagline").textContent = storeData.store?.tagline || "";
       document.getElementById("queueServing").textContent = storeData.queue?.currentServing || "-";
       document.getElementById("queueWaiting").textContent = storeData.queue?.waitingCount ?? 0;
+
+      const courierBanner = document.getElementById("courierOfflineBanner");
+      if (!isCourierAvailable()) {
+        courierBanner.style.display = "block";
+        courierBanner.textContent = "🛵 " + getCourierOfflineMessage();
+      } else {
+        courierBanner.style.display = "none";
+      }
 
       populateCategories();
       renderProducts();
@@ -440,8 +567,10 @@
     }
 
     grid.innerHTML = list.map(p => {
-      const stock = Number(p.stock || 0);
-      const isOut = stock <= 0;
+      const effectiveStock = getProductEffectiveStock(p);
+      const isPo = Boolean(p.isPreOrder);
+      const isOut = !isPo && effectiveStock <= 0;
+
       const imgUrl = p.image
         ? `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${p.image.replace(/^\//, "")}`
         : "";
@@ -453,23 +582,41 @@
       const maxP = Math.max(...prices);
       const priceText = minP === maxP ? formatRupiah(minP) : `${formatRupiah(minP)} - ${formatRupiah(maxP)}`;
 
+      const origPrice = Number(p.originalPrice || 0);
+      const hasPromo = origPrice > minP;
+
+      const stockBadgeText = isPo
+        ? (effectiveStock > 0 ? `PO • Ready: ${effectiveStock}` : "PRE-ORDER")
+        : (isOut ? "Stok Habis" : `Stok: ${effectiveStock} ${p.unit || "pcs"}`);
+
+      const btnClass = isOut ? "btn-outline" : (isPo ? "btn-purple" : "btn-primary");
+      const btnLabel = isOut ? "Stok Habis" : (isPo ? "⏳ Pesan Pre-Order" : "🛒 Pesan Sekarang");
+
       return `
         <div class="product-card">
           <div class="product-img-wrap">
             ${imgUrl
               ? `<img src="${imgUrl}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span>Tidak ada foto</span>');" />`
               : `<span>Tidak ada foto</span>`}
+            <div class="badge-stack-left">
+              ${hasPromo ? `<span class="promo-pill">PROMO</span>` : ""}
+              ${isPo ? `<span class="po-pill">PRE-ORDER</span>` : ""}
+            </div>
             <span class="stock-pill ${isOut ? "stock-empty" : ""}">
-              ${isOut ? "Stok Habis" : `Stok: ${stock} ${p.unit || "pcs"}`}
+              ${stockBadgeText}
             </span>
           </div>
           <div class="product-body">
             <div class="product-cat">${p.category || "Umum"}</div>
             <div class="product-title">${p.name}</div>
             <div class="product-desc">${p.description || ""}</div>
-            <div class="product-price">${priceText}</div>
-            <button class="${isOut ? "btn-outline" : "btn-primary"}" ${isOut ? "disabled" : ""} onclick="openCheckout('${p.code}')">
-              ${isOut ? "Stok Habis" : "🛒 Pesan Sekarang"}
+            ${isPo ? `<div class="po-info-line">⏳ Pre-Order${p.preOrderNote ? ` • ${p.preOrderNote}` : ""}</div>` : ""}
+            <div class="price-block">
+              ${hasPromo ? `<span class="price-strike">${formatRupiah(origPrice)}</span>` : ""}
+              <div class="product-price">${priceText}</div>
+            </div>
+            <button class="${btnClass}" ${isOut ? "disabled" : ""} onclick="openCheckout('${p.code}')">
+              ${btnLabel}
             </button>
           </div>
         </div>
@@ -485,27 +632,65 @@
     buyerLng = null;
     calculatedShipping = 0;
 
+    const isPo = Boolean(selectedProduct.isPreOrder);
     document.getElementById("modalProductTitle").textContent = selectedProduct.name;
     document.getElementById("modalUnitLabel").textContent = selectedProduct.unit || "pcs";
 
-    const qtyInput = document.getElementById("modalQty");
-    qtyInput.value = 1;
-    qtyInput.max = Number(selectedProduct.stock || 1);
+    const poNotice = document.getElementById("modalPoNotice");
+    if (isPo) {
+      poNotice.style.display = "block";
+      poNotice.textContent = `⏳ Produk Pre-Order${selectedProduct.preOrderNote ? ` (${selectedProduct.preOrderNote})` : ""}`;
+    } else {
+      poNotice.style.display = "none";
+    }
 
     const varSelect = document.getElementById("modalVariant");
     const variants = (selectedProduct.variants && selectedProduct.variants.length)
       ? selectedProduct.variants
-      : [{ name: "Standar", price: selectedProduct.price }];
+      : [{ name: "Standar", price: selectedProduct.price, stock: selectedProduct.stock }];
 
-    varSelect.innerHTML = variants.map((v, idx) =>
-      `<option value="${idx}" data-price="${v.price}" data-name="${v.name}">${v.name} - ${formatRupiah(v.price)}</option>`
-    ).join("");
+    varSelect.innerHTML = variants.map((v, idx) => {
+      const hasVarStock = typeof v.stock === "number" && v.stock >= 0;
+      const vStock = hasVarStock ? Number(v.stock) : getProductEffectiveStock(selectedProduct);
+      const varOut = !isPo && vStock <= 0;
+      const stockLabel = isPo ? "" : (hasVarStock ? (varOut ? " (Habis)" : ` (Sisa ${vStock})`) : "");
+      return `<option value="${idx}" data-price="${v.price}" data-name="${v.name}" data-stock="${vStock}" ${varOut ? "disabled" : ""}>${v.name} - ${formatRupiah(v.price)}${stockLabel}</option>`;
+    }).join("");
 
-    document.getElementById("modalShipping").value = "Ambil di Toko";
+    // Pilih otomatis varian pertama yang tidak habis
+    const firstValidIdx = Array.from(varSelect.options).findIndex(o => !o.disabled);
+    if (firstValidIdx >= 0) varSelect.selectedIndex = firstValidIdx;
+
+    document.getElementById("modalQty").value = 1;
+
+    // Atur opsi pengiriman berdasarkan status Kurir ON/OFF
+    const shipSelect = document.getElementById("modalShipping");
+    const deliveryOpt = shipSelect.querySelector('option[value="Antar Kurir Toko"]');
+    const courierWarn = document.getElementById("courierModalWarning");
+
+    shipSelect.value = "Ambil di Toko";
     document.getElementById("deliveryFields").style.display = "none";
+
+    if (!isCourierAvailable()) {
+      if (deliveryOpt) {
+        deliveryOpt.disabled = true;
+        deliveryOpt.textContent = "Antar Kurir Toko (Sedang Offline)";
+      }
+      courierWarn.style.display = "block";
+      courierWarn.textContent = "🛵 " + getCourierOfflineMessage();
+    } else {
+      if (deliveryOpt) {
+        deliveryOpt.disabled = false;
+        deliveryOpt.textContent = "Antar Kurir Toko";
+      }
+      courierWarn.style.display = "none";
+    }
+
     document.getElementById("modalAddress").value = "";
     document.getElementById("modalNotes").value = "";
     document.getElementById("gpsStatusText").textContent = "";
+    document.getElementById("modalPayment").value = "Tunai / COD";
+    onPaymentMethodChange();
 
     recalculateCheckout();
     document.getElementById("checkoutModal").classList.add("open");
@@ -524,6 +709,51 @@
       calculatedShipping = Number(storeData.store?.minShippingFee || 5000);
     }
     recalculateCheckout();
+  }
+
+  function onPaymentMethodChange() {
+    const method = document.getElementById("modalPayment").value;
+    const box = document.getElementById("paymentInfoBox");
+    if (method !== "Transfer Bank / QRIS") {
+      box.style.display = "none";
+      return;
+    }
+
+    const bankInfo = (storeData.store?.bankInfo || "").trim();
+    const qrisPath = (storeData.store?.qrisImage || "").trim().replace(/^\//, "");
+    const qrisUrl = qrisPath
+      ? `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${qrisPath}`
+      : "";
+
+    let html = `<strong>💳 Info Pembayaran Non-Tunai:</strong><br/>`;
+    if (qrisUrl) {
+      html += `<img src="${qrisUrl}" alt="QRIS Toko" onerror="this.style.display='none'" />`;
+      html += `<div style="text-align:center; margin-bottom:6px;"><a href="${qrisUrl}" target="_blank" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">🔍 Perbesar / Simpan QRIS</a></div>`;
+    }
+    if (bankInfo) {
+      html += `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:7px; padding:7px 9px; margin-top:4px; color:#0f172a; font-weight:700;">${bankInfo}</div>`;
+      html += `<button type="button" class="btn-blue" style="width:100%; margin-top:6px; padding:6px 10px;" onclick="copyBankAccount(this)">📋 Salin No. Rekening</button>`;
+    }
+    if (!qrisUrl && !bankInfo) {
+      html += `<span>Nomor rekening / QRIS akan dikirimkan admin melalui WhatsApp setelah pesanan masuk.</span>`;
+    } else {
+      html += `<div style="margin-top:6px; font-size:0.74rem; color:#166534;">*Kirim bukti transfer di chat WhatsApp setelah menekan tombol pesan di bawah.</div>`;
+    }
+
+    box.innerHTML = html;
+    box.style.display = "block";
+  }
+
+  function copyBankAccount(btn) {
+    const raw = (storeData.store?.bankInfo || "").trim();
+    const digitsMatch = raw.match(/\d{6,}/);
+    const toCopy = digitsMatch ? digitsMatch[0] : raw;
+    if (navigator.clipboard && toCopy) {
+      navigator.clipboard.writeText(toCopy).then(() => {
+        btn.textContent = "✅ Tersalin: " + toCopy;
+        setTimeout(() => { btn.textContent = "📋 Salin No. Rekening"; }, 2500);
+      });
+    }
   }
 
   function haversineKm(lat1, lon1, lat2, lon2) {
@@ -574,16 +804,21 @@
 
   function recalculateCheckout() {
     if (!selectedProduct) return;
+    const isPo = Boolean(selectedProduct.isPreOrder);
     const varSelect = document.getElementById("modalVariant");
     const opt = varSelect.options[varSelect.selectedIndex];
     const unitPrice = Number(opt?.dataset.price || selectedProduct.price || 0);
-    const maxStock = Number(selectedProduct.stock || 1);
+    const variantMaxStock = Number(opt?.dataset.stock ?? getProductEffectiveStock(selectedProduct));
+    const maxAllowed = isPo ? 999 : Math.max(1, variantMaxStock);
 
-    let qty = parseInt(document.getElementById("modalQty").value, 10) || 1;
+    const qtyInput = document.getElementById("modalQty");
+    qtyInput.max = maxAllowed;
+
+    let qty = parseInt(qtyInput.value, 10) || 1;
     if (qty < 1) qty = 1;
-    if (qty > maxStock) {
-      qty = maxStock;
-      document.getElementById("modalQty").value = qty;
+    if (qty > maxAllowed) {
+      qty = maxAllowed;
+      qtyInput.value = qty;
     }
 
     const subtotal = unitPrice * qty;
@@ -623,7 +858,12 @@
     const shipFee = method === "Antar Kurir Toko" ? calculatedShipping : 0;
     const total = subtotal + shipFee;
     const payment = document.getElementById("modalPayment").value;
-    const notes = document.getElementById("modalNotes").value.trim() || "-";
+    const userNotes = document.getElementById("modalNotes").value.trim();
+    const isPo = Boolean(selectedProduct.isPreOrder);
+
+    const poTag = isPo ? `[PRE-ORDER${selectedProduct.preOrderNote ? ": " + selectedProduct.preOrderNote : ""}]` : "";
+    const finalNotes = [poTag, userNotes].filter(Boolean).join(" ") || "-";
+
     const address = method === "Antar Kurir Toko"
       ? (document.getElementById("modalAddress").value.trim() || "Sesuai Pin Maps")
       : (storeData.store?.address || "Ambil di Toko");
@@ -647,7 +887,7 @@
       `Alamat : ${address}`,
       `Pin Maps : ${mapsUrl}`,
       `Bayar : ${payment}`,
-      `Catatan : ${notes}`
+      `Catatan : ${finalNotes}`
     ];
 
     const waPhone = (storeData.store?.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
@@ -754,6 +994,9 @@
     }
 
     const queueLabel = remote.queue ? ` • Antrean ${remote.queue}` : "";
+    const cancelReasonHtml = (isCancelled && remote.cancelReason)
+      ? `<div class="cancel-reason-box">Alasan Pembatalan: ${remote.cancelReason}</div>`
+      : "";
 
     container.innerHTML = `
       <div class="order-tracker ${cardClass}">
@@ -764,6 +1007,7 @@
         <div class="tracker-msg">
           ${remote.note || "Pesanan Anda telah tercatat di sistem toko."}<br/>
           <span style="font-size:0.78rem; color:#475569;">Item: ${saved.productName}${saved.total ? " • Total: " + formatRupiah(saved.total) : ""}</span>
+          ${cancelReasonHtml}
         </div>
         <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"}</div>
         <div class="btn-row">
