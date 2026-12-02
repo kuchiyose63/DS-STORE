@@ -14,7 +14,7 @@
   "queue": {
     "currentServing": "-",
     "waitingCount": 0,
-    "updatedAt": "02\/12 15:29"
+    "updatedAt": "02\/12 15:45"
   },
   "orders": {},
   "products": [
@@ -80,7 +80,7 @@
       "category": "Sembako",
       "price": 17500,
       "unit": "pouch",
-      "stock": 20,
+      "stock": 70,
       "variants": [
         {
           "name": "Pouch 1 Liter",
