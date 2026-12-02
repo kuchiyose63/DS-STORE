@@ -3,1013 +3,777 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DS STORE - Katalog Produk</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <title>DS STORE - Katalog & Order Online</title>
   <style>
     :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
       --primary: #0f172a;
       --accent: #16a34a;
       --accent-dark: #15803d;
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --blue: #2563eb;
+      --warn: #d97706;
+      --danger: #dc2626;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 36px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
     header {
-      background: var(--primary); color: #fff; padding: 16px;
-      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
-    .header-top { max-width: 820px; margin: 0 auto; }
-    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px; }
     header p { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
-    .search-box {
-      width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      border: none; font-size: 0.9rem; outline: none;
-    }
-    .container { max-width: 820px; margin: 0 auto; padding: 12px; }
 
-    /* Kartu Status Pesanan Pembeli */
-    .my-order-card {
-      background: #ffffff; border: 2px solid #2563eb; border-radius: 14px;
-      padding: 13px 14px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(37,99,235,0.1);
-    }
-    .my-order-card.done { border-color: #16a34a; box-shadow: 0 4px 12px rgba(22,163,74,0.1); }
-    .my-order-card.cancel { border-color: #dc2626; box-shadow: none; }
-    .mo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .mo-code { font-size: 0.88rem; font-weight: 800; color: #0f172a; }
-    .mo-badge {
-      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 20px;
-      color: #fff; background: #2563eb; text-transform: uppercase;
-    }
-    .mo-detail { font-size: 0.82rem; color: #334155; margin-top: 6px; line-height: 1.4; }
-    .mo-note {
-      margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: #f8fafc;
-      font-size: 0.76rem; color: #475569; border: 1px solid #e2e8f0;
-    }
-    .mo-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .mo-btn {
-      padding: 7px 12px; border-radius: 8px; border: none; font-size: 0.78rem;
-      font-weight: 700; cursor: pointer;
-    }
-    .mo-btn-refresh { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .mo-btn-wa { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-    .mo-btn-clear { background: #f1f5f9; color: #475569; }
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
 
-    /* Papan Antrean */
+    /* Banner Antrean Live */
     .queue-banner {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 12px; display: flex;
-      justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
     }
-    .queue-left { display: flex; align-items: center; gap: 8px; }
-    .pulse-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); flex-shrink: 0;
+    .queue-banner strong { color: #1d4ed8; }
+
+    /* Kartu Status Order Aktif */
+    .order-tracker {
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .queue-title { font-size: 0.82rem; font-weight: 700; color: #92400e; }
-    .queue-sub { font-size: 0.74rem; color: #b45309; }
-    .queue-badge {
-      background: #f59e0b; color: #fff; font-size: 0.75rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+    .tracker-unconfirmed { background: #fffbeb; border-color: #f59e0b; }
+    .tracker-active { background: #eff6ff; border-color: #3b82f6; }
+    .tracker-done { background: #f0fdf4; border-color: #22c55e; }
+    .tracker-cancel { background: #fef2f2; border-color: #ef4444; }
+
+    .tracker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .bg-warn { background: var(--warn); }
+    .bg-blue { background: var(--blue); }
+    .bg-green { background: var(--accent); }
+    .bg-red { background: var(--danger); }
+
+    .tracker-msg { font-size: 0.84rem; line-height: 1.45; margin-bottom: 10px; }
+    .tracker-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:active { opacity: 0.8; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    /* Kotak Lacak Kode Order Manual */
+    .lookup-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .lookup-box input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      background: #fff;
     }
 
-    .categories {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
-      scrollbar-width: none;
+    /* Filter & Pencarian */
+    .controls { display: flex; gap: 8px; margin-bottom: 12px; }
+    .controls input, .controls select {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      background: #fff;
     }
-    .categories::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      background: #e2e8f0; color: #334155; border: none; padding: 7px 14px;
-      border-radius: 20px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    .controls input { flex: 1; }
+
+    /* Grid Produk */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
     }
-    .cat-btn.active { background: var(--primary); color: #fff; }
-    .grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
     }
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-    .card {
-      background: var(--card); border-radius: 12px; overflow: hidden;
-      border: 1px solid var(--border); display: flex; flex-direction: column;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    .product-img-wrap {
+      width: 100%;
+      height: 180px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.82rem;
+      position: relative;
     }
-    .thumb-wrap {
-      position: relative; width: 100%; aspect-ratio: 1 / 1; background: #e2e8f0;
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge-stock {
-      position: absolute; top: 8px; right: 8px; font-size: 0.7rem; font-weight: 700;
-      padding: 3px 8px; border-radius: 8px; color: #fff; background: rgba(15,23,42,0.82);
+    .stock-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
     }
-    .badge-stock.out { background: #dc2626; }
-    .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
-    .cat-tag { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .prod-name { font-size: 0.92rem; font-weight: 700; margin: 3px 0; line-height: 1.3; }
-    .prod-desc { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
-    .price-row { margin-top: auto; }
-    .price { font-size: 0.95rem; font-weight: 800; color: var(--accent-dark); }
-    .unit { font-size: 0.74rem; color: var(--muted); font-weight: 400; }
-    .btn-order {
-      width: 100%; margin-top: 8px; padding: 9px; border: none; border-radius: 8px;
-      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer;
-    }
-    .btn-order.ordered { background: #2563eb; }
-    .btn-order:disabled { background: #94a3b8; cursor: not-allowed; }
+    .stock-empty { background: var(--danger); }
+
+    .product-body { padding: 13px; flex: 1; display: flex; flex-direction: column; }
+    .product-cat { font-size: 0.72rem; color: var(--blue); font-weight: 700; text-transform: uppercase; }
+    .product-title { font-size: 1rem; font-weight: 700; margin: 3px 0; }
+    .product-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .product-price { font-size: 1rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 10px; }
 
     /* Modal Checkout */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none;
-      align-items: flex-end; justify-content: center; z-index: 50;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
-    .modal-backdrop.show { display: flex; }
+    .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff; width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
-      border-radius: 18px 18px 0 0; padding: 18px; animation: slideUp 0.2s ease-out;
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 18px;
     }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; }
-      .modal { border-radius: 16px; }
+    .modal h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.88rem;
     }
-    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
-    .prod-mini { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .prod-mini img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #e2e8f0; }
-    .field { margin-top: 12px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
-    .field select, .field input, .field textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 0.9rem;
-    }
-    .qty-box { display: flex; align-items: center; gap: 12px; }
-    .qty-btn {
-      width: 36px; height: 36px; border-radius: 9px; border: 1px solid #cbd5e1;
-      background: #f8fafc; font-size: 1.1rem; font-weight: 700; cursor: pointer;
-    }
-    .qty-val { font-size: 1rem; font-weight: 700; min-width: 28px; text-align: center; }
-    .ship-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ship-card {
-      border: 2px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center;
-    }
-    .ship-card.active { border-color: var(--accent); background: #f0fdf4; }
-    .ship-card strong { display: block; font-size: 0.85rem; }
-    .ship-card span { font-size: 0.72rem; color: var(--muted); }
-    .info-box {
-      margin-top: 8px; padding: 9px 11px; border-radius: 9px; background: #f8fafc;
-      border: 1px solid var(--border); font-size: 0.8rem; color: #334155;
-    }
-    .warn-box {
-      margin-top: 8px; padding: 9px 11px; border-radius: 9px; background: #fef2f2;
-      border: 1px solid #fecaca; font-size: 0.8rem; color: #b91c1c; font-weight: 600;
-    }
-
-    /* Map Picker */
-    .map-toolbar { display: flex; gap: 6px; margin-top: 8px; }
-    .map-toolbar input { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.84rem; }
-    .btn-mini {
-      padding: 8px 11px; border: none; border-radius: 8px; font-size: 0.8rem;
-      font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .btn-gps {
-      width: 100%; margin-top: 8px; padding: 9px; border: 1px solid #2563eb;
-      background: #eff6ff; color: #1d4ed8; border-radius: 9px; font-size: 0.83rem;
-      font-weight: 700; cursor: pointer;
-    }
-    #deliveryMap {
-      width: 100%; height: 210px; border-radius: 10px; border: 1px solid #cbd5e1;
-      margin-top: 8px; z-index: 1; background: #e2e8f0;
-    }
-    .dist-pill {
-      margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: #f0fdf4;
-      border: 1px solid #bbf7d0; font-size: 0.8rem; color: #166534; font-weight: 600;
-    }
-
     .summary-box {
-      margin-top: 14px; padding: 12px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin: 12px 0;
     }
-    .sum-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
-    .sum-total { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 800; color: var(--accent-dark); border-top: 1px dashed #86efac; padding-top: 6px; margin-top: 6px; }
-    .btn-wa {
-      width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px;
-      background: #16a34a; color: #fff; font-size: 0.95rem; font-weight: 700; cursor: pointer;
-    }
-    .btn-wa:disabled { background: #94a3b8; cursor: not-allowed; }
-    .empty { text-align: center; padding: 36px 16px; color: var(--muted); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .summary-total { font-weight: 800; font-size: 0.96rem; color: var(--accent-dark); border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px; }
+    .warn-text { color: var(--danger); font-size: 0.78rem; margin-top: 4px; font-weight: 600; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="header-top">
-    <h1 id="storeTitle">DS STORE</h1>
-    <p id="storeTagline">Online Shop Kopi Pilihan & Kebutuhan Harian</p>
-    <input type="text" id="searchInput" class="search-box" placeholder="Cari kopi, minyak, atau produk lainnya..." />
-  </div>
+  <h1 id="storeName">DS STORE</h1>
+  <p id="storeTagline">Memuat katalog toko...</p>
 </header>
 
 <div class="container">
-  <!-- Kartu Pantau Status Pesanan Pembeli -->
-  <div id="myOrderContainer" style="display:none;"></div>
-
-  <!-- Papan Status Antrean Toko -->
-  <div class="queue-banner" id="queueBanner">
-    <div class="queue-left">
-      <span class="pulse-dot"></span>
-      <div>
-        <div class="queue-title" id="queueServing">Antrean Toko: Siap Menerima Pesanan</div>
-        <div class="queue-sub" id="queueUpdated">Stok & antrean disinkronkan dari aplikasi admin</div>
-      </div>
-    </div>
-    <span class="queue-badge" id="queueWaiting">0 Antrean</span>
+  <!-- Banner Antrean Live -->
+  <div class="queue-banner">
+    <div>Antrean Dilayani: <strong id="queueServing">-</strong></div>
+    <div>Dalam Antrean: <strong id="queueWaiting">0</strong></div>
   </div>
 
-  <div class="categories" id="categoryBar"></div>
-  <div class="grid" id="productGrid"></div>
-  <div class="empty" id="emptyState" style="display:none;">Produk tidak ditemukan.</div>
+  <!-- Kartu Status Order Aktif (Sinkron dengan APK Admin) -->
+  <div id="trackerContainer"></div>
+
+  <!-- Lacak Kode Order Manual -->
+  <div class="lookup-box">
+    <input type="text" id="lookupCodeInput" placeholder="Cek kode order lain (contoh: DS-4821)" />
+    <button class="btn-dark" onclick="lookupManualOrder()">Lacak</button>
+  </div>
+
+  <!-- Filter Produk -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Cari produk..." oninput="renderProducts()" />
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="ALL">Semua Kategori</option>
+    </select>
+  </div>
+
+  <!-- Daftar Produk -->
+  <div id="productGrid" class="product-grid"></div>
 </div>
 
-<!-- Modal Order -->
-<div class="modal-backdrop" id="orderModal">
+<!-- Modal Form Pemesanan -->
+<div id="checkoutModal" class="modal-backdrop">
   <div class="modal">
-    <div class="modal-header">
-      <strong>Detail Pesanan</strong>
-      <button class="close-btn" onclick="closeModal()">&times;</button>
-    </div>
+    <h2 id="modalProductTitle">Pesan Produk</h2>
 
-    <div class="prod-mini">
-      <img id="mImg" src="" alt="Produk" />
-      <div>
-        <div id="mName" style="font-weight:700;font-size:0.95rem;"></div>
-        <div id="mPrice" style="color:#15803d;font-weight:700;font-size:0.9rem;margin-top:2px;"></div>
-        <div id="mStock" style="font-size:0.75rem;color:#64748b;"></div>
-      </div>
-    </div>
-
-    <div class="field" id="variantField">
-      <label>Pilih Varian / Ukuran</label>
-      <select id="mVariant" onchange="onVariantChange()"></select>
+    <div class="field">
+      <label>Pilih Varian</label>
+      <select id="modalVariant" onchange="recalculateCheckout()"></select>
     </div>
 
     <div class="field">
-      <label>Jumlah Pesanan</label>
-      <div class="qty-box">
-        <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
-        <span class="qty-val" id="mQty">1</span>
-        <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
-      </div>
+      <label>Jumlah (<span id="modalUnitLabel">pcs</span>)</label>
+      <input type="number" id="modalQty" value="1" min="1" oninput="recalculateCheckout()" />
     </div>
 
     <div class="field">
-      <label>Metode Pengambilan / Pengiriman</label>
-      <div class="ship-options">
-        <div class="ship-card active" id="optPickup" onclick="setDeliveryMode('AMBIL')">
-          <strong>Ambil di Toko</strong>
-          <span>Gratis Ongkir (Rp 0)</span>
-        </div>
-        <div class="ship-card" id="optDeliver" onclick="setDeliveryMode('DIANTAR')">
-          <strong>Diantar Kurir</strong>
-          <span id="minOrderHint">Hitung jarak otomatis</span>
-        </div>
+      <label>Metode Pengiriman</label>
+      <select id="modalShipping" onchange="onShippingMethodChange()">
+        <option value="Ambil di Toko">Ambil di Toko</option>
+        <option value="Antar Kurir Toko">Antar Kurir Toko</option>
+      </select>
+      <div id="minOrderWarning" class="warn-text" style="display:none;"></div>
+    </div>
+
+    <div id="deliveryFields" style="display:none;">
+      <div class="field">
+        <label>Alamat Lengkap Pengantaran</label>
+        <textarea id="modalAddress" rows="2" placeholder="Nama jalan, nomor rumah, patokan..."></textarea>
       </div>
-
-      <div class="info-box" id="pickupInfo"></div>
-
-      <div id="deliveryFields" style="display:none;">
-        <div class="warn-box" id="minOrderWarn" style="display:none;"></div>
-
-        <button type="button" class="btn-gps" onclick="useMyGpsLocation()">📍 Gunakan Lokasi GPS Saya Otomatis</button>
-
-        <div class="map-toolbar">
-          <input type="text" id="mapSearchInput" placeholder="Atau cari nama jalan / kelurahan..." />
-          <button type="button" class="btn-mini" style="background:#0f172a;color:#fff;" onclick="searchAddressOnMap()">Cari</button>
-        </div>
-
-        <div id="deliveryMap"></div>
-        <div style="font-size:0.72rem;color:#64748b;margin-top:4px;">
-          *Geser pin biru atau ketuk langsung titik rumah Anda di peta untuk menghitung jarak & ongkir.
-        </div>
-
-        <div class="dist-pill" id="distanceStatus">Belum memilih titik antar di peta.</div>
-        <div class="warn-box" id="rangeWarn" style="display:none;"></div>
-
-        <label style="font-size:0.78rem;font-weight:700;display:block;margin:8px 0 4px;">Detail Alamat / Patokan Rumah</label>
-        <textarea id="mAddress" rows="2" placeholder="Contoh: Jl. H. Mean No. 12, pagar hitam sebelah warung..."></textarea>
+      <div class="field">
+        <button type="button" class="btn-blue" style="width:100%;" onclick="detectBuyerGps()">📍 Hitung Ongkir Otomatis via GPS Saya</button>
+        <div id="gpsStatusText" style="font-size:0.76rem; color:#475569; margin-top:4px;"></div>
       </div>
     </div>
 
     <div class="field">
       <label>Metode Pembayaran</label>
-      <select id="mPayment">
-        <option value="QRIS">QRIS</option>
-        <option value="Transfer Bank">Transfer Bank</option>
-        <option value="Tunai / COD">Tunai / Bayar di Tempat</option>
+      <select id="modalPayment">
+        <option value="Tunai / COD">Tunai / COD</option>
+        <option value="Transfer Bank / QRIS">Transfer Bank / QRIS</option>
       </select>
     </div>
 
     <div class="field">
-      <label>Catatan (Opsional)</label>
-      <input type="text" id="mNotes" placeholder="Contoh: giling halus untuk seduh tubruk..." />
+      <label>Catatan Tambahan (Opsional)</label>
+      <input type="text" id="modalNotes" placeholder="Contoh: Giling halus / titip pos satpam" />
     </div>
 
     <div class="summary-box">
-      <div class="sum-row"><span>Subtotal Produk</span><span id="sumSub">Rp 0</span></div>
-      <div class="sum-row"><span>Ongkir (<span id="sumDistLabel">Ambil di Toko</span>)</span><span id="sumShip">Rp 0</span></div>
-      <div class="sum-total"><span>Total Bayar</span><span id="sumTotal">Rp 0</span></div>
+      <div class="summary-row"><span>Harga Produk:</span><span id="sumSubtotal">Rp 0</span></div>
+      <div class="summary-row"><span>Ongkos Kirim:</span><span id="sumShipping">Rp 0</span></div>
+      <div class="summary-row summary-total"><span>Total Bayar:</span><span id="sumTotal">Rp 0</span></div>
     </div>
 
-    <button type="button" class="btn-wa" id="btnSendWa" onclick="sendWhatsAppOrder()">Pesan Sekarang via WhatsApp</button>
+    <div class="btn-row">
+      <button type="button" class="btn-outline" style="flex:1;" onclick="closeModal()">Batal</button>
+      <button type="button" id="btnSendWa" class="btn-primary" style="flex:2;" onclick="submitOrderToWhatsApp()">📲 Pesan via WhatsApp</button>
+    </div>
   </div>
 </div>
 
 <script>
-  const ACTIVE_ORDER_KEY = "ds_store_active_order_v1";
-  const DEFAULT_STORE_LAT = -6.244165950793515;
-  const DEFAULT_STORE_LNG = 106.7428696951075;
+  const RAW_JSON_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/products.json";
+  const STORAGE_KEY = "ds_store_active_order_v2";
 
-  const PLACEHOLDER_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">' +
-    '<rect width="400" height="400" fill="#e2e8f0"/>' +
-    '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="22" font-weight="bold">DS STORE</text>' +
-    '</svg>'
-  );
-
-  let storeConfig = {
-    name: "DS STORE",
-    tagline: "Online Shop Kopi Pilihan & Kebutuhan Harian",
-    whatsapp: "6285881613647",
-    address: "Jl. H Daiman No.43 Kreo Selatan (Ambil di Toko)",
-    storeLat: DEFAULT_STORE_LAT,
-    storeLng: DEFAULT_STORE_LNG,
-    minDeliveryOrder: 30000,
-    shippingRatePerKm: 2500,
-    minShippingFee: 5000,
-    maxDeliveryKm: 15
+  let storeData = {
+    store: {
+      name: "DS STORE",
+      tagline: "Online Shop Pilihan",
+      whatsapp: "6285881613647",
+      address: "Ambil di Toko",
+      storeLat: -6.244166,
+      storeLng: 106.74287,
+      minDeliveryOrder: 30000,
+      shippingRatePerKm: 2500,
+      minShippingFee: 5000,
+      maxDeliveryKm: 15
+    },
+    queue: { currentServing: "-", waitingCount: 0 },
+    orders: {},
+    products: []
   };
 
-  let allProducts = [];
-  let remoteOrdersMap = {};
-  let activeCategory = "Semua";
   let selectedProduct = null;
-  let normalizedVariants = [];
-  let currentUnitPrice = 0;
-  let qty = 1;
-  let deliveryMode = "AMBIL";
-  let statusPollTimer = null;
-
-  // State Peta & Jarak
-  let leafletMap = null;
-  let storeMarker = null;
-  let buyerMarker = null;
-  let buyerLatLng = null;
-  let calculatedDistanceKm = 0;
-  let calculatedShippingFee = 0;
-  let isOutOfRange = false;
-
-  function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+  let buyerLat = null;
+  let buyerLng = null;
+  let calculatedShipping = 0;
+  let lastCheckedAt = "";
 
   function formatRupiah(num) {
     return "Rp " + Number(num || 0).toLocaleString("id-ID");
   }
 
-  function getSavedActiveOrder() {
+  function normalizeOrderId(id) {
+    return String(id || "").replace(/^#/, "").trim().toUpperCase();
+  }
+
+  async function fetchLatestStoreData() {
+    const bust = "?t=" + Date.now();
     try {
-      const raw = localStorage.getItem(ACTIVE_ORDER_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) {
-      return null;
-    }
+      const res = await fetch(RAW_JSON_URL + bust, { cache: "no-store" });
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch (e) {}
+
+    const fallback = await fetch("./products.json" + bust, { cache: "no-store" });
+    return await fallback.json();
   }
 
-  function saveActiveOrder(orderObj) {
+  async function refreshAll(isManual = false) {
+    if (isManual) {
+      const btn = document.getElementById("btnManualCheck");
+      if (btn) btn.textContent = "⏳ Mengecek...";
+    }
     try {
-      localStorage.setItem(ACTIVE_ORDER_KEY, JSON.stringify(orderObj));
-    } catch (_) {}
-  }
-
-  function clearActiveOrder() {
-    localStorage.removeItem(ACTIVE_ORDER_KEY);
-    renderMyOrderBanner();
-    renderProducts();
-  }
-
-  function isOrderFinal(statusText) {
-    const st = String(statusText || "").toUpperCase();
-    return st.includes("LUNAS") || st.includes("SELESAI") || st.includes("BATAL");
-  }
-
-  function getStatusBadgeColor(statusText) {
-    const st = String(statusText || "").toUpperCase();
-    if (st.includes("LUNAS") || st.includes("SELESAI")) return "#16a34a";
-    if (st.includes("BATAL")) return "#dc2626";
-    if (st.includes("PROSES") || st.includes("ANTAR") || st.includes("SIAP")) return "#2563eb";
-    return "#d97706";
-  }
-
-  function renderMyOrderBanner() {
-    const box = document.getElementById("myOrderContainer");
-    const saved = getSavedActiveOrder();
-    if (!saved || !saved.orderId) {
-      box.style.display = "none";
-      box.innerHTML = "";
-      if (statusPollTimer) {
-        clearInterval(statusPollTimer);
-        statusPollTimer = null;
+      const latest = await fetchLatestStoreData();
+      if (latest && latest.products) {
+        storeData = latest;
       }
-      return;
-    }
+      const now = new Date();
+      lastCheckedAt = now.toTimeString().slice(0, 8);
 
-    const synced = remoteOrdersMap[saved.orderId];
-    const currentStatus = synced && synced.status
-      ? synced.status
-      : (saved.status || "MENUNGGU KONFIRMASI ADMIN");
-    const queueLabel = synced && synced.queue ? ` • No. Antrean: ${escapeHtml(synced.queue)}` : "";
-    const adminNote = synced && synced.note
-      ? escapeHtml(synced.note)
-      : "Pesanan sudah dikirim ke WhatsApp Admin. Halaman ini otomatis memperbarui status saat admin memproses order Anda.";
-    const updatedInfo = synced && synced.updatedAt ? ` (Update: ${escapeHtml(synced.updatedAt)})` : "";
+      document.getElementById("storeName").textContent = storeData.store?.name || "DS STORE";
+      document.getElementById("storeTagline").textContent = storeData.store?.tagline || "";
+      document.getElementById("queueServing").textContent = storeData.queue?.currentServing || "-";
+      document.getElementById("queueWaiting").textContent = storeData.queue?.waitingCount ?? 0;
 
-    const finalState = isOrderFinal(currentStatus);
-    const badgeColor = getStatusBadgeColor(currentStatus);
-    const cardClass = finalState
-      ? (String(currentStatus).toUpperCase().includes("BATAL") ? "my-order-card cancel" : "my-order-card done")
-      : "my-order-card";
-
-    box.style.display = "block";
-    box.innerHTML = `
-      <div class="${cardClass}">
-        <div class="mo-top">
-          <span class="mo-code">Pesanan Anda: #${escapeHtml(saved.orderId)}${queueLabel}</span>
-          <span class="mo-badge" style="background:${badgeColor};">${escapeHtml(currentStatus)}</span>
-        </div>
-        <div class="mo-detail">
-          <strong>${escapeHtml(saved.productName)}</strong> (${escapeHtml(saved.variant)}) &times; ${escapeHtml(saved.qty)}<br/>
-          Total: <strong>${formatRupiah(saved.total)}</strong> • ${escapeHtml(saved.deliveryLabel)} • ${escapeHtml(saved.payment)}
-        </div>
-        <div class="mo-note">${adminNote}${updatedInfo}</div>
-        <div class="mo-actions">
-          <button type="button" class="mo-btn mo-btn-refresh" onclick="manualCheckStatus(this)">🔄 Cek Status Terbaru</button>
-          <button type="button" class="mo-btn mo-btn-wa" onclick="reopenWhatsAppChat()">💬 Buka Chat WA Admin</button>
-          ${finalState
-            ? `<button type="button" class="mo-btn mo-btn-clear" onclick="clearActiveOrder()">Selesai / Pesan Baru</button>`
-            : `<button type="button" class="mo-btn mo-btn-clear" onclick="confirmResetOrder()">Batalkan Tanda Ini</button>`
-          }
-        </div>
-      </div>
-    `;
-
-    if (!finalState && !statusPollTimer) {
-      statusPollTimer = setInterval(() => {
-        loadCatalog(true);
-      }, 20000);
-    } else if (finalState && statusPollTimer) {
-      clearInterval(statusPollTimer);
-      statusPollTimer = null;
-    }
-  }
-
-  async function manualCheckStatus(btnEl) {
-    if (btnEl) btnEl.textContent = "⏳ Mengecek...";
-    await loadCatalog(true);
-    if (btnEl) btnEl.textContent = "🔄 Cek Status Terbaru";
-  }
-
-  function reopenWhatsAppChat() {
-    const saved = getSavedActiveOrder();
-    if (!saved || !saved.waUrl) return;
-    window.open(saved.waUrl, "_blank");
-  }
-
-  function confirmResetOrder() {
-    if (confirm("Hapus tanda pesanan aktif ini dari layar? (Gunakan hanya jika Anda ingin membuat pesanan baru yang terpisah)")) {
-      clearActiveOrder();
-    }
-  }
-
-  function getProductVariants(p) {
-    const basePrice = Number(p.price || 0);
-    if (!Array.isArray(p.variants) || p.variants.length === 0) {
-      return [{ name: "Standar", price: basePrice }];
-    }
-    return p.variants.map(v => {
-      if (typeof v === "object" && v !== null) {
-        return {
-          name: String(v.name || "Standar"),
-          price: Number(v.price != null ? v.price : basePrice)
-        };
-      }
-      return { name: String(v), price: basePrice };
-    });
-  }
-
-  function getCardPriceText(p) {
-    const vars = getProductVariants(p);
-    const prices = vars.map(v => v.price);
-    const minP = Math.min(...prices);
-    const maxP = Math.max(...prices);
-    if (minP === maxP) return formatRupiah(minP);
-    return `${formatRupiah(minP)} - ${formatRupiah(maxP)}`;
-  }
-
-  async function loadCatalog(silent = false) {
-    try {
-      const res = await fetch("products.json?t=" + Date.now());
-      if (!res.ok) throw new Error("Gagal memuat products.json");
-      const data = await res.json();
-      if (data.store) storeConfig = { ...storeConfig, ...data.store };
-      allProducts = Array.isArray(data.products) ? data.products : [];
-      remoteOrdersMap = (data.orders && typeof data.orders === "object") ? data.orders : {};
-
-      document.getElementById("storeTitle").textContent = storeConfig.name;
-      document.getElementById("storeTagline").textContent = storeConfig.tagline || "";
-
-      const minOrd = Number(storeConfig.minDeliveryOrder || 0);
-      document.getElementById("minOrderHint").textContent =
-        minOrd > 0 ? `Min. belanja ${formatRupiah(minOrd)}` : "Hitung jarak otomatis";
-
-      if (data.queue) {
-        const cur = data.queue.currentServing || "-";
-        const wait = Number(data.queue.waitingCount || 0);
-        const upd = data.queue.updatedAt || "-";
-        document.getElementById("queueServing").textContent =
-          cur !== "-" ? `Sedang Diproses: ${cur}` : "Antrean Toko: Siap Menerima Pesanan";
-        document.getElementById("queueWaiting").textContent = `${wait} Antrean`;
-        document.getElementById("queueUpdated").textContent =
-          upd !== "-" ? `Update terakhir: ${upd}` : "Stok & antrean disinkronkan dari aplikasi admin";
-      }
-
-      renderMyOrderBanner();
-      if (!silent) {
-        renderCategories();
-      }
+      populateCategories();
       renderProducts();
+      renderOrderTracker();
     } catch (err) {
-      if (!silent) {
-        document.getElementById("emptyState").style.display = "block";
-        document.getElementById("emptyState").textContent = "Gagal memuat katalog produk.";
-      }
+      console.error("Gagal memuat data terbaru:", err);
     }
   }
 
-  function renderCategories() {
-    const cats = ["Semua", ...new Set(allProducts.map(p => p.category).filter(Boolean))];
-    const bar = document.getElementById("categoryBar");
-    bar.innerHTML = "";
-    cats.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-      btn.textContent = cat;
-      btn.onclick = () => {
-        activeCategory = cat;
-        renderCategories();
-        renderProducts();
-      };
-      bar.appendChild(btn);
-    });
+  function populateCategories() {
+    const select = document.getElementById("categoryFilter");
+    const prev = select.value;
+    const cats = [...new Set((storeData.products || []).map(p => p.category || "Umum"))];
+    select.innerHTML = '<option value="ALL">Semua Kategori</option>' +
+      cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    if (cats.includes(prev)) select.value = prev;
   }
 
   function renderProducts() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
     const grid = document.getElementById("productGrid");
-    const empty = document.getElementById("emptyState");
-    grid.innerHTML = "";
+    const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+    const cat = document.getElementById("categoryFilter").value;
 
-    const saved = getSavedActiveOrder();
-    const hasOngoingOrder = saved && !isOrderFinal(
-      (remoteOrdersMap[saved.orderId] && remoteOrdersMap[saved.orderId].status) || saved.status
-    );
-
-    const filtered = allProducts.filter(p => {
-      const matchCat = activeCategory === "Semua" || p.category === activeCategory;
-      const matchQ = !q || (p.name || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q);
-      return matchCat && matchQ;
+    const list = (storeData.products || []).filter(p => {
+      const matchCat = cat === "ALL" || (p.category || "Umum") === cat;
+      const matchKey = !keyword ||
+        (p.name || "").toLowerCase().includes(keyword) ||
+        (p.description || "").toLowerCase().includes(keyword);
+      return matchCat && matchKey;
     });
 
-    if (filtered.length === 0) {
-      empty.style.display = "block";
+    if (list.length === 0) {
+      grid.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Produk tidak ditemukan.</p>';
       return;
     }
-    empty.style.display = "none";
 
-    filtered.forEach(p => {
-      const stockNum = Number(p.stock ?? 0);
-      const inStock = stockNum > 0;
-      const isSameActiveProduct = hasOngoingOrder && saved.productCode === p.code;
-      const imgSrc = p.image ? p.image : PLACEHOLDER_IMG;
+    grid.innerHTML = list.map(p => {
+      const stock = Number(p.stock || 0);
+      const isOut = stock <= 0;
+      const imgUrl = p.image
+        ? `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${p.image.replace(/^\//, "")}`
+        : "";
 
-      let btnLabel = inStock ? "Pesan" : "Stok Habis";
-      let btnClass = "btn-order";
-      if (isSameActiveProduct) {
-        btnLabel = "Sudah Dipesan (Cek Status)";
-        btnClass = "btn-order ordered";
-      }
+      const prices = (p.variants && p.variants.length)
+        ? p.variants.map(v => Number(v.price || p.price))
+        : [Number(p.price || 0)];
+      const minP = Math.min(...prices);
+      const maxP = Math.max(...prices);
+      const priceText = minP === maxP ? formatRupiah(minP) : `${formatRupiah(minP)} - ${formatRupiah(maxP)}`;
 
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="thumb-wrap">
-          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}';" />
-          <span class="badge-stock ${inStock ? "" : "out"}">${inStock ? "Stok: " + stockNum : "Habis"}</span>
-        </div>
-        <div class="card-body">
-          <div class="cat-tag">${escapeHtml(p.category || "Produk")}</div>
-          <div class="prod-name">${escapeHtml(p.name)}</div>
-          <div class="prod-desc">${escapeHtml(p.description || "")}</div>
-          <div class="price-row">
-            <div class="price">${getCardPriceText(p)} <span class="unit">/ ${escapeHtml(p.unit || "pcs")}</span></div>
-            <button class="${btnClass}" ${inStock ? "" : "disabled"}>${btnLabel}</button>
+      return `
+        <div class="product-card">
+          <div class="product-img-wrap">
+            ${imgUrl
+              ? `<img src="${imgUrl}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span>Tidak ada foto</span>');" />`
+              : `<span>Tidak ada foto</span>`}
+            <span class="stock-pill ${isOut ? "stock-empty" : ""}">
+              ${isOut ? "Stok Habis" : `Stok: ${stock} ${p.unit || "pcs"}`}
+            </span>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.category || "Umum"}</div>
+            <div class="product-title">${p.name}</div>
+            <div class="product-desc">${p.description || ""}</div>
+            <div class="product-price">${priceText}</div>
+            <button class="${isOut ? "btn-outline" : "btn-primary"}" ${isOut ? "disabled" : ""} onclick="openCheckout('${p.code}')">
+              ${isOut ? "Stok Habis" : "🛒 Pesan Sekarang"}
+            </button>
           </div>
         </div>
       `;
-      if (inStock) {
-        card.querySelector(".btn-order").onclick = () => openOrderModal(p);
-      }
-      grid.appendChild(card);
-    });
+    }).join("");
   }
 
-  function openOrderModal(product) {
-    const saved = getSavedActiveOrder();
-    if (saved) {
-      const currentSt = (remoteOrdersMap[saved.orderId] && remoteOrdersMap[saved.orderId].status) || saved.status;
-      if (!isOrderFinal(currentSt)) {
-        if (saved.productCode === product.code) {
-          alert(`Anda sudah memiliki pesanan aktif untuk produk ini (#${saved.orderId} - ${currentSt}). Silakan pantau statusnya di kotak paling atas.`);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
-        const proceed = confirm(
-          `Anda masih memiliki pesanan aktif (#${saved.orderId} - ${saved.productName}).\n\nIngin tetap membuat pesanan baru untuk ${product.name}?`
-        );
-        if (!proceed) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
-      }
-    }
+  function openCheckout(code) {
+    selectedProduct = (storeData.products || []).find(p => p.code === code);
+    if (!selectedProduct) return;
 
-    selectedProduct = product;
-    qty = 1;
-    deliveryMode = "AMBIL";
-    normalizedVariants = getProductVariants(product);
-    currentUnitPrice = normalizedVariants[0].price;
+    buyerLat = null;
+    buyerLng = null;
+    calculatedShipping = 0;
 
-    const imgEl = document.getElementById("mImg");
-    imgEl.src = product.image || PLACEHOLDER_IMG;
-    imgEl.onerror = function() { this.onerror = null; this.src = PLACEHOLDER_IMG; };
+    document.getElementById("modalProductTitle").textContent = selectedProduct.name;
+    document.getElementById("modalUnitLabel").textContent = selectedProduct.unit || "pcs";
 
-    document.getElementById("mName").textContent = `${product.name} [${product.code}]`;
-    document.getElementById("mPrice").textContent = `${formatRupiah(currentUnitPrice)} / ${product.unit || "pcs"}`;
-    document.getElementById("mStock").textContent = `Tersedia: ${product.stock} ${product.unit || "pcs"}`;
-    document.getElementById("mQty").textContent = "1";
+    const qtyInput = document.getElementById("modalQty");
+    qtyInput.value = 1;
+    qtyInput.max = Number(selectedProduct.stock || 1);
 
-    const varSelect = document.getElementById("mVariant");
-    const varField = document.getElementById("variantField");
-    if (normalizedVariants.length > 1 || normalizedVariants[0].name !== "Standar") {
-      varField.style.display = "block";
-      varSelect.innerHTML = normalizedVariants.map((v, idx) =>
-        `<option value="${idx}">${escapeHtml(v.name)} — ${formatRupiah(v.price)}</option>`
-      ).join("");
-    } else {
-      varField.style.display = "none";
-      varSelect.innerHTML = `<option value="0">Standar</option>`;
-    }
+    const varSelect = document.getElementById("modalVariant");
+    const variants = (selectedProduct.variants && selectedProduct.variants.length)
+      ? selectedProduct.variants
+      : [{ name: "Standar", price: selectedProduct.price }];
 
-    document.getElementById("pickupInfo").textContent = "Lokasi Ambil: " + (storeConfig.address || "Toko DS STORE");
-    setDeliveryMode("AMBIL");
-    document.getElementById("orderModal").classList.add("show");
-  }
+    varSelect.innerHTML = variants.map((v, idx) =>
+      `<option value="${idx}" data-price="${v.price}" data-name="${v.name}">${v.name} - ${formatRupiah(v.price)}</option>`
+    ).join("");
 
-  function onVariantChange() {
-    const idx = Number(document.getElementById("mVariant").value || 0);
-    const chosen = normalizedVariants[idx] || normalizedVariants[0];
-    currentUnitPrice = chosen.price;
-    document.getElementById("mPrice").textContent = `${formatRupiah(currentUnitPrice)} / ${selectedProduct.unit || "pcs"}`;
-    recalcTotal();
+    document.getElementById("modalShipping").value = "Ambil di Toko";
+    document.getElementById("deliveryFields").style.display = "none";
+    document.getElementById("modalAddress").value = "";
+    document.getElementById("modalNotes").value = "";
+    document.getElementById("gpsStatusText").textContent = "";
+
+    recalculateCheckout();
+    document.getElementById("checkoutModal").classList.add("open");
   }
 
   function closeModal() {
-    document.getElementById("orderModal").classList.remove("show");
+    document.getElementById("checkoutModal").classList.remove("open");
   }
 
-  function changeQty(delta) {
-    if (!selectedProduct) return;
-    const maxStock = Math.max(1, Number(selectedProduct.stock || 1));
-    qty = Math.min(maxStock, Math.max(1, qty + delta));
-    document.getElementById("mQty").textContent = String(qty);
-    recalcTotal();
-  }
-
-  function setDeliveryMode(mode) {
-    deliveryMode = mode;
-    document.getElementById("optPickup").classList.toggle("active", mode === "AMBIL");
-    document.getElementById("optDeliver").classList.toggle("active", mode === "DIANTAR");
-    document.getElementById("pickupInfo").style.display = mode === "AMBIL" ? "block" : "none";
-    document.getElementById("deliveryFields").style.display = mode === "DIANTAR" ? "block" : "none";
-
-    if (mode === "DIANTAR") {
-      initOrRefreshMap();
+  function onShippingMethodChange() {
+    const method = document.getElementById("modalShipping").value;
+    document.getElementById("deliveryFields").style.display = method === "Antar Kurir Toko" ? "block" : "none";
+    if (method === "Ambil di Toko") {
+      calculatedShipping = 0;
+    } else if (buyerLat === null) {
+      calculatedShipping = Number(storeData.store?.minShippingFee || 5000);
     }
-    recalcTotal();
-  }
-
-  function initOrRefreshMap() {
-    if (typeof L === "undefined") {
-      document.getElementById("distanceStatus").textContent = "Peta gagal dimuat, periksa koneksi internet.";
-      return;
-    }
-    const sLat = Number(storeConfig.storeLat || DEFAULT_STORE_LAT);
-    const sLng = Number(storeConfig.storeLng || DEFAULT_STORE_LNG);
-
-    if (!leafletMap) {
-      leafletMap = L.map("deliveryMap").setView([sLat, sLng], 15);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap"
-      }).addTo(leafletMap);
-
-      storeMarker = L.circleMarker([sLat, sLng], {
-        radius: 9,
-        color: "#dc2626",
-        fillColor: "#ef4444",
-        fillOpacity: 0.9
-      }).addTo(leafletMap).bindPopup("Lokasi Toko DS STORE");
-
-      leafletMap.on("click", function(e) {
-        setBuyerPin(e.latlng.lat, e.latlng.lng, false);
-      });
-    }
-
-    setTimeout(() => {
-      leafletMap.invalidateSize();
-    }, 180);
-  }
-
-  function setBuyerPin(lat, lng, autoFillAddress) {
-    buyerLatLng = { lat, lng };
-    if (!leafletMap) return;
-
-    if (!buyerMarker) {
-      buyerMarker = L.marker([lat, lng], { draggable: true }).addTo(leafletMap);
-      buyerMarker.on("dragend", function() {
-        const pos = buyerMarker.getLatLng();
-        setBuyerPin(pos.lat, pos.lng, false);
-      });
-    } else {
-      buyerMarker.setLatLng([lat, lng]);
-    }
-
-    leafletMap.setView([lat, lng], Math.max(leafletMap.getZoom(), 15));
-    calculateRouteDistance(lat, lng);
-
-    if (autoFillAddress) {
-      reverseGeocodeAddress(lat, lng);
-    }
-  }
-
-  function useMyGpsLocation() {
-    if (!navigator.geolocation) {
-      alert("Browser Anda tidak mendukung GPS. Silakan ketuk titik lokasi Anda langsung di peta.");
-      return;
-    }
-    document.getElementById("distanceStatus").textContent = "Mendeteksi lokasi GPS Anda...";
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setBuyerPin(pos.coords.latitude, pos.coords.longitude, true);
-      },
-      () => {
-        document.getElementById("distanceStatus").textContent =
-          "GPS tidak diizinkan/aktif. Silakan cari nama jalan atau ketuk langsung di peta.";
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  }
-
-  async function searchAddressOnMap() {
-    const query = document.getElementById("mapSearchInput").value.trim();
-    if (!query) return;
-    document.getElementById("distanceStatus").textContent = "Mencari lokasi di peta...";
-    try {
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q=${encodeURIComponent(query)}`;
-      const res = await fetch(url);
-      const list = await res.json();
-      if (Array.isArray(list) && list.length > 0) {
-        const lat = parseFloat(list[0].lat);
-        const lng = parseFloat(list[0].lon);
-        setBuyerPin(lat, lng, false);
-        const addrEl = document.getElementById("mAddress");
-        if (!addrEl.value.trim()) {
-          addrEl.value = list[0].display_name;
-        }
-      } else {
-        document.getElementById("distanceStatus").textContent =
-          "Alamat tidak ditemukan. Coba kata kunci lebih umum atau geser pin di peta.";
-      }
-    } catch (_) {
-      document.getElementById("distanceStatus").textContent = "Gagal mencari alamat, silakan ketuk titik di peta.";
-    }
-  }
-
-  async function reverseGeocodeAddress(lat, lng) {
-    try {
-      const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      const addrEl = document.getElementById("mAddress");
-      if (data && data.display_name && !addrEl.value.trim()) {
-        addrEl.value = data.display_name;
-      }
-    } catch (_) {}
+    recalculateCheckout();
   }
 
   function haversineKm(lat1, lon1, lat2, lon2) {
     const R = 6371;
     const dLat = (lat2 - lat1) * Math.PI / 180;
     const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-              Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  async function calculateRouteDistance(destLat, destLng) {
-    const sLat = Number(storeConfig.storeLat || DEFAULT_STORE_LAT);
-    const sLng = Number(storeConfig.storeLng || DEFAULT_STORE_LNG);
-    document.getElementById("distanceStatus").textContent = "Menghitung jarak tempuh...";
-
-    let distKm = 0;
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3500);
-      const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${sLng},${sLat};${destLng},${destLat}?overview=false`;
-      const res = await fetch(osrmUrl, { signal: controller.signal });
-      clearTimeout(timer);
-      const data = await res.json();
-      if (data.code === "Ok" && data.routes && data.routes.length > 0) {
-        distKm = data.routes[0].distance / 1000;
-      } else {
-        throw new Error("OSRM fallback");
-      }
-    } catch (_) {
-      distKm = haversineKm(sLat, sLng, destLat, destLng) * 1.25;
+  function detectBuyerGps() {
+    const statusEl = document.getElementById("gpsStatusText");
+    if (!navigator.geolocation) {
+      statusEl.textContent = "Browser tidak mendukung GPS. Ongkir minimal diterapkan.";
+      return;
     }
+    statusEl.textContent = "⏳ Mengambil titik GPS Anda...";
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        buyerLat = pos.coords.latitude;
+        buyerLng = pos.coords.longitude;
+        const sLat = Number(storeData.store?.storeLat || -6.244166);
+        const sLng = Number(storeData.store?.storeLng || 106.74287);
+        const dist = haversineKm(sLat, sLng, buyerLat, buyerLng);
+        const maxKm = Number(storeData.store?.maxDeliveryKm || 15);
+        const perKm = Number(storeData.store?.shippingRatePerKm || 2500);
+        const minFee = Number(storeData.store?.minShippingFee || 5000);
 
-    calculatedDistanceKm = Math.max(0.1, Number(distKm.toFixed(1)));
-    const rate = Number(storeConfig.shippingRatePerKm || 2500);
-    const minFee = Number(storeConfig.minShippingFee || 5000);
-    const maxKm = Number(storeConfig.maxDeliveryKm || 15);
-
-    const rawFee = calculatedDistanceKm * rate;
-    const roundedFee = Math.ceil(rawFee / 500) * 500;
-    calculatedShippingFee = Math.max(minFee, roundedFee);
-    isOutOfRange = calculatedDistanceKm > maxKm;
-
-    const rangeWarn = document.getElementById("rangeWarn");
-    if (isOutOfRange) {
-      rangeWarn.style.display = "block";
-      rangeWarn.textContent = `Jarak (${calculatedDistanceKm} km) melebihi batas antar maksimal ${maxKm} km. Silakan pilih Ambil di Toko.`;
-    } else {
-      rangeWarn.style.display = "none";
-    }
-
-    document.getElementById("distanceStatus").textContent =
-      `Jarak Antar: ${calculatedDistanceKm} km • Ongkir Otomatis: ${formatRupiah(calculatedShippingFee)}`;
-    recalcTotal();
+        if (dist > maxKm) {
+          statusEl.innerHTML = `<span style="color:#dc2626;">Jarak ${dist.toFixed(1)} km melebihi batas antar maksimal (${maxKm} km). Silakan pilih Ambil di Toko.</span>`;
+        } else {
+          const rawFee = Math.ceil(dist) * perKm;
+          calculatedShipping = Math.max(minFee, rawFee);
+          statusEl.textContent = `✅ Jarak terukur: ${dist.toFixed(1)} km • Ongkir: ${formatRupiah(calculatedShipping)}`;
+        }
+        recalculateCheckout();
+      },
+      () => {
+        statusEl.textContent = "⚠️ Gagal membaca GPS. Menggunakan ongkir dasar; admin akan konfirmasi via WA.";
+        calculatedShipping = Number(storeData.store?.minShippingFee || 5000);
+        recalculateCheckout();
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   }
 
-  function recalcTotal() {
+  function recalculateCheckout() {
     if (!selectedProduct) return;
-    const subtotal = currentUnitPrice * qty;
-    const minOrder = Number(storeConfig.minDeliveryOrder || 0);
-    const minWarn = document.getElementById("minOrderWarn");
-    const btnWa = document.getElementById("btnSendWa");
+    const varSelect = document.getElementById("modalVariant");
+    const opt = varSelect.options[varSelect.selectedIndex];
+    const unitPrice = Number(opt?.dataset.price || selectedProduct.price || 0);
+    const maxStock = Number(selectedProduct.stock || 1);
 
-    let shipFee = 0;
-    let distLabel = "Ambil di Toko";
-    let blocked = false;
-
-    if (deliveryMode === "DIANTAR") {
-      if (minOrder > 0 && subtotal < minOrder) {
-        const kurang = minOrder - subtotal;
-        minWarn.style.display = "block";
-        minWarn.textContent = `Minimal belanja untuk layanan antar adalah ${formatRupiah(minOrder)} (kurang ${formatRupiah(kurang)} lagi). Tambah jumlah pesanan atau pilih Ambil di Toko.`;
-        blocked = true;
-      } else {
-        minWarn.style.display = "none";
-      }
-
-      if (buyerLatLng && !isOutOfRange) {
-        shipFee = calculatedShippingFee;
-        distLabel = `${calculatedDistanceKm} km`;
-      } else if (isOutOfRange) {
-        distLabel = "Di luar jangkauan";
-        blocked = true;
-      } else {
-        distLabel = "Pilih titik peta";
-        blocked = true;
-      }
-    } else {
-      minWarn.style.display = "none";
+    let qty = parseInt(document.getElementById("modalQty").value, 10) || 1;
+    if (qty < 1) qty = 1;
+    if (qty > maxStock) {
+      qty = maxStock;
+      document.getElementById("modalQty").value = qty;
     }
 
+    const subtotal = unitPrice * qty;
+    const method = document.getElementById("modalShipping").value;
+    const minDelivery = Number(storeData.store?.minDeliveryOrder || 30000);
+    const warnEl = document.getElementById("minOrderWarning");
+    const sendBtn = document.getElementById("btnSendWa");
+
+    if (method === "Antar Kurir Toko" && subtotal < minDelivery) {
+      warnEl.style.display = "block";
+      warnEl.textContent = `Minimal belanja untuk layanan antar adalah ${formatRupiah(minDelivery)}. Tambah jumlah item atau pilih Ambil di Toko.`;
+      sendBtn.disabled = true;
+      sendBtn.style.opacity = "0.5";
+    } else {
+      warnEl.style.display = "none";
+      sendBtn.disabled = false;
+      sendBtn.style.opacity = "1";
+    }
+
+    const shipFee = method === "Antar Kurir Toko" ? calculatedShipping : 0;
     const total = subtotal + shipFee;
-    document.getElementById("sumSub").textContent = formatRupiah(subtotal);
-    document.getElementById("sumDistLabel").textContent = distLabel;
-    document.getElementById("sumShip").textContent = deliveryMode === "DIANTAR" ? formatRupiah(shipFee) : "Rp 0";
+
+    document.getElementById("sumSubtotal").textContent = formatRupiah(subtotal);
+    document.getElementById("sumShipping").textContent = formatRupiah(shipFee);
     document.getElementById("sumTotal").textContent = formatRupiah(total);
-    btnWa.disabled = blocked;
   }
 
-  function sendWhatsAppOrder() {
+  function submitOrderToWhatsApp() {
     if (!selectedProduct) return;
-    const varIdx = Number(document.getElementById("mVariant").value || 0);
-    const chosenVar = normalizedVariants[varIdx] || normalizedVariants[0];
-    const payment = document.getElementById("mPayment").value;
-    const notes = document.getElementById("mNotes").value.trim() || "-";
-    const address = document.getElementById("mAddress").value.trim();
-
-    if (deliveryMode === "DIANTAR") {
-      if (!buyerLatLng) {
-        alert("Mohon tentukan titik lokasi rumah Anda di peta terlebih dahulu.");
-        return;
-      }
-      if (isOutOfRange) {
-        alert("Lokasi di luar jangkauan pengantaran toko.");
-        return;
-      }
-      if (!address) {
-        alert("Mohon isi detail alamat / patokan pengiriman.");
-        return;
-      }
-    }
+    const varSelect = document.getElementById("modalVariant");
+    const opt = varSelect.options[varSelect.selectedIndex];
+    const variantName = opt?.dataset.name || "Standar";
+    const unitPrice = Number(opt?.dataset.price || selectedProduct.price || 0);
+    const qty = parseInt(document.getElementById("modalQty").value, 10) || 1;
+    const subtotal = unitPrice * qty;
+    const method = document.getElementById("modalShipping").value;
+    const shipFee = method === "Antar Kurir Toko" ? calculatedShipping : 0;
+    const total = subtotal + shipFee;
+    const payment = document.getElementById("modalPayment").value;
+    const notes = document.getElementById("modalNotes").value.trim() || "-";
+    const address = method === "Antar Kurir Toko"
+      ? (document.getElementById("modalAddress").value.trim() || "Sesuai Pin Maps")
+      : (storeData.store?.address || "Ambil di Toko");
+    const mapsUrl = (buyerLat !== null && buyerLng !== null)
+      ? `https://maps.google.com/?q=${buyerLat},${buyerLng}`
+      : "-";
 
     const orderId = "DS-" + Math.floor(1000 + Math.random() * 9000);
-    const subtotal = currentUnitPrice * qty;
-    const shipFee = deliveryMode === "DIANTAR" ? calculatedShippingFee : 0;
-    const total = subtotal + shipFee;
-    const shipLabel = deliveryMode === "DIANTAR"
-      ? `Diantar Kurir (${calculatedDistanceKm} km)`
-      : "Ambil di Toko";
-    const mapsLink = (deliveryMode === "DIANTAR" && buyerLatLng)
-      ? `https://maps.google.com/?q=${buyerLatLng.lat.toFixed(6)},${buyerLatLng.lng.toFixed(6)}`
-      : "-";
+    const unit = selectedProduct.unit || "pcs";
 
     const lines = [
       "*ORDER BARU - DS STORE*",
       `Kode Order : #${orderId}`,
       `Produk : ${selectedProduct.name} [${selectedProduct.code}]`,
-      `Varian : ${chosenVar.name} (@${formatRupiah(currentUnitPrice)})`,
-      `Jumlah : ${qty} ${selectedProduct.unit || "pcs"}`,
+      `Varian : ${variantName}`,
+      `Jumlah : ${qty} ${unit}`,
       `Harga Produk : ${formatRupiah(subtotal)}`,
-      `Pengiriman : ${shipLabel}`,
+      `Pengiriman : ${method}`,
       `Ongkir : ${formatRupiah(shipFee)}`,
       `Total : ${formatRupiah(total)}`,
-      `Alamat : ${deliveryMode === "DIANTAR" ? address : (storeConfig.address || "Ambil di Toko")}`,
-      `Pin Maps : ${mapsLink}`,
+      `Alamat : ${address}`,
+      `Pin Maps : ${mapsUrl}`,
       `Bayar : ${payment}`,
       `Catatan : ${notes}`
     ];
 
-    const waNumber = String(storeConfig.whatsapp || "").replace(/[^0-9]/g, "");
-    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const waPhone = (storeData.store?.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
+    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
 
-    saveActiveOrder({
-      orderId: orderId,
-      productCode: selectedProduct.code,
+    // Simpan sebagai DRAFT (confirmed: false) sampai APK Admin benar-benar menerima pesan WA-nya
+    const draftOrder = {
+      orderId,
       productName: selectedProduct.name,
-      variant: chosenVar.name,
-      qty: `${qty} ${selectedProduct.unit || "pcs"}`,
-      total: total,
-      deliveryLabel: shipLabel,
-      payment: payment,
-      status: "MENUNGGU KONFIRMASI ADMIN",
-      waUrl: waUrl,
-      createdAt: Date.now()
-    });
+      variantName,
+      qty,
+      unit,
+      total,
+      waUrl,
+      createdAt: Date.now(),
+      confirmedByAdmin: false
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(draftOrder));
 
     closeModal();
-    renderMyOrderBanner();
-    renderProducts();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    renderOrderTracker();
     window.open(waUrl, "_blank");
   }
 
-  document.getElementById("searchInput").addEventListener("input", renderProducts);
-  document.getElementById("mapSearchInput").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      searchAddressOnMap();
+  function getSavedOrder() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
     }
-  });
-  loadCatalog();
+  }
+
+  function clearSavedOrder() {
+    localStorage.removeItem(STORAGE_KEY);
+    renderOrderTracker();
+  }
+
+  function lookupManualOrder() {
+    const raw = document.getElementById("lookupCodeInput").value;
+    const clean = normalizeOrderId(raw);
+    if (!clean) return;
+
+    const existing = getSavedOrder();
+    const record = {
+      orderId: clean,
+      productName: existing && existing.orderId === clean ? existing.productName : "Pesanan Terdaftar",
+      variantName: existing && existing.orderId === clean ? existing.variantName : "-",
+      qty: existing && existing.orderId === clean ? existing.qty : 1,
+      unit: existing && existing.orderId === clean ? existing.unit : "item",
+      total: existing && existing.orderId === clean ? existing.total : 0,
+      waUrl: existing && existing.orderId === clean ? existing.waUrl : "",
+      createdAt: Date.now(),
+      confirmedByAdmin: false
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+    document.getElementById("lookupCodeInput").value = "";
+    refreshAll(true);
+  }
+
+  function renderOrderTracker() {
+    const container = document.getElementById("trackerContainer");
+    const saved = getSavedOrder();
+    if (!saved || !saved.orderId) {
+      container.innerHTML = "";
+      return;
+    }
+
+    const cleanId = normalizeOrderId(saved.orderId);
+    const ordersMap = storeData.orders || {};
+    const remote = ordersMap[cleanId] || ordersMap["#" + cleanId] || null;
+
+    // KASUS 1: Pesanan BELUM masuk ke sistem APK Admin (pembeli belum kirim WA / belum sinkron)
+    if (!remote) {
+      container.innerHTML = `
+        <div class="order-tracker tracker-unconfirmed">
+          <div class="tracker-header">
+            <strong>Kode Order: #${cleanId}</strong>
+            <span class="badge bg-warn">BELUM MASUK ADMIN</span>
+          </div>
+          <div class="tracker-msg">
+            ⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>
+            Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.
+          </div>
+          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 10 detik</div>
+          <div class="btn-row">
+            ${saved.waUrl ? `<button class="btn-primary" onclick="window.open('${saved.waUrl}', '_blank')">📲 Kirim Ulang ke WhatsApp</button>` : ""}
+            <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Sekarang</button>
+            <button class="btn-outline" onclick="clearSavedOrder()">Batalkan / Hapus</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // KASUS 2: Pesanan SUDAH masuk & disinkronkan oleh APK Admin
+    const statusUpper = String(remote.status || "ANTREAN").toUpperCase();
+    const isPaid = statusUpper.includes("LUNAS") || statusUpper.includes("SELESAI");
+    const isCancelled = statusUpper.includes("BATAL");
+
+    let cardClass = "tracker-active";
+    let badgeClass = "bg-blue";
+    if (isPaid) {
+      cardClass = "tracker-done";
+      badgeClass = "bg-green";
+    } else if (isCancelled) {
+      cardClass = "tracker-cancel";
+      badgeClass = "bg-red";
+    }
+
+    const queueLabel = remote.queue ? ` • Antrean ${remote.queue}` : "";
+
+    container.innerHTML = `
+      <div class="order-tracker ${cardClass}">
+        <div class="tracker-header">
+          <strong>#${cleanId}${queueLabel}</strong>
+          <span class="badge ${badgeClass}">${statusUpper}</span>
+        </div>
+        <div class="tracker-msg">
+          ${remote.note || "Pesanan Anda telah tercatat di sistem toko."}<br/>
+          <span style="font-size:0.78rem; color:#475569;">Item: ${saved.productName}${saved.total ? " • Total: " + formatRupiah(saved.total) : ""}</span>
+        </div>
+        <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"}</div>
+        <div class="btn-row">
+          <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Terbaru</button>
+          ${(isPaid || isCancelled) ? `<button class="btn-dark" onclick="clearSavedOrder()">✓ Tutup Status Ini</button>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  // Muat pertama kali & auto-cek status setiap 10 detik jika ada order belum selesai
+  refreshAll(false);
+  setInterval(() => {
+    const saved = getSavedOrder();
+    if (!saved) return;
+    const cleanId = normalizeOrderId(saved.orderId);
+    const remote = (storeData.orders || {})[cleanId];
+    const st = String(remote?.status || "").toUpperCase();
+    if (!st.includes("LUNAS") && !st.includes("BATAL")) {
+      refreshAll(false);
+    }
+  }, 10000);
 </script>
+
 </body>
 </html>
