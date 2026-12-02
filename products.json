@@ -14,7 +14,7 @@
   "queue": {
     "currentServing": "-",
     "waitingCount": 0,
-    "updatedAt": "02\/12 15:28"
+    "updatedAt": "02\/12 15:29"
   },
   "orders": {},
   "products": [
@@ -43,7 +43,7 @@
           "price": 30000
         }
       ],
-      "image": "",
+      "image": "images\/kopi-r250-2089.jpg",
       "description": "Sangrai medium-dark, aroma kuat dan body tebal."
     },
     {
