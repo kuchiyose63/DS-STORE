@@ -10,7 +10,7 @@
     "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
-    "courierOnline": true,
+    "courierOnline": false,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
     "bankInfo": "",
     "qrisImage": ""
