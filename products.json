@@ -17,14 +17,14 @@
   },
   "queue": {
     "currentServing": "#A05",
-    "waitingCount": 2
+    "waitingCount": 1
   },
   "orders": {
     "DS-9709": {
-      "status": "ANTREAN",
+      "status": "BATAL",
       "queue": "#A07",
-      "note": "Pesanan Anda telah masuk antrean #A07 dan sedang menunggu giliran.",
-      "cancelReason": "",
+      "note": "Pesanan #A07 dibatalkan oleh admin.",
+      "cancelReason": "Pembayaran belum diterima \/ batal beli",
       "updatedAt": "02\/12\/2026 22:50"
     },
     "DS-1574": {
@@ -90,7 +90,7 @@
       "category": "Kopi",
       "price": 28000,
       "unit": "pouch",
-      "stock": 11,
+      "stock": 12,
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
