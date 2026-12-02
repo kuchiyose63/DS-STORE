@@ -28,9 +28,9 @@
       "updatedAt": "02\/12\/2026 22:50"
     },
     "DS-1574": {
-      "status": "ANTREAN",
+      "status": "SIAP DIANTAR",
       "queue": "#A05",
-      "note": "Pesanan Anda telah masuk antrean #A05 dan sedang menunggu giliran.",
+      "note": "Pesanan #A05 sudah siap diambil di toko.",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 22:47"
     },
