@@ -69,7 +69,7 @@
       "category": "Kopi",
       "price": 28000,
       "unit": "pouch",
-      "stock": 6,
+      "stock": 10,
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
