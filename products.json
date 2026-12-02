@@ -4,10 +4,10 @@
     "tagline": "Online Shop Kopi Pilihan & Kebutuhan Harian",
     "whatsapp": "6285881613647",
     "address": "Jl. H Daiman No.43 (Mozarella Ds)/ Kreo Selatan (Ambil di Toko)",
-    "storeLat": -6.2458,
-    "storeLng": 106.7375,
-    "minDeliveryOrder": 30000,
-    "shippingRatePerKm": 2500,
+    "storeLat": -6.244165950793515,
+    "storeLng": 106.7428696951075
+    "minDeliveryOrder": 50000,
+    "shippingRatePerKm": 2250,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15
   },
