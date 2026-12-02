@@ -13,7 +13,7 @@
   },
   "queue": {
     "currentServing": "#A01",
-    "waitingCount": 1,
+    "waitingCount": 2,
     "updatedAt": "02\/12 17:46"
   },
   "orders": {
@@ -24,9 +24,9 @@
       "updatedAt": "02\/12 17:46"
     },
     "DS-8550": {
-      "status": "BATAL",
+      "status": "DIPROSES",
       "queue": "#A01",
-      "note": "Pesanan dibatalkan. Hubungi admin via WhatsApp jika ada pertanyaan.",
+      "note": "Pesanan Anda sedang disiapkan oleh admin.",
       "updatedAt": "02\/12 17:46"
     }
   },
