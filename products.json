@@ -16,15 +16,15 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "#A03",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-5286": {
-      "status": "MENUNGGU BAYAR",
+      "status": "BATAL",
       "queue": "#A03",
-      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
-      "cancelReason": "",
+      "note": "Pesanan #A03 dibatalkan oleh admin.",
+      "cancelReason": "Stok produk habis",
       "updatedAt": "02\/12\/2026 20:56"
     },
     "DS-7804": {
