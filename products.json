@@ -14,14 +14,14 @@
   "queue": {
     "currentServing": "#A01",
     "waitingCount": 1,
-    "updatedAt": "02\/12 16:51"
+    "updatedAt": "02\/12 16:52"
   },
   "orders": {
     "DS-8550": {
-      "status": "DIPROSES",
+      "status": "SIAP ANTAR \/ AMBIL",
       "queue": "#A01",
-      "note": "Pesanan Anda sedang disiapkan oleh admin.",
-      "updatedAt": "02\/12 16:51"
+      "note": "Pesanan siap diambil di toko atau sedang dalam pengantaran kurir.",
+      "updatedAt": "02\/12 16:52"
     }
   },
   "products": [
