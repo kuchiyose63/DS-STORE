@@ -1,0 +1,48 @@
+{
+  "store": {
+    "name": "DS STORE",
+    "tagline": "Kopi Pilihan & Kebutuhan Harian",
+    "whatsapp": "6285881613647",
+    "address": "Jl. H Daiman No.43 / Kreo Selatan (Ambil di Toko)",
+    "deliveryZones": [
+      { "id": "dekat", "label": "Area Dekat (0 - 3 km)", "fee": 5000 },
+      { "id": "sedang", "label": "Area Sedang (3 - 7 km)", "fee": 10000 },
+      { "id": "jauh", "label": "Area Jauh (> 7 km)", "fee": 15000 }
+    ]
+  },
+  "products": [
+    {
+      "code": "KOPI-R250",
+      "name": "Kopi Robusta Lampung 250gr",
+      "category": "Kopi",
+      "price": 28000,
+      "unit": "pouch",
+      "stock": 15,
+      "variants": ["Biji Utuh (Roasted)", "Giling Halus", "Giling Sedang", "Giling Kasar"],
+      "image": "images/kopi-robusta-250.jpg",
+      "description": "Sangrai medium-dark, aroma kuat dan body tebal."
+    },
+    {
+      "code": "KOPI-A250",
+      "name": "Kopi Arabika Gayo 250gr",
+      "category": "Kopi",
+      "price": 45000,
+      "unit": "pouch",
+      "stock": 10,
+      "variants": ["Biji Utuh (Roasted)", "Giling Halus", "Giling Sedang", "Giling Kasar"],
+      "image": "images/kopi-arabika-250.jpg",
+      "description": "Single origin Aceh Gayo, karakter wangi floral & keasaman seimbang."
+    },
+    {
+      "code": "MNYK-1L",
+      "name": "Minyak Goreng Kemasan 1 Liter",
+      "category": "Sembako",
+      "price": 17500,
+      "unit": "pouch",
+      "stock": 20,
+      "variants": ["Pouch 1 Liter"],
+      "image": "images/minyak-1l.jpg",
+      "description": "Minyak goreng kelapa sawit jernih berkualitas."
+    }
+  ]
+}
