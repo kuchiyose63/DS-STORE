@@ -94,15 +94,18 @@
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
-          "price": 280005
+          "price": 28000,
+          "stock": 5
         },
         {
           "name": "Giling Kasar (French Press)",
-          "price": 290005
+          "price": 29000,
+          "stock": 5
         },
         {
           "name": "Giling Halus (Tubruk\/Espresso)",
-          "price": 300002
+          "price": 30000,
+          "stock": 2
         }
       ],
       "image": "images\/kopi-r250_91769.jpg",
