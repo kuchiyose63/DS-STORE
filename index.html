@@ -2,828 +2,455 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DS STORE - Pulsa & PPOB Order Cepat</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS STORE - Katalog Produk</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --card-active: #0f2942;
-      --border: #334155;
-      --primary: #22c55e;
-      --primary-dark: #16a34a;
-      --accent: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --warn: #fbbf24;
+      --primary: #0f172a;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 36px; }
+    header {
+      background: var(--primary); color: #fff; padding: 16px;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 92px;
+    .header-top { max-width: 820px; margin: 0 auto; }
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header p { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    .search-box {
+      width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      border: none; font-size: 0.9rem; outline: none;
     }
-
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    /* Header Toko */
-    .header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .store-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      white-space: nowrap;
-    }
-
-    .status-badge.closed {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border-color: rgba(239, 68, 68, 0.4);
-    }
-
-    .store-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    /* Section Card */
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Input Nomor Tujuan */
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .phone-input {
-      width: 100%;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 700;
-      padding: 12px 95px 12px 12px;
-      outline: none;
-      letter-spacing: 0.5px;
-    }
-
-    .phone-input:focus {
-      border-color: var(--accent);
-    }
-
-    .operator-tag {
-      position: absolute;
-      right: 10px;
-      background: #0284c7;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .helper-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .clear-btn {
-      background: none;
-      border: none;
-      color: var(--warn);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Tabs Kategori */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 10px 6px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-    }
-
-    /* Filter Operator */
-    .op-filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+    .container { max-width: 820px; margin: 0 auto; padding: 12px; }
+    .categories {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
       scrollbar-width: none;
     }
-
-    .op-filters::-webkit-scrollbar {
-      display: none;
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: #e2e8f0; color: #334155; border: none; padding: 7px 14px;
+      border-radius: 20px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
-
-    .op-chip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
+    .cat-btn.active { background: var(--primary); color: #fff; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
     }
-
-    .op-chip.active {
-      background: #0284c7;
-      border-color: #38bdf8;
-      color: #fff;
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-
-    /* Grid Produk */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+    .thumb-wrap {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; background: #e2e8f0;
     }
-
-    .product-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      padding: 11px;
-      cursor: pointer;
-      transition: 0.15s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-stock {
+      position: absolute; top: 8px; right: 8px; font-size: 0.7rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 8px; color: #fff; background: rgba(15,23,42,0.8);
     }
-
-    .product-card:hover {
-      border-color: #64748b;
+    .badge-stock.out { background: #dc2626; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
+    .cat-tag { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .prod-name { font-size: 0.92rem; font-weight: 700; margin: 3px 0; line-height: 1.3; }
+    .prod-desc { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+    .price-row { margin-top: auto; }
+    .price { font-size: 1rem; font-weight: 800; color: var(--accent-dark); }
+    .unit { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+    .btn-order {
+      width: 100%; margin-top: 8px; padding: 9px; border: none; border-radius: 8px;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
+    .btn-order:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    .product-card.selected {
-      background: var(--card-active);
-      border-color: var(--primary);
-      box-shadow: 0 0 0 1px var(--primary);
+    /* Modal Checkout */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none;
+      align-items: flex-end; justify-content: center; z-index: 50;
     }
-
-    .prod-op {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+      border-radius: 18px 18px 0 0; padding: 18px; animation: slideUp 0.2s ease-out;
     }
-
-    .prod-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      margin: 3px 0;
-      color: var(--text);
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+      .modal { border-radius: 16px; }
     }
-
-    .prod-note {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 8px;
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .prod-mini { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .prod-mini img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #e2e8f0; }
+    .field { margin-top: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    .field select, .field input, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 0.9rem;
     }
-
-    .prod-price {
-      font-size: 14px;
-      font-weight: 800;
-      color: #4ade80;
+    .qty-box { display: flex; align-items: center; gap: 12px; }
+    .qty-btn {
+      width: 36px; height: 36px; border-radius: 9px; border: 1px solid #cbd5e1;
+      background: #f8fafc; font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
-
-    /* Metode Pembayaran */
-    .pay-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+    .qty-val { font-size: 1rem; font-weight: 700; min-width: 28px; text-align: center; }
+    .ship-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ship-card {
+      border: 2px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center;
     }
-
-    .pay-item {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      cursor: pointer;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: center;
+    .ship-card.active { border-color: var(--accent); background: #f0fdf4; }
+    .ship-card strong { display: block; font-size: 0.85rem; }
+    .ship-card span { font-size: 0.74rem; color: var(--muted); }
+    .info-box {
+      margin-top: 8px; padding: 9px 11px; border-radius: 9px; background: #f8fafc;
+      border: 1px solid var(--border); font-size: 0.8rem; color: #334155;
     }
-
-    .pay-item.selected {
-      background: var(--card-active);
-      border-color: var(--accent);
-      color: var(--accent);
+    .summary-box {
+      margin-top: 14px; padding: 12px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0;
     }
-
-    .note-input {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-size: 13px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      outline: none;
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+    .sum-total { display: flex; justify-content: space-between; font-size: 1rem; font-weight: 800; color: var(--accent-dark); border-top: 1px dashed #86efac; padding-top: 6px; margin-top: 6px; }
+    .btn-wa {
+      width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 10px;
+      background: #16a34a; color: #fff; font-size: 0.95rem; font-weight: 700; cursor: pointer;
     }
-
-    /* Pratinjau Pesan */
-    .preview-box {
-      background: #020617;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 11.5px;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      margin-top: 8px;
-    }
-
-    .copy-mini-btn {
-      margin-top: 8px;
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* Sticky Bottom Bar */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      z-index: 50;
-    }
-
-    .bottom-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .total-label {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .total-value {
-      font-size: 16px;
-      font-weight: 800;
-      color: #4ade80;
-    }
-
-    .wa-btn {
-      background: var(--primary);
-      color: #052e16;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
-    }
-
-    .wa-btn:active {
-      background: var(--primary-dark);
-      transform: scale(0.98);
-    }
-
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 100;
-      display: none;
-    }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
 
-  <div id="toast" class="toast"></div>
-
-  <div class="container">
-    <!-- Header Toko -->
-    <div class="header">
-      <div class="header-top">
-        <div id="storeName" class="store-name">DS STORE</div>
-        <div id="storeStatus" class="status-badge">● BUKA (FAST RESPON)</div>
-      </div>
-      <div id="storeDesc" class="store-desc">
-        Isi Pulsa, Paket Data & Token PLN. Pilih produk di bawah, pesanan otomatis terkirim ke WhatsApp Admin.
-      </div>
-    </div>
-
-    <!-- Step 1: Nomor Tujuan -->
-    <div class="section">
-      <div class="section-title">
-        <span id="targetLabel">1. Masukkan Nomor HP Tujuan</span>
-      </div>
-      <div class="input-wrap">
-        <input
-          type="tel"
-          id="targetNumber"
-          class="phone-input"
-          placeholder="Contoh: 081912345678"
-          inputmode="numeric"
-        />
-        <span id="detectedOp" class="operator-tag">AUTO</span>
-      </div>
-      <div class="helper-row">
-        <span id="helperHint">Operator terdeteksi otomatis dari awalan nomor</span>
-        <button type="button" class="clear-btn" onclick="clearTarget()">Hapus</button>
-      </div>
-    </div>
-
-    <!-- Step 2: Pilih Produk -->
-    <div class="section">
-      <div class="section-title">
-        <span>2. Pilih Layanan & Nominal</span>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-cat="pulsa" onclick="switchCategory('pulsa')">Pulsa</button>
-        <button type="button" class="tab-btn" data-cat="data" onclick="switchCategory('data')">Paket Data</button>
-        <button type="button" class="tab-btn" data-cat="pln" onclick="switchCategory('pln')">Token PLN</button>
-      </div>
-
-      <div id="opFilterBar" class="op-filters"></div>
-      <div id="productGrid" class="product-grid"></div>
-    </div>
-
-    <!-- Step 3: Pembayaran & Catatan -->
-    <div class="section">
-      <div class="section-title">
-        <span>3. Metode Pembayaran</span>
-      </div>
-      <div id="paymentGrid" class="pay-grid"></div>
-      <input
-        type="text"
-        id="orderNote"
-        class="note-input"
-        placeholder="Catatan tambahan (opsional, misal: atas nama siapa)"
-        oninput="renderPreview()"
-      />
-    </div>
-
-    <!-- Pratinjau Format Order WA -->
-    <div class="section">
-      <div class="section-title">
-        <span>Pratinjau Pesan ke WhatsApp</span>
-      </div>
-      <div id="messagePreview" class="preview-box"></div>
-      <button type="button" class="copy-mini-btn" onclick="copyOrderText()">
-        Salin Teks Order (Jika WA Tidak Terbuka Otomatis)
-      </button>
-    </div>
+<header>
+  <div class="header-top">
+    <h1 id="storeTitle">DS STORE</h1>
+    <p id="storeTagline">Katalog Produk & Pemesanan WhatsApp</p>
+    <input type="text" id="searchInput" class="search-box" placeholder="Cari kopi, minyak, atau produk lainnya..." />
   </div>
+</header>
 
-  <!-- Sticky Checkout Bar -->
-  <div class="bottom-bar">
-    <div class="bottom-inner">
+<div class="container">
+  <div class="categories" id="categoryBar"></div>
+  <div class="grid" id="productGrid"></div>
+  <div class="empty" id="emptyState" style="display:none;">Produk tidak ditemukan.</div>
+</div>
+
+<!-- Modal Order -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal">
+    <div class="modal-header">
+      <strong>Detail Pesanan</strong>
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+    </div>
+
+    <div class="prod-mini">
+      <img id="mImg" src="" alt="Produk" />
       <div>
-        <div class="total-label" id="selectedSummary">Belum pilih produk</div>
-        <div class="total-value" id="totalPrice">Rp 0</div>
+        <div id="mName" style="font-weight:700;font-size:0.95rem;"></div>
+        <div id="mPrice" style="color:#15803d;font-weight:700;font-size:0.9rem;margin-top:2px;"></div>
+        <div id="mStock" style="font-size:0.75rem;color:#64748b;"></div>
       </div>
-      <button type="button" class="wa-btn" onclick="sendToWhatsApp()">
-        Pesan via WhatsApp ➔
-      </button>
     </div>
+
+    <div class="field" id="variantField">
+      <label>Pilih Varian / Ukuran</label>
+      <select id="mVariant"></select>
+    </div>
+
+    <div class="field">
+      <label>Jumlah Pesanan</label>
+      <div class="qty-box">
+        <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+        <span class="qty-val" id="mQty">1</span>
+        <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Metode Pengambilan / Pengiriman</label>
+      <div class="ship-options">
+        <div class="ship-card active" id="optPickup" onclick="setDeliveryMode('AMBIL')">
+          <strong>Ambil di Toko</strong>
+          <span>Gratis Ongkir (Rp 0)</span>
+        </div>
+        <div class="ship-card" id="optDeliver" onclick="setDeliveryMode('DIANTAR')">
+          <strong>Diantar Kurir</strong>
+          <span>+ Estimasi Ongkir</span>
+        </div>
+      </div>
+
+      <div class="info-box" id="pickupInfo"></div>
+
+      <div id="deliveryFields" style="display:none; margin-top:8px;">
+        <label style="font-size:0.78rem;font-weight:700;display:block;margin-bottom:4px;">Pilih Estimasi Jarak Antar</label>
+        <select id="mZone" onchange="recalcTotal()"></select>
+        <div style="font-size:0.73rem;color:#b45309;margin-top:4px;">
+          *Tarif di atas adalah estimasi ongkir dan dapat disesuaikan setelah cek jarak alamat.
+        </div>
+        <label style="font-size:0.78rem;font-weight:700;display:block;margin:8px 0 4px;">Alamat Lengkap Pengiriman</label>
+        <textarea id="mAddress" rows="2" placeholder="Nama jalan, nomor rumah, patokan..."></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Metode Pembayaran</label>
+      <select id="mPayment">
+        <option value="QRIS">QRIS</option>
+        <option value="Transfer Bank">Transfer Bank</option>
+        <option value="Tunai / COD">Tunai / Bayar di Tempat</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Catatan (Opsional)</label>
+      <input type="text" id="mNotes" placeholder="Contoh: giling halus untuk tubruk..." />
+    </div>
+
+    <div class="summary-box">
+      <div class="sum-row"><span>Subtotal Produk</span><span id="sumSub">Rp 0</span></div>
+      <div class="sum-row"><span>Estimasi Ongkir</span><span id="sumShip">Rp 0</span></div>
+      <div class="sum-total"><span>Total Estimasi</span><span id="sumTotal">Rp 0</span></div>
+    </div>
+
+    <button type="button" class="btn-wa" onclick="sendWhatsAppOrder()">Pesan Sekarang via WhatsApp</button>
   </div>
+</div>
 
-  <script>
-    // =========================================================================
-    // KONFIGURASI TOKO & DAFTAR HARGA (EDIT BAGIAN INI SAJA UNTUK UPDATE HARGA)
-    // =========================================================================
-    const STORE_CONFIG = {
-      name: "DS STORE",
-      description: "Isi Pulsa, Paket Data & Token PLN. Pilih produk di bawah, format pesanan otomatis masuk ke WhatsApp Admin.",
-      whatsappNumber: "6285881613647", // Ganti dengan nomor WA Admin format 628xxx (tanpa + atau spasi)
-      isOpen: true, // Ubah ke false jika toko sedang tutup sementara
-      payments: ["QRIS (Semua E-Wallet/Bank)", "Transfer BCA", "DANA / GoPay", "Bayar Tunai / Langganan"],
-      products: [
-        // --- PULSA ---
-        { id: "XL5", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 5.000", note: "Masa aktif +7 hari", price: 6500 },
-        { id: "XL10", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 10.000", note: "Masa aktif +15 hari", price: 11500 },
-        { id: "XL25", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 25.000", note: "Masa aktif +30 hari", price: 26000 },
-        { id: "XL50", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 50.000", note: "Masa aktif +45 hari", price: 50500 },
+<script>
+  const PLACEHOLDER_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">' +
+    '<rect width="400" height="400" fill="#e2e8f0"/>' +
+    '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="22" font-weight="bold">DS STORE</text>' +
+    '</svg>'
+  );
 
-        { id: "IM5", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 5.000", note: "Reguler Nasional", price: 6500 },
-        { id: "IM10", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 10.000", note: "Reguler Nasional", price: 11500 },
-        { id: "IM25", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 25.000", note: "Reguler Nasional", price: 26000 },
-        { id: "IM50", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 50.000", note: "Reguler Nasional", price: 50500 },
+  let storeConfig = {
+    name: "DS STORE",
+    tagline: "Katalog Produk",
+    whatsapp: "6281234567890",
+    address: "Ambil langsung di toko",
+    deliveryZones: [
+      { id: "dekat", label: "Area Dekat (0 - 3 km)", fee: 5000 },
+      { id: "sedang", label: "Area Sedang (3 - 7 km)", fee: 10000 },
+      { id: "jauh", label: "Area Jauh (> 7 km)", fee: 15000 }
+    ]
+  };
+  let allProducts = [];
+  let activeCategory = "Semua";
+  let selectedProduct = null;
+  let qty = 1;
+  let deliveryMode = "AMBIL";
 
-        { id: "TSEL5", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 5.000", note: "Reguler Nasional", price: 6800 },
-        { id: "TSEL10", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 10.000", note: "Reguler Nasional", price: 11800 },
-        { id: "TSEL25", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 25.000", note: "Reguler Nasional", price: 26500 },
-        { id: "TSEL50", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 50.000", note: "Reguler Nasional", price: 51000 },
+  function formatRupiah(num) {
+    return "Rp " + Number(num || 0).toLocaleString("id-ID");
+  }
 
-        { id: "TRI10", category: "pulsa", operator: "TRI (3)", name: "Pulsa 10.000", note: "Reguler Nasional", price: 11300 },
-        { id: "TRI25", category: "pulsa", operator: "TRI (3)", name: "Pulsa 25.000", note: "Reguler Nasional", price: 25800 },
+  async function loadCatalog() {
+    try {
+      const res = await fetch("products.json?t=" + Date.now());
+      if (!res.ok) throw new Error("Gagal memuat products.json");
+      const data = await res.json();
+      if (data.store) storeConfig = { ...storeConfig, ...data.store };
+      allProducts = Array.isArray(data.products) ? data.products : [];
 
-        // --- PAKET DATA ---
-        { id: "XLD3", category: "data", operator: "XL / AXIS", name: "Xtra Combo Mini 3GB", note: "7 Hari • All Jaringan", price: 13500 },
-        { id: "XLD10", category: "data", operator: "XL / AXIS", name: "Xtra Combo Flex 10GB", note: "30 Hari + Bonus Kuota", price: 36000 },
-        { id: "IMD4", category: "data", operator: "INDOSAT IM3", name: "Freedom Internet 4GB", note: "30 Hari • Kuota Utama", price: 17000 },
-        { id: "IMD12", category: "data", operator: "INDOSAT IM3", name: "Freedom Internet 12GB", note: "30 Hari • Kuota Utama", price: 42000 },
-        { id: "TSELD3", category: "data", operator: "TELKOMSEL", name: "Internet Sakti 3.5GB", note: "30 Hari • Nasional", price: 16500 },
-        { id: "TSELD10", category: "data", operator: "TELKOMSEL", name: "Internet Sakti 10GB", note: "30 Hari • Nasional", price: 39000 },
-
-        // --- TOKEN PLN ---
-        { id: "PLN20", category: "pln", operator: "TOKEN PLN", name: "Token PLN 20.000", note: "Kode 20 digit instan", price: 22000 },
-        { id: "PLN50", category: "pln", operator: "TOKEN PLN", name: "Token PLN 50.000", note: "Kode 20 digit instan", price: 52000 },
-        { id: "PLN100", category: "pln", operator: "TOKEN PLN", name: "Token PLN 100.000", note: "Kode 20 digit instan", price: 102000 },
-        { id: "PLN200", category: "pln", operator: "TOKEN PLN", name: "Token PLN 200.000", note: "Kode 20 digit instan", price: 202000 }
-      ]
-    };
-
-    // =========================================================================
-    // STATE APLIKASI
-    // =========================================================================
-    let currentCategory = "pulsa";
-    let currentOpFilter = "SEMUA";
-    let selectedProduct = null;
-    let selectedPayment = STORE_CONFIG.payments[0];
-
-    function formatRupiah(num) {
-      return "Rp " + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2400);
-    }
-
-    function detectOperator(phone) {
-      const clean = phone.replace(/\D/g, "");
-      let normalized = clean;
-      if (normalized.startsWith("62")) normalized = "0" + normalized.slice(2);
-      if (normalized.length < 4) return "AUTO";
-
-      const p4 = normalized.slice(0, 4);
-      if (["0817", "0818", "0819", "0859", "0877", "0878", "0831", "0832", "0833", "0838"].includes(p4)) {
-        return "XL / AXIS";
-      }
-      if (["0814", "0815", "0816", "0855", "0856", "0857", "0858"].includes(p4)) {
-        return "INDOSAT IM3";
-      }
-      if (["0811", "0812", "0813", "0821", "0822", "0823", "0851", "0852", "0853"].includes(p4)) {
-        return "TELKOMSEL";
-      }
-      if (["0895", "0896", "0897", "0898", "0899"].includes(p4)) {
-        return "TRI (3)";
-      }
-      if (["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888", "0889"].includes(p4)) {
-        return "SMARTFREN";
-      }
-      return "OPERATOR LAIN";
-    }
-
-    function initStore() {
-      document.getElementById("storeName").textContent = STORE_CONFIG.name;
-      document.getElementById("storeDesc").textContent = STORE_CONFIG.description;
-
-      const badge = document.getElementById("storeStatus");
-      if (STORE_CONFIG.isOpen) {
-        badge.textContent = "● BUKA (FAST RESPON)";
-        badge.classList.remove("closed");
-      } else {
-        badge.textContent = "● TUTUP SEMENTARA";
-        badge.classList.add("closed");
-      }
-
-      renderPayments();
-      switchCategory("pulsa");
-
-      const targetInput = document.getElementById("targetNumber");
-      targetInput.addEventListener("input", () => {
-        if (currentCategory === "pln") {
-          document.getElementById("detectedOp").textContent = "ID PLN";
-        } else {
-          const op = detectOperator(targetInput.value);
-          document.getElementById("detectedOp").textContent = op;
-          if (op !== "AUTO" && op !== "OPERATOR LAIN") {
-            const existsInCat = STORE_CONFIG.products.some(
-              (p) => p.category === currentCategory && p.operator === op
-            );
-            if (existsInCat && currentOpFilter !== op) {
-              currentOpFilter = op;
-              renderOperatorFilters();
-              renderProducts();
-            }
-          }
-        }
-        renderPreview();
-      });
-    }
-
-    function clearTarget() {
-      document.getElementById("targetNumber").value = "";
-      document.getElementById("detectedOp").textContent = currentCategory === "pln" ? "ID PLN" : "AUTO";
-      renderPreview();
-    }
-
-    function switchCategory(cat) {
-      currentCategory = cat;
-      currentOpFilter = "SEMUA";
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
-
-      const targetLabel = document.getElementById("targetLabel");
-      const targetInput = document.getElementById("targetNumber");
-      const helperHint = document.getElementById("helperHint");
-      const detectedOp = document.getElementById("detectedOp");
-
-      if (cat === "pln") {
-        targetLabel.textContent = "1. Masukkan ID Pelanggan / No. Meter PLN";
-        targetInput.placeholder = "Contoh: 538123456789";
-        helperHint.textContent = "Masukkan 11-12 digit nomor meter / ID PLN";
-        detectedOp.textContent = "ID PLN";
-      } else {
-        targetLabel.textContent = "1. Masukkan Nomor HP Tujuan";
-        targetInput.placeholder = "Contoh: 081912345678";
-        helperHint.textContent = "Operator terdeteksi otomatis dari awalan nomor";
-        detectedOp.textContent = detectOperator(targetInput.value);
-      }
-
-      renderOperatorFilters();
+      document.getElementById("storeTitle").textContent = storeConfig.name;
+      document.getElementById("storeTagline").textContent = storeConfig.tagline || "";
+      renderCategories();
       renderProducts();
+    } catch (err) {
+      document.getElementById("emptyState").style.display = "block";
+      document.getElementById("emptyState").textContent = "Gagal memuat katalog produk.";
     }
+  }
 
-    function renderOperatorFilters() {
-      const bar = document.getElementById("opFilterBar");
-      if (currentCategory === "pln") {
-        bar.style.display = "none";
-        return;
+  function renderCategories() {
+    const cats = ["Semua", ...new Set(allProducts.map(p => p.category).filter(Boolean))];
+    const bar = document.getElementById("categoryBar");
+    bar.innerHTML = "";
+    cats.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        activeCategory = cat;
+        renderCategories();
+        renderProducts();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderProducts() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const grid = document.getElementById("productGrid");
+    const empty = document.getElementById("emptyState");
+    grid.innerHTML = "";
+
+    const filtered = allProducts.filter(p => {
+      const matchCat = activeCategory === "Semua" || p.category === activeCategory;
+      const matchQ = !q || (p.name || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    if (filtered.length === 0) {
+      empty.style.display = "block";
+      return;
+    }
+    empty.style.display = "none";
+
+    filtered.forEach(p => {
+      const stockNum = Number(p.stock ?? 0);
+      const inStock = stockNum > 0;
+      const imgSrc = p.image ? p.image : PLACEHOLDER_IMG;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <img src="${imgSrc}" alt="${p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}';" />
+          <span class="badge-stock ${inStock ? "" : "out"}">${inStock ? "Stok: " + stockNum : "Habis"}</span>
+        </div>
+        <div class="card-body">
+          <div class="cat-tag">${p.category || "Produk"}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-desc">${p.description || ""}</div>
+          <div class="price-row">
+            <div class="price">${formatRupiah(p.price)} <span class="unit">/ ${p.unit || "pcs"}</span></div>
+            <button class="btn-order" ${inStock ? "" : "disabled"}>${inStock ? "Pesan" : "Stok Habis"}</button>
+          </div>
+        </div>
+      `;
+      if (inStock) {
+        card.querySelector(".btn-order").onclick = () => openOrderModal(p);
       }
-      bar.style.display = "flex";
+      grid.appendChild(card);
+    });
+  }
 
-      const ops = ["SEMUA", ...new Set(
-        STORE_CONFIG.products
-          .filter((p) => p.category === currentCategory)
-          .map((p) => p.operator)
-      )];
+  function openOrderModal(product) {
+    selectedProduct = product;
+    qty = 1;
+    deliveryMode = "AMBIL";
 
-      bar.innerHTML = ops
-        .map(
-          (op) => `
-          <button type="button" class="op-chip ${currentOpFilter === op ? "active" : ""}"
-            onclick="setOpFilter('${op}')">${op}</button>
-        `
-        )
-        .join("");
+    const imgEl = document.getElementById("mImg");
+    imgEl.src = product.image || PLACEHOLDER_IMG;
+    imgEl.onerror = function() { this.onerror = null; this.src = PLACEHOLDER_IMG; };
+
+    document.getElementById("mName").textContent = `${product.name} [${product.code}]`;
+    document.getElementById("mPrice").textContent = `${formatRupiah(product.price)} / ${product.unit || "pcs"}`;
+    document.getElementById("mStock").textContent = `Tersedia: ${product.stock} ${product.unit || "pcs"}`;
+    document.getElementById("mQty").textContent = "1";
+
+    const varSelect = document.getElementById("mVariant");
+    const varField = document.getElementById("variantField");
+    const variants = Array.isArray(product.variants) && product.variants.length > 0 ? product.variants : [];
+    if (variants.length > 0) {
+      varField.style.display = "block";
+      varSelect.innerHTML = variants.map(v => `<option value="${v}">${v}</option>`).join("");
+    } else {
+      varField.style.display = "none";
+      varSelect.innerHTML = "";
     }
 
-    function setOpFilter(op) {
-      currentOpFilter = op;
-      renderOperatorFilters();
-      renderProducts();
+    const zoneSelect = document.getElementById("mZone");
+    const zones = Array.isArray(storeConfig.deliveryZones) ? storeConfig.deliveryZones : [];
+    zoneSelect.innerHTML = zones.map((z, idx) =>
+      `<option value="${idx}">${z.label} (+${formatRupiah(z.fee)})</option>`
+    ).join("");
+
+    document.getElementById("pickupInfo").textContent = "Lokasi Ambil: " + (storeConfig.address || "Toko DS STORE");
+    setDeliveryMode("AMBIL");
+    document.getElementById("orderModal").classList.add("show");
+  }
+
+  function closeModal() {
+    document.getElementById("orderModal").classList.remove("show");
+  }
+
+  function changeQty(delta) {
+    if (!selectedProduct) return;
+    const maxStock = Math.max(1, Number(selectedProduct.stock || 1));
+    qty = Math.min(maxStock, Math.max(1, qty + delta));
+    document.getElementById("mQty").textContent = String(qty);
+    recalcTotal();
+  }
+
+  function setDeliveryMode(mode) {
+    deliveryMode = mode;
+    document.getElementById("optPickup").classList.toggle("active", mode === "AMBIL");
+    document.getElementById("optDeliver").classList.toggle("active", mode === "DIANTAR");
+    document.getElementById("pickupInfo").style.display = mode === "AMBIL" ? "block" : "none";
+    document.getElementById("deliveryFields").style.display = mode === "DIANTAR" ? "block" : "none";
+    recalcTotal();
+  }
+
+  function getSelectedShippingFee() {
+    if (deliveryMode !== "DIANTAR") return 0;
+    const zones = storeConfig.deliveryZones || [];
+    const idx = Number(document.getElementById("mZone").value || 0);
+    return zones[idx] ? Number(zones[idx].fee || 0) : 0;
+  }
+
+  function recalcTotal() {
+    if (!selectedProduct) return;
+    const subtotal = Number(selectedProduct.price || 0) * qty;
+    const shipFee = getSelectedShippingFee();
+    const total = subtotal + shipFee;
+
+    document.getElementById("sumSub").textContent = formatRupiah(subtotal);
+    document.getElementById("sumShip").textContent = deliveryMode === "DIANTAR" ? formatRupiah(shipFee) : "Rp 0 (Ambil di Toko)";
+    document.getElementById("sumTotal").textContent = formatRupiah(total);
+  }
+
+  function sendWhatsAppOrder() {
+    if (!selectedProduct) return;
+    const variant = document.getElementById("mVariant").value || "-";
+    const payment = document.getElementById("mPayment").value;
+    const notes = document.getElementById("mNotes").value.trim() || "-";
+    const address = document.getElementById("mAddress").value.trim();
+
+    if (deliveryMode === "DIANTAR" && !address) {
+      alert("Mohon isi alamat lengkap pengiriman terlebih dahulu.");
+      return;
     }
 
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const list = STORE_CONFIG.products.filter((p) => {
-        if (p.category !== currentCategory) return false;
-        if (currentOpFilter !== "SEMUA" && p.operator !== currentOpFilter) return false;
-        return true;
-      });
+    const subtotal = Number(selectedProduct.price || 0) * qty;
+    const shipFee = getSelectedShippingFee();
+    const total = subtotal + shipFee;
 
-      grid.innerHTML = list
-        .map((p) => {
-          const isSel = selectedProduct && selectedProduct.id === p.id;
-          return `
-            <div class="product-card ${isSel ? "selected" : ""}" onclick="selectProduct('${p.id}')">
-              <div>
-                <div class="prod-op">${p.operator}</div>
-                <div class="prod-name">${p.name}</div>
-                <div class="prod-note">${p.note}</div>
-              </div>
-              <div class="prod-price">${formatRupiah(p.price)}</div>
-            </div>
-          `;
-        })
-        .join("");
-
-      renderPreview();
+    let shipLabel = "Ambil di Toko";
+    if (deliveryMode === "DIANTAR") {
+      const zones = storeConfig.deliveryZones || [];
+      const idx = Number(document.getElementById("mZone").value || 0);
+      const zName = zones[idx] ? zones[idx].label : "Diantar";
+      shipLabel = `Diantar (${zName})`;
     }
 
-    function selectProduct(id) {
-      selectedProduct = STORE_CONFIG.products.find((p) => p.id === id) || null;
-      renderProducts();
-      updateBottomBar();
-      renderPreview();
-    }
+    const lines = [
+      "*ORDER BARU - DS STORE*",
+      `Produk : ${selectedProduct.name} [${selectedProduct.code}]`,
+      `Varian : ${variant}`,
+      `Jumlah : ${qty} ${selectedProduct.unit || "pcs"}`,
+      `Subtotal : ${formatRupiah(subtotal)}`,
+      `Pengiriman : ${shipLabel}`,
+      `Ongkir : ${formatRupiah(shipFee)}`,
+      `Total : ${formatRupiah(total)}`,
+      `Alamat : ${deliveryMode === "DIANTAR" ? address : (storeConfig.address || "Ambil di Toko")}`,
+      `Bayar : ${payment}`,
+      `Catatan : ${notes}`
+    ];
 
-    function renderPayments() {
-      const grid = document.getElementById("paymentGrid");
-      grid.innerHTML = STORE_CONFIG.payments
-        .map((pay) => {
-          const isSel = selectedPayment === pay;
-          return `
-            <div class="pay-item ${isSel ? "selected" : ""}" onclick="selectPayment('${pay}')">
-              ${pay}
-            </div>
-          `;
-        })
-        .join("");
-    }
+    const waNumber = String(storeConfig.whatsapp || "").replace(/[^0-9]/g, "");
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank");
+  }
 
-    function selectPayment(pay) {
-      selectedPayment = pay;
-      renderPayments();
-      renderPreview();
-    }
-
-    function updateBottomBar() {
-      const sumEl = document.getElementById("selectedSummary");
-      const priceEl = document.getElementById("totalPrice");
-
-      if (!selectedProduct) {
-        sumEl.textContent = "Belum pilih produk";
-        priceEl.textContent = "Rp 0";
-      } else {
-        sumEl.textContent = `${selectedProduct.operator} • ${selectedProduct.name}`;
-        priceEl.textContent = formatRupiah(selectedProduct.price);
-      }
-    }
-
-    function buildOrderMessage() {
-      const target = document.getElementById("targetNumber").value.trim() || "(Belum diisi)";
-      const note = document.getElementById("orderNote").value.trim();
-      const prodText = selectedProduct
-        ? `${selectedProduct.operator} - ${selectedProduct.name} (${selectedProduct.id})`
-        : "(Belum pilih produk)";
-      const priceText = selectedProduct ? formatRupiah(selectedProduct.price) : "Rp 0";
-
-      let msg = `*ORDER BARU - ${STORE_CONFIG.name}*\n`;
-      msg += `----------------------------\n`;
-      msg += `Produk : ${prodText}\n`;
-      msg += `Tujuan : *${target}*\n`;
-      msg += `Harga  : *${priceText}*\n`;
-      msg += `Bayar  : ${selectedPayment}\n`;
-      if (note) {
-        msg += `Catatan: ${note}\n`;
-      }
-      msg += `----------------------------\n`;
-      msg += `Mohon diproses ya Admin, terima kasih.`;
-      return msg;
-    }
-
-    function renderPreview() {
-      document.getElementById("messagePreview").textContent = buildOrderMessage();
-    }
-
-    function copyOrderText() {
-      const text = buildOrderMessage();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast("Format order disalin ke clipboard!");
-        });
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Format order disalin!");
-      }
-    }
-
-    function sendToWhatsApp() {
-      const target = document.getElementById("targetNumber").value.replace(/\D/g, "");
-      if (!target || target.length < 8) {
-        showToast("Isi nomor HP / ID PLN tujuan dulu!");
-        document.getElementById("targetNumber").focus();
-        return;
-      }
-      if (!selectedProduct) {
-        showToast("Pilih nominal produk terlebih dahulu!");
-        return;
-      }
-
-      const message = buildOrderMessage();
-      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank");
-    }
-
-    initStore();
-  </script>
+  document.getElementById("searchInput").addEventListener("input", renderProducts);
+  loadCatalog();
+</script>
 </body>
 </html>
