@@ -12,11 +12,18 @@
     "maxDeliveryKm": 15
   },
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0,
-    "updatedAt": "02\/12 15:46"
+    "currentServing": "#A01",
+    "waitingCount": 1,
+    "updatedAt": "02\/12 16:18"
   },
-  "orders": {},
+  "orders": {
+    "DS-3802": {
+      "status": "ANTREAN",
+      "queue": "#A01",
+      "note": "Pesanan masuk antrean toko dan sedang menunggu giliran.",
+      "updatedAt": "02\/12 16:18"
+    }
+  },
   "products": [
     {
       "code": "KOPI-R250",
