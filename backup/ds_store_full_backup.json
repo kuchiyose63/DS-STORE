@@ -1,0 +1,55 @@
+{
+  "backupVersion": 3,
+  "appVersion": "v1.0.21",
+  "exportedAt": "2026-12-03 00:31:17",
+  "storeConfig": {
+    "name": "DS STORE",
+    "tagline": "Online Shop Pilihan & Kebutuhan Harian",
+    "whatsapp": "6285881613647",
+    "address": "Ambil di Toko",
+    "storeLat": -6.244166,
+    "storeLng": 106.74287,
+    "minDeliveryOrder": 50000,
+    "shippingRatePerKm": 2500,
+    "minShippingFee": 5000,
+    "maxDeliveryKm": 15,
+    "courierOnline": true,
+    "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
+    "bankInfo": "DANA 085881613647",
+    "qrisImage": ""
+  },
+  "products": [
+    {
+      "code": "KOPI-R250",
+      "name": "Kopi Robusta Lampung 250gr",
+      "category": "Kopi",
+      "price": 28000,
+      "costPrice": 20000,
+      "unit": "pouch",
+      "stock": 15,
+      "variants": [
+        {
+          "name": "Biji Utuh (Roasted)",
+          "price": 28000,
+          "stock": -1
+        },
+        {
+          "name": "Giling Kasar (French Press)",
+          "price": 29000,
+          "stock": -1
+        },
+        {
+          "name": "Giling Halus (Tubruk\/Espresso)",
+          "price": 30000,
+          "stock": -1
+        }
+      ],
+      "image": "",
+      "description": "Sangrai medium-dark, aroma kuat dan body tebal.",
+      "originalPrice": 34000,
+      "isPreOrder": false,
+      "preOrderNote": ""
+    }
+  ],
+  "orders": []
+}
