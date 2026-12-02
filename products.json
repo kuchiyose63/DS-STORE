@@ -6,24 +6,17 @@
     "address": "Jl. H Daiman No.43 Kreo Selatan (Ambil di Toko)",
     "storeLat": -6.244165950793515,
     "storeLng": 106.7428696951075,
-    "minDeliveryOrder": 50000,
-    "shippingRatePerKm": 2250,
+    "minDeliveryOrder": 30000,
+    "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15
   },
   "queue": {
-    "currentServing": "#A01",
-    "waitingCount": 1,
-    "updatedAt": "02\/12 16:19"
+    "currentServing": "-",
+    "waitingCount": 0,
+    "updatedAt": "02\/12 16:48"
   },
-  "orders": {
-    "DS-3802": {
-      "status": "DIPROSES",
-      "queue": "#A01",
-      "note": "Pesanan Anda sedang disiapkan oleh admin.",
-      "updatedAt": "02\/12 16:19"
-    }
-  },
+  "orders": {},
   "products": [
     {
       "code": "KOPI-R250",
@@ -50,7 +43,7 @@
           "price": 30000
         }
       ],
-      "image": "images\/kopi-r250-2089.jpg",
+      "image": "images\/kopi-robusta-250.jpg",
       "description": "Sangrai medium-dark, aroma kuat dan body tebal."
     },
     {
@@ -87,7 +80,7 @@
       "category": "Sembako",
       "price": 17500,
       "unit": "pouch",
-      "stock": 65,
+      "stock": 20,
       "variants": [
         {
           "name": "Pouch 1 Liter",
