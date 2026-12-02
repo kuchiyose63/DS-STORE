@@ -7,7 +7,7 @@
     "storeLat": -6.244166,
     "storeLng": 106.74287,
     "minDeliveryOrder": 30000,
-    "shippingRatePerKm": 2500,
+    "shippingRatePerKm": 2250,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
     "courierOnline": true,
