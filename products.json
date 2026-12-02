@@ -14,14 +14,14 @@
   "queue": {
     "currentServing": "#A01",
     "waitingCount": 1,
-    "updatedAt": "02\/12 16:18"
+    "updatedAt": "02\/12 16:19"
   },
   "orders": {
     "DS-3802": {
-      "status": "ANTREAN",
+      "status": "DIPROSES",
       "queue": "#A01",
-      "note": "Pesanan masuk antrean toko dan sedang menunggu giliran.",
-      "updatedAt": "02\/12 16:18"
+      "note": "Pesanan Anda sedang disiapkan oleh admin.",
+      "updatedAt": "02\/12 16:19"
     }
   },
   "products": [
@@ -87,7 +87,7 @@
       "category": "Sembako",
       "price": 17500,
       "unit": "pouch",
-      "stock": 70,
+      "stock": 65,
       "variants": [
         {
           "name": "Pouch 1 Liter",
