@@ -16,8 +16,8 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "#A03",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-7432": {
@@ -69,7 +69,7 @@
       "category": "Kopi",
       "price": 28000,
       "unit": "pouch",
-      "stock": 10,
+      "stock": 15,
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
