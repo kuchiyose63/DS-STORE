@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DS STORE - Pulsa & PPOB Order Cepat</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --card-active: #0f2942;
+      --border: #334155;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Header Toko */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .store-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      white-space: nowrap;
+    }
+
+    .status-badge.closed {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .store-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Input Nomor Tujuan */
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .phone-input {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 95px 12px 12px;
+      outline: none;
+      letter-spacing: 0.5px;
+    }
+
+    .phone-input:focus {
+      border-color: var(--accent);
+    }
+
+    .operator-tag {
+      position: absolute;
+      right: 10px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .helper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--warn);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Tabs Kategori */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    /* Filter Operator */
+    .op-filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .op-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .op-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .op-chip.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    /* Grid Produk */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card:hover {
+      border-color: #64748b;
+    }
+
+    .product-card.selected {
+      background: var(--card-active);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .prod-op {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .prod-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 3px 0;
+      color: var(--text);
+    }
+
+    .prod-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .prod-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    /* Metode Pembayaran */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pay-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pay-item.selected {
+      background: var(--card-active);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .note-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      outline: none;
+    }
+
+    /* Pratinjau Pesan */
+    .preview-box {
+      background: #020617;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      margin-top: 8px;
+    }
+
+    .copy-mini-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 50;
+    }
+
+    .bottom-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .total-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .wa-btn {
+      background: var(--primary);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+    }
+
+    .wa-btn:active {
+      background: var(--primary-dark);
+      transform: scale(0.98);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <!-- Header Toko -->
+    <div class="header">
+      <div class="header-top">
+        <div id="storeName" class="store-name">DS STORE</div>
+        <div id="storeStatus" class="status-badge">● BUKA (FAST RESPON)</div>
+      </div>
+      <div id="storeDesc" class="store-desc">
+        Isi Pulsa, Paket Data & Token PLN. Pilih produk di bawah, pesanan otomatis terkirim ke WhatsApp Admin.
+      </div>
+    </div>
+
+    <!-- Step 1: Nomor Tujuan -->
+    <div class="section">
+      <div class="section-title">
+        <span id="targetLabel">1. Masukkan Nomor HP Tujuan</span>
+      </div>
+      <div class="input-wrap">
+        <input
+          type="tel"
+          id="targetNumber"
+          class="phone-input"
+          placeholder="Contoh: 081912345678"
+          inputmode="numeric"
+        />
+        <span id="detectedOp" class="operator-tag">AUTO</span>
+      </div>
+      <div class="helper-row">
+        <span id="helperHint">Operator terdeteksi otomatis dari awalan nomor</span>
+        <button type="button" class="clear-btn" onclick="clearTarget()">Hapus</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Pilih Produk -->
+    <div class="section">
+      <div class="section-title">
+        <span>2. Pilih Layanan & Nominal</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-cat="pulsa" onclick="switchCategory('pulsa')">Pulsa</button>
+        <button type="button" class="tab-btn" data-cat="data" onclick="switchCategory('data')">Paket Data</button>
+        <button type="button" class="tab-btn" data-cat="pln" onclick="switchCategory('pln')">Token PLN</button>
+      </div>
+
+      <div id="opFilterBar" class="op-filters"></div>
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+
+    <!-- Step 3: Pembayaran & Catatan -->
+    <div class="section">
+      <div class="section-title">
+        <span>3. Metode Pembayaran</span>
+      </div>
+      <div id="paymentGrid" class="pay-grid"></div>
+      <input
+        type="text"
+        id="orderNote"
+        class="note-input"
+        placeholder="Catatan tambahan (opsional, misal: atas nama siapa)"
+        oninput="renderPreview()"
+      />
+    </div>
+
+    <!-- Pratinjau Format Order WA -->
+    <div class="section">
+      <div class="section-title">
+        <span>Pratinjau Pesan ke WhatsApp</span>
+      </div>
+      <div id="messagePreview" class="preview-box"></div>
+      <button type="button" class="copy-mini-btn" onclick="copyOrderText()">
+        Salin Teks Order (Jika WA Tidak Terbuka Otomatis)
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Checkout Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div class="total-label" id="selectedSummary">Belum pilih produk</div>
+        <div class="total-value" id="totalPrice">Rp 0</div>
+      </div>
+      <button type="button" class="wa-btn" onclick="sendToWhatsApp()">
+        Pesan via WhatsApp ➔
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI TOKO & DAFTAR HARGA (EDIT BAGIAN INI SAJA UNTUK UPDATE HARGA)
+    // =========================================================================
+    const STORE_CONFIG = {
+      name: "DS STORE",
+      description: "Isi Pulsa, Paket Data & Token PLN. Pilih produk di bawah, format pesanan otomatis masuk ke WhatsApp Admin.",
+      whatsappNumber: "6285881613647", // Ganti dengan nomor WA Admin format 628xxx (tanpa + atau spasi)
+      isOpen: true, // Ubah ke false jika toko sedang tutup sementara
+      payments: ["QRIS (Semua E-Wallet/Bank)", "Transfer BCA", "DANA / GoPay", "Bayar Tunai / Langganan"],
+      products: [
+        // --- PULSA ---
+        { id: "XL5", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 5.000", note: "Masa aktif +7 hari", price: 6500 },
+        { id: "XL10", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 10.000", note: "Masa aktif +15 hari", price: 11500 },
+        { id: "XL25", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 25.000", note: "Masa aktif +30 hari", price: 26000 },
+        { id: "XL50", category: "pulsa", operator: "XL / AXIS", name: "Pulsa 50.000", note: "Masa aktif +45 hari", price: 50500 },
+
+        { id: "IM5", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 5.000", note: "Reguler Nasional", price: 6500 },
+        { id: "IM10", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 10.000", note: "Reguler Nasional", price: 11500 },
+        { id: "IM25", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 25.000", note: "Reguler Nasional", price: 26000 },
+        { id: "IM50", category: "pulsa", operator: "INDOSAT IM3", name: "Pulsa 50.000", note: "Reguler Nasional", price: 50500 },
+
+        { id: "TSEL5", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 5.000", note: "Reguler Nasional", price: 6800 },
+        { id: "TSEL10", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 10.000", note: "Reguler Nasional", price: 11800 },
+        { id: "TSEL25", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 25.000", note: "Reguler Nasional", price: 26500 },
+        { id: "TSEL50", category: "pulsa", operator: "TELKOMSEL", name: "Pulsa 50.000", note: "Reguler Nasional", price: 51000 },
+
+        { id: "TRI10", category: "pulsa", operator: "TRI (3)", name: "Pulsa 10.000", note: "Reguler Nasional", price: 11300 },
+        { id: "TRI25", category: "pulsa", operator: "TRI (3)", name: "Pulsa 25.000", note: "Reguler Nasional", price: 25800 },
+
+        // --- PAKET DATA ---
+        { id: "XLD3", category: "data", operator: "XL / AXIS", name: "Xtra Combo Mini 3GB", note: "7 Hari • All Jaringan", price: 13500 },
+        { id: "XLD10", category: "data", operator: "XL / AXIS", name: "Xtra Combo Flex 10GB", note: "30 Hari + Bonus Kuota", price: 36000 },
+        { id: "IMD4", category: "data", operator: "INDOSAT IM3", name: "Freedom Internet 4GB", note: "30 Hari • Kuota Utama", price: 17000 },
+        { id: "IMD12", category: "data", operator: "INDOSAT IM3", name: "Freedom Internet 12GB", note: "30 Hari • Kuota Utama", price: 42000 },
+        { id: "TSELD3", category: "data", operator: "TELKOMSEL", name: "Internet Sakti 3.5GB", note: "30 Hari • Nasional", price: 16500 },
+        { id: "TSELD10", category: "data", operator: "TELKOMSEL", name: "Internet Sakti 10GB", note: "30 Hari • Nasional", price: 39000 },
+
+        // --- TOKEN PLN ---
+        { id: "PLN20", category: "pln", operator: "TOKEN PLN", name: "Token PLN 20.000", note: "Kode 20 digit instan", price: 22000 },
+        { id: "PLN50", category: "pln", operator: "TOKEN PLN", name: "Token PLN 50.000", note: "Kode 20 digit instan", price: 52000 },
+        { id: "PLN100", category: "pln", operator: "TOKEN PLN", name: "Token PLN 100.000", note: "Kode 20 digit instan", price: 102000 },
+        { id: "PLN200", category: "pln", operator: "TOKEN PLN", name: "Token PLN 200.000", note: "Kode 20 digit instan", price: 202000 }
+      ]
+    };
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let currentCategory = "pulsa";
+    let currentOpFilter = "SEMUA";
+    let selectedProduct = null;
+    let selectedPayment = STORE_CONFIG.payments[0];
+
+    function formatRupiah(num) {
+      return "Rp " + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2400);
+    }
+
+    function detectOperator(phone) {
+      const clean = phone.replace(/\D/g, "");
+      let normalized = clean;
+      if (normalized.startsWith("62")) normalized = "0" + normalized.slice(2);
+      if (normalized.length < 4) return "AUTO";
+
+      const p4 = normalized.slice(0, 4);
+      if (["0817", "0818", "0819", "0859", "0877", "0878", "0831", "0832", "0833", "0838"].includes(p4)) {
+        return "XL / AXIS";
+      }
+      if (["0814", "0815", "0816", "0855", "0856", "0857", "0858"].includes(p4)) {
+        return "INDOSAT IM3";
+      }
+      if (["0811", "0812", "0813", "0821", "0822", "0823", "0851", "0852", "0853"].includes(p4)) {
+        return "TELKOMSEL";
+      }
+      if (["0895", "0896", "0897", "0898", "0899"].includes(p4)) {
+        return "TRI (3)";
+      }
+      if (["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888", "0889"].includes(p4)) {
+        return "SMARTFREN";
+      }
+      return "OPERATOR LAIN";
+    }
+
+    function initStore() {
+      document.getElementById("storeName").textContent = STORE_CONFIG.name;
+      document.getElementById("storeDesc").textContent = STORE_CONFIG.description;
+
+      const badge = document.getElementById("storeStatus");
+      if (STORE_CONFIG.isOpen) {
+        badge.textContent = "● BUKA (FAST RESPON)";
+        badge.classList.remove("closed");
+      } else {
+        badge.textContent = "● TUTUP SEMENTARA";
+        badge.classList.add("closed");
+      }
+
+      renderPayments();
+      switchCategory("pulsa");
+
+      const targetInput = document.getElementById("targetNumber");
+      targetInput.addEventListener("input", () => {
+        if (currentCategory === "pln") {
+          document.getElementById("detectedOp").textContent = "ID PLN";
+        } else {
+          const op = detectOperator(targetInput.value);
+          document.getElementById("detectedOp").textContent = op;
+          if (op !== "AUTO" && op !== "OPERATOR LAIN") {
+            const existsInCat = STORE_CONFIG.products.some(
+              (p) => p.category === currentCategory && p.operator === op
+            );
+            if (existsInCat && currentOpFilter !== op) {
+              currentOpFilter = op;
+              renderOperatorFilters();
+              renderProducts();
+            }
+          }
+        }
+        renderPreview();
+      });
+    }
+
+    function clearTarget() {
+      document.getElementById("targetNumber").value = "";
+      document.getElementById("detectedOp").textContent = currentCategory === "pln" ? "ID PLN" : "AUTO";
+      renderPreview();
+    }
+
+    function switchCategory(cat) {
+      currentCategory = cat;
+      currentOpFilter = "SEMUA";
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+
+      const targetLabel = document.getElementById("targetLabel");
+      const targetInput = document.getElementById("targetNumber");
+      const helperHint = document.getElementById("helperHint");
+      const detectedOp = document.getElementById("detectedOp");
+
+      if (cat === "pln") {
+        targetLabel.textContent = "1. Masukkan ID Pelanggan / No. Meter PLN";
+        targetInput.placeholder = "Contoh: 538123456789";
+        helperHint.textContent = "Masukkan 11-12 digit nomor meter / ID PLN";
+        detectedOp.textContent = "ID PLN";
+      } else {
+        targetLabel.textContent = "1. Masukkan Nomor HP Tujuan";
+        targetInput.placeholder = "Contoh: 081912345678";
+        helperHint.textContent = "Operator terdeteksi otomatis dari awalan nomor";
+        detectedOp.textContent = detectOperator(targetInput.value);
+      }
+
+      renderOperatorFilters();
+      renderProducts();
+    }
+
+    function renderOperatorFilters() {
+      const bar = document.getElementById("opFilterBar");
+      if (currentCategory === "pln") {
+        bar.style.display = "none";
+        return;
+      }
+      bar.style.display = "flex";
+
+      const ops = ["SEMUA", ...new Set(
+        STORE_CONFIG.products
+          .filter((p) => p.category === currentCategory)
+          .map((p) => p.operator)
+      )];
+
+      bar.innerHTML = ops
+        .map(
+          (op) => `
+          <button type="button" class="op-chip ${currentOpFilter === op ? "active" : ""}"
+            onclick="setOpFilter('${op}')">${op}</button>
+        `
+        )
+        .join("");
+    }
+
+    function setOpFilter(op) {
+      currentOpFilter = op;
+      renderOperatorFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = STORE_CONFIG.products.filter((p) => {
+        if (p.category !== currentCategory) return false;
+        if (currentOpFilter !== "SEMUA" && p.operator !== currentOpFilter) return false;
+        return true;
+      });
+
+      grid.innerHTML = list
+        .map((p) => {
+          const isSel = selectedProduct && selectedProduct.id === p.id;
+          return `
+            <div class="product-card ${isSel ? "selected" : ""}" onclick="selectProduct('${p.id}')">
+              <div>
+                <div class="prod-op">${p.operator}</div>
+                <div class="prod-name">${p.name}</div>
+                <div class="prod-note">${p.note}</div>
+              </div>
+              <div class="prod-price">${formatRupiah(p.price)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      renderPreview();
+    }
+
+    function selectProduct(id) {
+      selectedProduct = STORE_CONFIG.products.find((p) => p.id === id) || null;
+      renderProducts();
+      updateBottomBar();
+      renderPreview();
+    }
+
+    function renderPayments() {
+      const grid = document.getElementById("paymentGrid");
+      grid.innerHTML = STORE_CONFIG.payments
+        .map((pay) => {
+          const isSel = selectedPayment === pay;
+          return `
+            <div class="pay-item ${isSel ? "selected" : ""}" onclick="selectPayment('${pay}')">
+              ${pay}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function selectPayment(pay) {
+      selectedPayment = pay;
+      renderPayments();
+      renderPreview();
+    }
+
+    function updateBottomBar() {
+      const sumEl = document.getElementById("selectedSummary");
+      const priceEl = document.getElementById("totalPrice");
+
+      if (!selectedProduct) {
+        sumEl.textContent = "Belum pilih produk";
+        priceEl.textContent = "Rp 0";
+      } else {
+        sumEl.textContent = `${selectedProduct.operator} • ${selectedProduct.name}`;
+        priceEl.textContent = formatRupiah(selectedProduct.price);
+      }
+    }
+
+    function buildOrderMessage() {
+      const target = document.getElementById("targetNumber").value.trim() || "(Belum diisi)";
+      const note = document.getElementById("orderNote").value.trim();
+      const prodText = selectedProduct
+        ? `${selectedProduct.operator} - ${selectedProduct.name} (${selectedProduct.id})`
+        : "(Belum pilih produk)";
+      const priceText = selectedProduct ? formatRupiah(selectedProduct.price) : "Rp 0";
+
+      let msg = `*ORDER BARU - ${STORE_CONFIG.name}*\n`;
+      msg += `----------------------------\n`;
+      msg += `Produk : ${prodText}\n`;
+      msg += `Tujuan : *${target}*\n`;
+      msg += `Harga  : *${priceText}*\n`;
+      msg += `Bayar  : ${selectedPayment}\n`;
+      if (note) {
+        msg += `Catatan: ${note}\n`;
+      }
+      msg += `----------------------------\n`;
+      msg += `Mohon diproses ya Admin, terima kasih.`;
+      return msg;
+    }
+
+    function renderPreview() {
+      document.getElementById("messagePreview").textContent = buildOrderMessage();
+    }
+
+    function copyOrderText() {
+      const text = buildOrderMessage();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Format order disalin ke clipboard!");
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Format order disalin!");
+      }
+    }
+
+    function sendToWhatsApp() {
+      const target = document.getElementById("targetNumber").value.replace(/\D/g, "");
+      if (!target || target.length < 8) {
+        showToast("Isi nomor HP / ID PLN tujuan dulu!");
+        document.getElementById("targetNumber").focus();
+        return;
+      }
+      if (!selectedProduct) {
+        showToast("Pilih nominal produk terlebih dahulu!");
+        return;
+      }
+
+      const message = buildOrderMessage();
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    initStore();
+  </script>
+</body>
+</html>
