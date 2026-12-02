@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 00:10:16",
+  "updatedAt": "2026-12-03 00:10:53",
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -7,13 +7,13 @@
     "address": "Ambil di Toko",
     "storeLat": -6.244166,
     "storeLng": 106.74287,
-    "minDeliveryOrder": 30000,
+    "minDeliveryOrder": 50000,
     "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
     "courierOnline": true,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
-    "bankInfo": "",
+    "bankInfo": "DANA 085881613647",
     "qrisImage": ""
   },
   "products": [
