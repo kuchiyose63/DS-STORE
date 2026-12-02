@@ -16,10 +16,17 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "#A01",
+    "waitingCount": 1
   },
   "orders": {
+    "DS-5061": {
+      "status": "MENUNGGU BAYAR",
+      "queue": "#A01",
+      "note": "Pesanan diterima admin. Menunggu verifikasi pembayaran transfer\/QRIS.",
+      "cancelReason": "",
+      "updatedAt": "02\/12\/2026 22:37"
+    },
     "DS-5286": {
       "status": "MENUNGGU BAYAR",
       "queue": "#A02",
