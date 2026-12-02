@@ -16,10 +16,17 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "#A04",
+    "waitingCount": 1
   },
   "orders": {
+    "DS-4140": {
+      "status": "ANTREAN",
+      "queue": "#A04",
+      "note": "Pesanan Anda telah masuk antrean #A04 dan sedang menunggu giliran.",
+      "cancelReason": "",
+      "updatedAt": "02\/12\/2026 22:46"
+    },
     "DS-7432": {
       "status": "ANTREAN",
       "queue": "#A03",
@@ -69,7 +76,7 @@
       "category": "Kopi",
       "price": 28000,
       "unit": "pouch",
-      "stock": 15,
+      "stock": 14,
       "variants": [
         {
           "name": "Biji Utuh (Roasted)",
