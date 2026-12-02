@@ -16,14 +16,14 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "#A01",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-5061": {
-      "status": "SIAP DIANTAR",
+      "status": "LUNAS",
       "queue": "#A01",
-      "note": "Pesanan #A01 sedang dalam perjalanan diantar kurir.",
+      "note": "Pesanan #A01 telah selesai & lunas. Terima kasih telah berbelanja!",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 22:37"
     },
