@@ -16,8 +16,8 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "#A05",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-9709": {
@@ -28,9 +28,9 @@
       "updatedAt": "02\/12\/2026 22:50"
     },
     "DS-1574": {
-      "status": "SIAP DIANTAR",
+      "status": "LUNAS",
       "queue": "#A05",
-      "note": "Pesanan #A05 sudah siap diambil di toko.",
+      "note": "Pesanan #A05 telah selesai & lunas. Terima kasih telah berbelanja!",
       "cancelReason": "",
       "updatedAt": "02\/12\/2026 22:47"
     },
