@@ -16,8 +16,8 @@
     "qrisImage": ""
   },
   "queue": {
-    "currentServing": "#A01",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-7804": {
