@@ -107,7 +107,7 @@
     .lookup-box {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .lookup-box input {
       flex: 1;
@@ -119,7 +119,7 @@
     }
 
     /* Filter & Pencarian */
-    .controls { display: flex; gap: 8px; margin-bottom: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .controls input, .controls select {
       padding: 9px 11px;
       border: 1px solid #cbd5e1;
@@ -127,7 +127,7 @@
       font-size: 0.85rem;
       background: #fff;
     }
-    .controls input { flex: 1; }
+    .controls input { flex: 1; min-width: 140px; }
 
     /* Grid Produk */
     .product-grid {
@@ -164,7 +164,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -237,7 +237,7 @@
     <div>Dalam Antrean: <strong id="queueWaiting">0</strong></div>
   </div>
 
-  <!-- Kartu Status Order Aktif (Sinkron dengan APK Admin) -->
+  <!-- Kartu Status Order Aktif -->
   <div id="trackerContainer"></div>
 
   <!-- Lacak Kode Order Manual -->
@@ -246,12 +246,13 @@
     <button class="btn-dark" onclick="lookupManualOrder()">Lacak</button>
   </div>
 
-  <!-- Filter Produk -->
+  <!-- Filter Produk & Refresh Stok -->
   <div class="controls">
     <input type="text" id="searchInput" placeholder="Cari produk..." oninput="renderProducts()" />
     <select id="categoryFilter" onchange="renderProducts()">
       <option value="ALL">Semua Kategori</option>
     </select>
+    <button id="btnRefreshCatalog" class="btn-outline" onclick="refreshAll(true)">🔄 Stok</button>
   </div>
 
   <!-- Daftar Produk -->
@@ -320,6 +321,7 @@
 </div>
 
 <script>
+  const API_JSON_URL = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/products.json?ref=main";
   const RAW_JSON_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/products.json";
   const STORAGE_KEY = "ds_store_active_order_v2";
 
@@ -355,23 +357,37 @@
     return String(id || "").replace(/^#/, "").trim().toUpperCase();
   }
 
+  // Ambil langsung lewat GitHub REST API (0-detik cache CDN) dengan fallback ke raw & lokal
   async function fetchLatestStoreData() {
-    const bust = "?t=" + Date.now();
     try {
-      const res = await fetch(RAW_JSON_URL + bust, { cache: "no-store" });
-      if (res.ok) {
-        return await res.json();
+      const apiRes = await fetch(API_JSON_URL, {
+        headers: {
+          "Accept": "application/vnd.github.raw+json"
+        },
+        cache: "no-store"
+      });
+      if (apiRes.ok) {
+        return await apiRes.json();
       }
     } catch (e) {}
 
-    const fallback = await fetch("./products.json" + bust, { cache: "no-store" });
+    try {
+      const rawRes = await fetch(RAW_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (rawRes.ok) {
+        return await rawRes.json();
+      }
+    } catch (e) {}
+
+    const fallback = await fetch("./products.json?t=" + Date.now(), { cache: "no-store" });
     return await fallback.json();
   }
 
   async function refreshAll(isManual = false) {
+    const btnCheck = document.getElementById("btnManualCheck");
+    const btnCat = document.getElementById("btnRefreshCatalog");
     if (isManual) {
-      const btn = document.getElementById("btnManualCheck");
-      if (btn) btn.textContent = "⏳ Mengecek...";
+      if (btnCheck) btnCheck.textContent = "⏳ Mengecek...";
+      if (btnCat) btnCat.textContent = "⏳...";
     }
     try {
       const latest = await fetchLatestStoreData();
@@ -391,6 +407,8 @@
       renderOrderTracker();
     } catch (err) {
       console.error("Gagal memuat data terbaru:", err);
+    } finally {
+      if (btnCat) btnCat.textContent = "🔄 Stok";
     }
   }
 
@@ -635,7 +653,6 @@
     const waPhone = (storeData.store?.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
     const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
 
-    // Simpan sebagai DRAFT (confirmed: false) sampai APK Admin benar-benar menerima pesan WA-nya
     const draftOrder = {
       orderId,
       productName: selectedProduct.name,
@@ -644,8 +661,7 @@
       unit,
       total,
       waUrl,
-      createdAt: Date.now(),
-      confirmedByAdmin: false
+      createdAt: Date.now()
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(draftOrder));
 
@@ -682,8 +698,7 @@
       unit: existing && existing.orderId === clean ? existing.unit : "item",
       total: existing && existing.orderId === clean ? existing.total : 0,
       waUrl: existing && existing.orderId === clean ? existing.waUrl : "",
-      createdAt: Date.now(),
-      confirmedByAdmin: false
+      createdAt: Date.now()
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
     document.getElementById("lookupCodeInput").value = "";
@@ -702,7 +717,6 @@
     const ordersMap = storeData.orders || {};
     const remote = ordersMap[cleanId] || ordersMap["#" + cleanId] || null;
 
-    // KASUS 1: Pesanan BELUM masuk ke sistem APK Admin (pembeli belum kirim WA / belum sinkron)
     if (!remote) {
       container.innerHTML = `
         <div class="order-tracker tracker-unconfirmed">
@@ -714,7 +728,7 @@
             ⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>
             Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.
           </div>
-          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 10 detik</div>
+          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 12 detik</div>
           <div class="btn-row">
             ${saved.waUrl ? `<button class="btn-primary" onclick="window.open('${saved.waUrl}', '_blank')">📲 Kirim Ulang ke WhatsApp</button>` : ""}
             <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Sekarang</button>
@@ -725,7 +739,6 @@
       return;
     }
 
-    // KASUS 2: Pesanan SUDAH masuk & disinkronkan oleh APK Admin
     const statusUpper = String(remote.status || "ANTREAN").toUpperCase();
     const isPaid = statusUpper.includes("LUNAS") || statusUpper.includes("SELESAI");
     const isCancelled = statusUpper.includes("BATAL");
@@ -761,7 +774,6 @@
     `;
   }
 
-  // Muat pertama kali & auto-cek status setiap 10 detik jika ada order belum selesai
   refreshAll(false);
   setInterval(() => {
     const saved = getSavedOrder();
@@ -772,7 +784,7 @@
     if (!st.includes("LUNAS") && !st.includes("BATAL")) {
       refreshAll(false);
     }
-  }, 10000);
+  }, 12000);
 </script>
 
 </body>
