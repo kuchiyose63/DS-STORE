@@ -1,16 +1,8 @@
 {
-  "updatedAt": 1796302716378,
+  "updatedAt": 1796302729578,
   "queue": {
-    "currentServing": "Q-001",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
-  "orders": {
-    "DS-2249": {
-      "status": "DIPROSES",
-      "queue": "Q-001",
-      "note": "Pesanan sedang disiapkan \/ dikemas oleh toko.",
-      "cancelReason": "",
-      "updatedAt": "03\/12 19:57"
-    }
-  }
+  "orders": {}
 }
