@@ -1,14 +1,14 @@
 {
-  "updatedAt": 1796302912467,
+  "updatedAt": 1796303011866,
   "queue": {
-    "currentServing": "Q-002",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-5996": {
-      "status": "SIAP DIANTAR",
+      "status": "LUNAS",
       "queue": "Q-002",
-      "note": "Pesanan siap diambil di toko \/ sedang diantar kurir.",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
       "updatedAt": "03\/12 19:59"
     }
