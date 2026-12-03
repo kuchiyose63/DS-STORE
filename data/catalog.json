@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796302475723,
+  "updatedAt": 1796302520164,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -35,9 +35,9 @@
       "image": "images\/cilo-1k_163.jpg",
       "description": "Cilok Bumbu Kacang",
       "originalPrice": 12000,
-      "isPreOrder": false,
+      "isPreOrder": true,
       "preOrderNote": "1 hari",
-      "pickupOnly": false
+      "pickupOnly": true
     },
     {
       "code": "KOPI-R250",
