@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796303009859,
+  "updatedAt": 1796303437752,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -11,7 +11,7 @@
     "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
-    "courierOnline": true,
+    "courierOnline": false,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
     "bankInfo": "DANA 085881613647",
     "qrisImage": ""
