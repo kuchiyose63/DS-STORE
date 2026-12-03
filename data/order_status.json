@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-03 19:04:02",
+  "updatedAt": "2026-12-03 19:05:33",
   "orders": [
     {
       "orderId": "DS-8402",
       "queueNumber": "#A01",
-      "status": "DIPROSES",
+      "status": "SIAP DIANTAR",
       "cancelReason": "",
       "updatedAt": 1796299395582
     }
