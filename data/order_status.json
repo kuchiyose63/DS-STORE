@@ -1,8 +1,16 @@
 {
-  "updatedAt": 1796302558384,
+  "updatedAt": 1796302681465,
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "Q-001",
+    "waitingCount": 1
   },
-  "orders": {}
+  "orders": {
+    "DS-2249": {
+      "status": "ANTREAN",
+      "queue": "Q-001",
+      "note": "Pesanan sudah masuk antrean toko (Q-001).",
+      "cancelReason": "",
+      "updatedAt": "03\/12 19:57"
+    }
+  }
 }
