@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796338454906,
+  "updatedAt": 1796342200695,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -7,14 +7,16 @@
     "address": "Ambil di Toko",
     "storeLat": -6.244166,
     "storeLng": 106.74287,
-    "minDeliveryOrder": 50000,
+    "minDeliveryOrder": 30000,
     "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
-    "courierOnline": false,
+    "courierOnline": true,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
-    "bankInfo": "DANA 085881613647",
-    "qrisImage": ""
+    "bankInfo": "",
+    "qrisImage": "",
+    "orderChannel": "telegram",
+    "workerUrl": "https:\/\/dsstoreorder.droidtester63.workers.dev"
   },
   "products": [
     {
@@ -35,9 +37,9 @@
       "image": "images\/cilo-1k_163.jpg",
       "description": "Cilok Bumbu Kacang",
       "originalPrice": 12000,
-      "isPreOrder": true,
+      "isPreOrder": false,
       "preOrderNote": "1 hari",
-      "pickupOnly": true
+      "pickupOnly": false
     },
     {
       "code": "KOPI-R250",
