@@ -1,14 +1,14 @@
 {
-  "updatedAt": 1796302867726,
+  "updatedAt": 1796302912467,
   "queue": {
     "currentServing": "Q-002",
     "waitingCount": 1
   },
   "orders": {
     "DS-5996": {
-      "status": "DIPROSES",
+      "status": "SIAP DIANTAR",
       "queue": "Q-002",
-      "note": "Pesanan sedang disiapkan \/ dikemas oleh toko.",
+      "note": "Pesanan siap diambil di toko \/ sedang diantar kurir.",
       "cancelReason": "",
       "updatedAt": "03\/12 19:59"
     }
