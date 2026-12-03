@@ -468,9 +468,7 @@
 </div>
 
 <script>
-  const CATALOG_API_BASE = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/catalog.json?ref=main";
   const CATALOG_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/catalog.json";
-  const ORDER_STATUS_API_BASE = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/order_status.json?ref=main";
   const ORDER_STATUS_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/order_status.json";
   const STORAGE_KEY = "ds_store_active_order_v2";
 
@@ -502,6 +500,7 @@
   let calculatedShipping = 0;
   let lastCheckedAt = "";
   let initialProductHandled = false;
+  let isFetchingNow = false;
 
   function formatRupiah(num) {
     return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -537,26 +536,15 @@
     return `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${clean}`;
   }
 
-  async function fetchJsonRealtime(apiBaseUrl, rawUrl, localUrl) {
-    const bust = Date.now();
+  async function fetchJsonRealtime(rawUrl, localUrl) {
+    const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     try {
-      const apiRes = await fetch(`${apiBaseUrl}&t=${bust}`, {
-        headers: {
-          "Accept": "application/vnd.github.raw+json",
-          "Cache-Control": "no-cache"
-        },
-        cache: "no-store"
-      });
-      if (apiRes.ok) return await apiRes.json();
-    } catch (e) {}
-
-    try {
-      const rawRes = await fetch(`${rawUrl}?t=${bust}`, { cache: "no-store" });
+      const rawRes = await fetch(`${rawUrl}?cb=${bust}`, { cache: "no-store" });
       if (rawRes.ok) return await rawRes.json();
     } catch (e) {}
 
     try {
-      const localRes = await fetch(`${localUrl}?t=${bust}`, { cache: "no-store" });
+      const localRes = await fetch(`${localUrl}?cb=${bust}`, { cache: "no-store" });
       if (localRes.ok) return await localRes.json();
     } catch (e) {}
 
@@ -565,8 +553,8 @@
 
   async function fetchLatestStoreData() {
     const [catalogJson, statusJson] = await Promise.all([
-      fetchJsonRealtime(CATALOG_API_BASE, CATALOG_RAW_URL, "./data/catalog.json"),
-      fetchJsonRealtime(ORDER_STATUS_API_BASE, ORDER_STATUS_RAW_URL, "./data/order_status.json")
+      fetchJsonRealtime(CATALOG_RAW_URL, "./data/catalog.json"),
+      fetchJsonRealtime(ORDER_STATUS_RAW_URL, "./data/order_status.json")
     ]);
 
     if (catalogJson) {
@@ -597,6 +585,9 @@
   }
 
   async function refreshAll(isManual = false) {
+    if (isFetchingNow && !isManual) return;
+    isFetchingNow = true;
+
     const btnCheck = document.getElementById("btnManualCheck");
     const btnCat = document.getElementById("btnRefreshCatalog");
     if (isManual) {
@@ -638,6 +629,7 @@
     } catch (err) {
       console.error("Gagal memuat data terbaru:", err);
     } finally {
+      isFetchingNow = false;
       if (btnCat) btnCat.textContent = "🔄 Stok";
     }
   }
@@ -1049,6 +1041,7 @@
       qty,
       unit,
       total,
+      shippingMethod: method,
       waUrl,
       createdAt: Date.now()
     };
@@ -1086,6 +1079,7 @@
       qty: existing && existing.orderId === clean ? existing.qty : 1,
       unit: existing && existing.orderId === clean ? existing.unit : "item",
       total: existing && existing.orderId === clean ? existing.total : 0,
+      shippingMethod: existing && existing.orderId === clean ? (existing.shippingMethod || "") : "",
       waUrl: existing && existing.orderId === clean ? existing.waUrl : "",
       createdAt: Date.now()
     };
@@ -1117,7 +1111,7 @@
             ⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>
             Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.
           </div>
-          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 10 detik</div>
+          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 12 detik</div>
           <div class="btn-row">
             ${saved.waUrl ? `<button class="btn-primary" onclick="window.open('${saved.waUrl}', '_blank')">📲 Kirim Ulang ke WhatsApp</button>` : ""}
             <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Sekarang</button>
@@ -1128,7 +1122,12 @@
       return;
     }
 
-    const statusUpper = String(remote.status || "ANTREAN").toUpperCase();
+    let statusUpper = String(remote.status || "ANTREAN").toUpperCase();
+    const shipMethod = String(remote.shippingMethod || saved.shippingMethod || "");
+    if (statusUpper === "SIAP DIANTAR" && shipMethod.toLowerCase().includes("ambil")) {
+      statusUpper = "SIAP DIAMBIL";
+    }
+
     const isPaid = statusUpper.includes("LUNAS") || statusUpper.includes("SELESAI");
     const isCancelled = statusUpper.includes("BATAL");
 
@@ -1158,7 +1157,7 @@
           <span style="font-size:0.78rem; color:#475569;">Item: ${saved.productName}${saved.total ? " • Total: " + formatRupiah(saved.total) : ""}</span>
           ${cancelReasonHtml}
         </div>
-        <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"}</div>
+        <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"} (auto 12 dtk)</div>
         <div class="btn-row">
           <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Terbaru</button>
           ${(isPaid || isCancelled) ? `<button class="btn-dark" onclick="clearSavedOrder()">✓ Tutup Status Ini</button>` : ""}
@@ -1170,7 +1169,7 @@
   refreshAll(false);
   setInterval(() => {
     refreshAll(false);
-  }, 10000);
+  }, 12000);
 </script>
 
 </body>
