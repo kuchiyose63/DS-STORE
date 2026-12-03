@@ -1,12 +1,4 @@
 {
-  "updatedAt": "2026-12-03 19:06:59",
-  "orders": [
-    {
-      "orderId": "DS-1481",
-      "queueNumber": "#A02",
-      "status": "ANTREAN",
-      "cancelReason": "",
-      "updatedAt": 1796299619593
-    }
-  ]
+  "updatedAt": "2026-12-03 19:07:11",
+  "orders": []
 }
