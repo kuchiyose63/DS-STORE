@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DS STORE - Katalog & Order Online</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="apple-touch-icon" href="images/logo.jpg" />
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -30,6 +33,20 @@
       top: 0;
       z-index: 20;
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .header-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(255,255,255,0.22);
+      flex-shrink: 0;
     }
     header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px; }
     header p { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
@@ -322,8 +339,13 @@
 <body>
 
 <header>
-  <h1 id="storeName">DS STORE</h1>
-  <p id="storeTagline">Memuat katalog toko...</p>
+  <div class="header-brand">
+    <img src="images/logo.jpg" alt="Logo" class="header-logo" onerror="this.style.display='none'" />
+    <div>
+      <h1 id="storeName">DS STORE</h1>
+      <p id="storeTagline">Memuat katalog toko...</p>
+    </div>
+  </div>
 </header>
 
 <div class="container">
@@ -423,8 +445,10 @@
 </div>
 
 <script>
-  const API_JSON_URL = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/products.json?ref=main";
-  const RAW_JSON_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/products.json";
+  const CATALOG_API_URL = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/catalog.json?ref=main";
+  const CATALOG_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/catalog.json";
+  const ORDER_STATUS_API_URL = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/order_status.json?ref=main";
+  const ORDER_STATUS_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/order_status.json";
   const STORAGE_KEY = "ds_store_active_order_v2";
 
   let storeData = {
@@ -472,7 +496,6 @@
       "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya";
   }
 
-  // Hitung total stok produk: menjumlahkan stok per varian jika tersedia, atau pakai stok induk
   function getProductEffectiveStock(p) {
     if (Array.isArray(p.variants) && p.variants.length > 0) {
       const trackedVariants = p.variants.filter(v => typeof v.stock === "number" && v.stock >= 0);
@@ -483,9 +506,16 @@
     return Number(p.stock || 0);
   }
 
-  async function fetchLatestStoreData() {
+  function resolveAssetUrl(path) {
+    const clean = String(path || "").trim().replace(/^\//, "");
+    if (!clean) return "";
+    if (clean.startsWith("http")) return clean;
+    return `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${clean}`;
+  }
+
+  async function fetchJsonWithFallback(apiUrl, rawUrl, localUrl) {
     try {
-      const apiRes = await fetch(API_JSON_URL, {
+      const apiRes = await fetch(apiUrl, {
         headers: { "Accept": "application/vnd.github.raw+json" },
         cache: "no-store"
       });
@@ -493,12 +523,49 @@
     } catch (e) {}
 
     try {
-      const rawRes = await fetch(RAW_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
+      const rawRes = await fetch(rawUrl + "?t=" + Date.now(), { cache: "no-store" });
       if (rawRes.ok) return await rawRes.json();
     } catch (e) {}
 
-    const fallback = await fetch("./products.json?t=" + Date.now(), { cache: "no-store" });
-    return await fallback.json();
+    try {
+      const localRes = await fetch(localUrl + "?t=" + Date.now(), { cache: "no-store" });
+      if (localRes.ok) return await localRes.json();
+    } catch (e) {}
+
+    return null;
+  }
+
+  async function fetchLatestStoreData() {
+    const [catalogJson, statusJson] = await Promise.all([
+      fetchJsonWithFallback(CATALOG_API_URL, CATALOG_RAW_URL, "./data/catalog.json"),
+      fetchJsonWithFallback(ORDER_STATUS_API_URL, ORDER_STATUS_RAW_URL, "./data/order_status.json")
+    ]);
+
+    if (catalogJson) {
+      if (catalogJson.store) {
+        storeData.store = { ...storeData.store, ...catalogJson.store };
+      }
+      if (Array.isArray(catalogJson.products)) {
+        storeData.products = catalogJson.products;
+      }
+      if (catalogJson.queue) {
+        storeData.queue = { ...storeData.queue, ...catalogJson.queue };
+      }
+      if (catalogJson.orders) {
+        storeData.orders = { ...storeData.orders, ...catalogJson.orders };
+      }
+    }
+
+    if (statusJson) {
+      if (statusJson.queue) {
+        storeData.queue = { ...storeData.queue, ...statusJson.queue };
+      }
+      if (statusJson.orders) {
+        storeData.orders = { ...storeData.orders, ...statusJson.orders };
+      }
+    }
+
+    return storeData;
   }
 
   async function refreshAll(isManual = false) {
@@ -509,14 +576,12 @@
       if (btnCat) btnCat.textContent = "⏳...";
     }
     try {
-      const latest = await fetchLatestStoreData();
-      if (latest && latest.products) {
-        storeData = latest;
-      }
+      await fetchLatestStoreData();
       const now = new Date();
       lastCheckedAt = now.toTimeString().slice(0, 8);
 
       document.getElementById("storeName").textContent = storeData.store?.name || "DS STORE";
+      document.title = (storeData.store?.name || "DS STORE") + " - Katalog & Order Online";
       document.getElementById("storeTagline").textContent = storeData.store?.tagline || "";
       document.getElementById("queueServing").textContent = storeData.queue?.currentServing || "-";
       document.getElementById("queueWaiting").textContent = storeData.queue?.waitingCount ?? 0;
@@ -571,9 +636,7 @@
       const isPo = Boolean(p.isPreOrder);
       const isOut = !isPo && effectiveStock <= 0;
 
-      const imgUrl = p.image
-        ? `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${p.image.replace(/^\//, "")}`
-        : "";
+      const imgUrl = resolveAssetUrl(p.image);
 
       const prices = (p.variants && p.variants.length)
         ? p.variants.map(v => Number(v.price || p.price))
@@ -657,13 +720,11 @@
       return `<option value="${idx}" data-price="${v.price}" data-name="${v.name}" data-stock="${vStock}" ${varOut ? "disabled" : ""}>${v.name} - ${formatRupiah(v.price)}${stockLabel}</option>`;
     }).join("");
 
-    // Pilih otomatis varian pertama yang tidak habis
     const firstValidIdx = Array.from(varSelect.options).findIndex(o => !o.disabled);
     if (firstValidIdx >= 0) varSelect.selectedIndex = firstValidIdx;
 
     document.getElementById("modalQty").value = 1;
 
-    // Atur opsi pengiriman berdasarkan status Kurir ON/OFF
     const shipSelect = document.getElementById("modalShipping");
     const deliveryOpt = shipSelect.querySelector('option[value="Antar Kurir Toko"]');
     const courierWarn = document.getElementById("courierModalWarning");
@@ -720,10 +781,7 @@
     }
 
     const bankInfo = (storeData.store?.bankInfo || "").trim();
-    const qrisPath = (storeData.store?.qrisImage || "").trim().replace(/^\//, "");
-    const qrisUrl = qrisPath
-      ? `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${qrisPath}`
-      : "";
+    const qrisUrl = resolveAssetUrl(storeData.store?.qrisImage);
 
     let html = `<strong>💳 Info Pembayaran Non-Tunai:</strong><br/>`;
     if (qrisUrl) {
@@ -875,7 +933,7 @@
     const unit = selectedProduct.unit || "pcs";
 
     const lines = [
-      "*ORDER BARU - DS STORE*",
+      `*ORDER BARU - ${storeData.store?.name || "DS STORE"}*`,
       `Kode Order : #${orderId}`,
       `Produk : ${selectedProduct.name} [${selectedProduct.code}]`,
       `Varian : ${variantName}`,
