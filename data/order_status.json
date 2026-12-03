@@ -1,4 +1,8 @@
 {
-  "updatedAt": "2026-12-03 19:51:53",
-  "orders": []
+  "updatedAt": 1796302477703,
+  "queue": {
+    "currentServing": "-",
+    "waitingCount": 0
+  },
+  "orders": {}
 }
