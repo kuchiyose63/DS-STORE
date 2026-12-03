@@ -232,6 +232,16 @@
       letter-spacing: 0.3px;
       box-shadow: 0 2px 4px rgba(109,40,217,0.25);
     }
+    .pickup-pill {
+      background: var(--warn);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 4px rgba(217,119,6,0.25);
+    }
     .stock-pill {
       position: absolute;
       top: 10px;
@@ -260,6 +270,17 @@
       margin-bottom: 8px;
       display: inline-block;
     }
+    .pickup-info-line {
+      font-size: 0.75rem;
+      color: #92400e;
+      font-weight: 700;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      padding: 4px 8px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
     .price-block { margin-bottom: 10px; }
     .price-strike {
       color: var(--danger);
@@ -270,6 +291,7 @@
       margin-bottom: 1px;
     }
     .product-price { font-size: 1.02rem; font-weight: 800; color: var(--accent-dark); }
+    .card-action-row { display: flex; gap: 6px; margin-top: auto; }
 
     /* Modal Checkout */
     .modal-backdrop {
@@ -385,6 +407,7 @@
   <div class="modal">
     <h2 id="modalProductTitle">Pesan Produk</h2>
     <div id="modalPoNotice" class="po-info-line" style="display:none; width:100%;"></div>
+    <div id="modalPickupNotice" class="pickup-info-line" style="display:none; width:100%;"></div>
 
     <div class="field">
       <label>Pilih Varian</label>
@@ -445,9 +468,9 @@
 </div>
 
 <script>
-  const CATALOG_API_URL = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/catalog.json?ref=main";
+  const CATALOG_API_BASE = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/catalog.json?ref=main";
   const CATALOG_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/catalog.json";
-  const ORDER_STATUS_API_URL = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/order_status.json?ref=main";
+  const ORDER_STATUS_API_BASE = "https://api.github.com/repos/kuchiyose63/DS-STORE/contents/data/order_status.json?ref=main";
   const ORDER_STATUS_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/order_status.json";
   const STORAGE_KEY = "ds_store_active_order_v2";
 
@@ -478,6 +501,7 @@
   let buyerLng = null;
   let calculatedShipping = 0;
   let lastCheckedAt = "";
+  let initialProductHandled = false;
 
   function formatRupiah(num) {
     return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -513,22 +537,26 @@
     return `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${clean}`;
   }
 
-  async function fetchJsonWithFallback(apiUrl, rawUrl, localUrl) {
+  async function fetchJsonRealtime(apiBaseUrl, rawUrl, localUrl) {
+    const bust = Date.now();
     try {
-      const apiRes = await fetch(apiUrl, {
-        headers: { "Accept": "application/vnd.github.raw+json" },
+      const apiRes = await fetch(`${apiBaseUrl}&t=${bust}`, {
+        headers: {
+          "Accept": "application/vnd.github.raw+json",
+          "Cache-Control": "no-cache"
+        },
         cache: "no-store"
       });
       if (apiRes.ok) return await apiRes.json();
     } catch (e) {}
 
     try {
-      const rawRes = await fetch(rawUrl + "?t=" + Date.now(), { cache: "no-store" });
+      const rawRes = await fetch(`${rawUrl}?t=${bust}`, { cache: "no-store" });
       if (rawRes.ok) return await rawRes.json();
     } catch (e) {}
 
     try {
-      const localRes = await fetch(localUrl + "?t=" + Date.now(), { cache: "no-store" });
+      const localRes = await fetch(`${localUrl}?t=${bust}`, { cache: "no-store" });
       if (localRes.ok) return await localRes.json();
     } catch (e) {}
 
@@ -537,8 +565,8 @@
 
   async function fetchLatestStoreData() {
     const [catalogJson, statusJson] = await Promise.all([
-      fetchJsonWithFallback(CATALOG_API_URL, CATALOG_RAW_URL, "./data/catalog.json"),
-      fetchJsonWithFallback(ORDER_STATUS_API_URL, ORDER_STATUS_RAW_URL, "./data/order_status.json")
+      fetchJsonRealtime(CATALOG_API_BASE, CATALOG_RAW_URL, "./data/catalog.json"),
+      fetchJsonRealtime(ORDER_STATUS_API_BASE, ORDER_STATUS_RAW_URL, "./data/order_status.json")
     ]);
 
     if (catalogJson) {
@@ -597,6 +625,16 @@
       populateCategories();
       renderProducts();
       renderOrderTracker();
+
+      if (!initialProductHandled && storeData.products.length > 0) {
+        initialProductHandled = true;
+        const params = new URLSearchParams(window.location.search);
+        const sharedCode = params.get("produk");
+        if (sharedCode) {
+          const found = storeData.products.find(p => p.code.toLowerCase() === sharedCode.toLowerCase());
+          if (found) openCheckout(found.code);
+        }
+      }
     } catch (err) {
       console.error("Gagal memuat data terbaru:", err);
     } finally {
@@ -634,6 +672,7 @@
     grid.innerHTML = list.map(p => {
       const effectiveStock = getProductEffectiveStock(p);
       const isPo = Boolean(p.isPreOrder);
+      const isPickupOnly = Boolean(p.pickupOnly);
       const isOut = !isPo && effectiveStock <= 0;
 
       const imgUrl = resolveAssetUrl(p.image);
@@ -653,7 +692,7 @@
         : (isOut ? "Stok Habis" : `Stok: ${effectiveStock} ${p.unit || "pcs"}`);
 
       const btnClass = isOut ? "btn-outline" : (isPo ? "btn-purple" : "btn-primary");
-      const btnLabel = isOut ? "Stok Habis" : (isPo ? "⏳ Pesan Pre-Order" : "🛒 Pesan Sekarang");
+      const btnLabel = isOut ? "Stok Habis" : (isPo ? "⏳ Pre-Order" : "🛒 Pesan");
 
       return `
         <div class="product-card">
@@ -664,6 +703,7 @@
             <div class="badge-stack-left">
               ${hasPromo ? `<span class="promo-pill">PROMO</span>` : ""}
               ${isPo ? `<span class="po-pill">PRE-ORDER</span>` : ""}
+              ${isPickupOnly ? `<span class="pickup-pill">AMBIL DI TOKO</span>` : ""}
             </div>
             <span class="stock-pill ${isOut ? "stock-empty" : ""}">
               ${stockBadgeText}
@@ -673,18 +713,52 @@
             <div class="product-cat">${p.category || "Umum"}</div>
             <div class="product-title">${p.name}</div>
             <div class="product-desc">${p.description || ""}</div>
+            ${isPickupOnly ? `<div class="pickup-info-line">🏪 Hanya untuk ambil ke toko (tidak tahan lama)</div>` : ""}
             ${isPo ? `<div class="po-info-line">⏳ Pre-Order${p.preOrderNote ? ` • ${p.preOrderNote}` : ""}</div>` : ""}
             <div class="price-block">
               ${hasPromo ? `<span class="price-strike">${formatRupiah(origPrice)}</span>` : ""}
               <div class="product-price">${priceText}</div>
             </div>
-            <button class="${btnClass}" ${isOut ? "disabled" : ""} onclick="openCheckout('${p.code}')">
-              ${btnLabel}
-            </button>
+            <div class="card-action-row">
+              <button class="${btnClass}" style="flex:1;" ${isOut ? "disabled" : ""} onclick="openCheckout('${p.code}')">
+                ${btnLabel}
+              </button>
+              <button type="button" class="btn-outline" onclick="shareProduct('${p.code}', this)" title="Bagikan Produk">
+                📤 Share
+              </button>
+            </div>
           </div>
         </div>
       `;
     }).join("");
+  }
+
+  function shareProduct(code, btnEl) {
+    const prod = (storeData.products || []).find(p => p.code === code);
+    if (!prod) return;
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    const shareUrl = `${baseUrl}?produk=${encodeURIComponent(prod.code)}`;
+    const minP = (prod.variants && prod.variants.length)
+      ? Math.min(...prod.variants.map(v => Number(v.price || prod.price)))
+      : Number(prod.price || 0);
+    const shareText = `Cek *${prod.name}* (${formatRupiah(minP)}) di ${storeData.store?.name || "DS STORE"}:\n${shareUrl}`;
+
+    if (navigator.share) {
+      navigator.share({
+        title: prod.name,
+        text: `${prod.name} - ${formatRupiah(minP)}`,
+        url: shareUrl
+      }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareText).then(() => {
+        const old = btnEl.textContent;
+        btnEl.textContent = "✅ Tersalin";
+        setTimeout(() => { btnEl.textContent = old; }, 2000);
+      });
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+    }
   }
 
   function openCheckout(code) {
@@ -696,6 +770,8 @@
     calculatedShipping = 0;
 
     const isPo = Boolean(selectedProduct.isPreOrder);
+    const isPickupOnly = Boolean(selectedProduct.pickupOnly);
+
     document.getElementById("modalProductTitle").textContent = selectedProduct.name;
     document.getElementById("modalUnitLabel").textContent = selectedProduct.unit || "pcs";
 
@@ -705,6 +781,14 @@
       poNotice.textContent = `⏳ Produk Pre-Order${selectedProduct.preOrderNote ? ` (${selectedProduct.preOrderNote})` : ""}`;
     } else {
       poNotice.style.display = "none";
+    }
+
+    const pickupNotice = document.getElementById("modalPickupNotice");
+    if (isPickupOnly) {
+      pickupNotice.style.display = "block";
+      pickupNotice.textContent = "🏪 Produk ini khusus untuk diambil langsung ke toko (layanan kurir tidak tersedia).";
+    } else {
+      pickupNotice.style.display = "none";
     }
 
     const varSelect = document.getElementById("modalVariant");
@@ -732,7 +816,14 @@
     shipSelect.value = "Ambil di Toko";
     document.getElementById("deliveryFields").style.display = "none";
 
-    if (!isCourierAvailable()) {
+    if (isPickupOnly) {
+      if (deliveryOpt) {
+        deliveryOpt.disabled = true;
+        deliveryOpt.textContent = "Antar Kurir Toko (Khusus Ambil di Toko)";
+      }
+      courierWarn.style.display = "block";
+      courierWarn.textContent = "🏪 Produk jajanan / tidak tahan lama hanya dapat diambil langsung ke toko.";
+    } else if (!isCourierAvailable()) {
       if (deliveryOpt) {
         deliveryOpt.disabled = true;
         deliveryOpt.textContent = "Antar Kurir Toko (Sedang Offline)";
@@ -933,7 +1024,7 @@
     const unit = selectedProduct.unit || "pcs";
 
     const lines = [
-      `*ORDER BARU - ${storeData.store?.name || "DS STORE"}*`,
+      "*ORDER BARU - DS STORE*",
       `Kode Order : #${orderId}`,
       `Produk : ${selectedProduct.name} [${selectedProduct.code}]`,
       `Varian : ${variantName}`,
@@ -1026,7 +1117,7 @@
             ⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>
             Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.
           </div>
-          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 12 detik</div>
+          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 10 detik</div>
           <div class="btn-row">
             ${saved.waUrl ? `<button class="btn-primary" onclick="window.open('${saved.waUrl}', '_blank')">📲 Kirim Ulang ke WhatsApp</button>` : ""}
             <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Sekarang</button>
@@ -1078,15 +1169,8 @@
 
   refreshAll(false);
   setInterval(() => {
-    const saved = getSavedOrder();
-    if (!saved) return;
-    const cleanId = normalizeOrderId(saved.orderId);
-    const remote = (storeData.orders || {})[cleanId];
-    const st = String(remote?.status || "").toUpperCase();
-    if (!st.includes("LUNAS") && !st.includes("BATAL")) {
-      refreshAll(false);
-    }
-  }, 12000);
+    refreshAll(false);
+  }, 10000);
 </script>
 
 </body>
