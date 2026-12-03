@@ -1,8 +1,16 @@
 {
-  "updatedAt": 1796302782315,
+  "updatedAt": 1796302793498,
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "Q-002",
+    "waitingCount": 1
   },
-  "orders": {}
+  "orders": {
+    "DS-5996": {
+      "status": "ANTREAN",
+      "queue": "Q-002",
+      "note": "Pesanan sudah masuk antrean toko (Q-002).",
+      "cancelReason": "",
+      "updatedAt": "03\/12 19:59"
+    }
+  }
 }
