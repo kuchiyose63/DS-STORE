@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 19:51:53",
+  "updatedAt": 1796302475723,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -36,7 +36,8 @@
       "description": "Cilok Bumbu Kacang",
       "originalPrice": 12000,
       "isPreOrder": false,
-      "preOrderNote": "1 hari"
+      "preOrderNote": "1 hari",
+      "pickupOnly": false
     },
     {
       "code": "KOPI-R250",
@@ -67,7 +68,8 @@
       "description": "Sangrai medium-dark, aroma kuat dan body tebal.",
       "originalPrice": 34000,
       "isPreOrder": true,
-      "preOrderNote": ""
+      "preOrderNote": "",
+      "pickupOnly": false
     }
   ]
 }
