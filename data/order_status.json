@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796338442925,
+  "updatedAt": 1796338456817,
   "queue": {
     "currentServing": "Q-001",
     "waitingCount": 1
   },
   "orders": {
     "DS-3548": {
-      "status": "ANTREAN",
+      "status": "SIAP DIAMBIL",
       "shippingMethod": "Ambil di Toko",
       "queue": "Q-001",
-      "note": "Pesanan sudah masuk antrean toko (Q-001).",
+      "note": "Pesanan sudah siap diambil di toko.",
       "cancelReason": "",
-      "updatedAt": "04\/12 05:54:02"
+      "updatedAt": "04\/12 05:54:16"
     }
   }
 }
