@@ -139,6 +139,7 @@
       transition: opacity 0.15s;
     }
     button:active { opacity: 0.8; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
@@ -324,6 +325,11 @@
       border-radius: 8px;
       font-size: 0.88rem;
     }
+    .buyer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
     .payment-guide-box {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
@@ -356,6 +362,12 @@
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .summary-total { font-weight: 800; font-size: 0.96rem; color: var(--accent-dark); border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px; }
     .warn-text { color: var(--danger); font-size: 0.78rem; margin-top: 4px; font-weight: 600; }
+    .channel-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -408,6 +420,17 @@
     <h2 id="modalProductTitle">Pesan Produk</h2>
     <div id="modalPoNotice" class="po-info-line" style="display:none; width:100%;"></div>
     <div id="modalPickupNotice" class="pickup-info-line" style="display:none; width:100%;"></div>
+
+    <div class="buyer-grid">
+      <div class="field">
+        <label>Nama Pemesan</label>
+        <input type="text" id="modalBuyerName" placeholder="Nama Anda" />
+      </div>
+      <div class="field">
+        <label>No. WhatsApp Anda</label>
+        <input type="tel" id="modalBuyerPhone" placeholder="0812xxxxxxxx" />
+      </div>
+    </div>
 
     <div class="field">
       <label>Pilih Varian</label>
@@ -462,15 +485,18 @@
 
     <div class="btn-row">
       <button type="button" class="btn-outline" style="flex:1;" onclick="closeModal()">Batal</button>
-      <button type="button" id="btnSendWa" class="btn-primary" style="flex:2;" onclick="submitOrderToWhatsApp()">📲 Pesan via WhatsApp</button>
+      <button type="button" id="btnSendOrder" class="btn-primary" style="flex:2;" onclick="submitOrder()">🚀 Kirim Pesanan</button>
     </div>
+    <div id="orderChannelHint" class="channel-hint"></div>
   </div>
 </div>
 
 <script>
   const CATALOG_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/catalog.json";
   const ORDER_STATUS_RAW_URL = "https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/data/order_status.json";
-  const STORAGE_KEY = "ds_store_active_order_v2";
+  const DEFAULT_WORKER_URL = "https://dsstoreorder.droidtester63.workers.dev";
+  const STORAGE_KEY = "ds_store_active_order_v3";
+  const BUYER_PROFILE_KEY = "ds_store_buyer_profile_v1";
 
   let storeData = {
     store: {
@@ -487,7 +513,9 @@
       courierOnline: true,
       courierOfflineMsg: "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya",
       bankInfo: "",
-      qrisImage: ""
+      qrisImage: "",
+      orderChannel: "telegram",
+      workerUrl: DEFAULT_WORKER_URL
     },
     queue: { currentServing: "-", waitingCount: 0 },
     orders: {},
@@ -501,6 +529,7 @@
   let lastCheckedAt = "";
   let initialProductHandled = false;
   let isFetchingNow = false;
+  let isSubmittingOrder = false;
 
   function formatRupiah(num) {
     return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -508,6 +537,16 @@
 
   function normalizeOrderId(id) {
     return String(id || "").replace(/^#/, "").trim().toUpperCase();
+  }
+
+  function isTelegramChannelActive() {
+    const ch = String(storeData.store?.orderChannel || "telegram").trim().toLowerCase();
+    return ch === "telegram";
+  }
+
+  function getActiveWorkerUrl() {
+    const url = String(storeData.store?.workerUrl || DEFAULT_WORKER_URL).trim().replace(/\/+$/, "");
+    return url || DEFAULT_WORKER_URL;
   }
 
   function isCourierAvailable() {
@@ -753,6 +792,21 @@
     }
   }
 
+  function loadBuyerProfile() {
+    try {
+      const raw = localStorage.getItem(BUYER_PROFILE_KEY);
+      return raw ? JSON.parse(raw) : { name: "", phone: "" };
+    } catch (e) {
+      return { name: "", phone: "" };
+    }
+  }
+
+  function saveBuyerProfile(name, phone) {
+    try {
+      localStorage.setItem(BUYER_PROFILE_KEY, JSON.stringify({ name, phone }));
+    } catch (e) {}
+  }
+
   function openCheckout(code) {
     selectedProduct = (storeData.products || []).find(p => p.code === code);
     if (!selectedProduct) return;
@@ -760,6 +814,10 @@
     buyerLat = null;
     buyerLng = null;
     calculatedShipping = 0;
+
+    const savedBuyer = loadBuyerProfile();
+    document.getElementById("modalBuyerName").value = savedBuyer.name || "";
+    document.getElementById("modalBuyerPhone").value = savedBuyer.phone || "";
 
     const isPo = Boolean(selectedProduct.isPreOrder);
     const isPickupOnly = Boolean(selectedProduct.pickupOnly);
@@ -836,6 +894,16 @@
     document.getElementById("modalPayment").value = "Tunai / COD";
     onPaymentMethodChange();
 
+    const sendBtn = document.getElementById("btnSendOrder");
+    const hintEl = document.getElementById("orderChannelHint");
+    if (isTelegramChannelActive()) {
+      sendBtn.textContent = "🚀 Kirim Pesanan Sekarang";
+      hintEl.textContent = "Pesanan langsung masuk ke sistem admin (cadangan otomatis via WhatsApp).";
+    } else {
+      sendBtn.textContent = "📲 Pesan via WhatsApp";
+      hintEl.textContent = "Anda akan diarahkan ke chat WhatsApp admin toko.";
+    }
+
     recalculateCheckout();
     document.getElementById("checkoutModal").classList.add("open");
   }
@@ -876,9 +944,9 @@
       html += `<button type="button" class="btn-blue" style="width:100%; margin-top:6px; padding:6px 10px;" onclick="copyBankAccount(this)">📋 Salin No. Rekening</button>`;
     }
     if (!qrisUrl && !bankInfo) {
-      html += `<span>Nomor rekening / QRIS akan dikirimkan admin melalui WhatsApp setelah pesanan masuk.</span>`;
+      html += `<span>Nomor rekening / QRIS akan dikonfirmasi admin setelah pesanan masuk.</span>`;
     } else {
-      html += `<div style="margin-top:6px; font-size:0.74rem; color:#166534;">*Kirim bukti transfer di chat WhatsApp setelah menekan tombol pesan di bawah.</div>`;
+      html += `<div style="margin-top:6px; font-size:0.74rem; color:#166534;">*Sertakan Kode Order saat mengirim bukti transfer ke WhatsApp admin.</div>`;
     }
 
     box.innerHTML = html;
@@ -935,7 +1003,7 @@
         recalculateCheckout();
       },
       () => {
-        statusEl.textContent = "⚠️ Gagal membaca GPS. Menggunakan ongkir dasar; admin akan konfirmasi via WA.";
+        statusEl.textContent = "⚠️ Gagal membaca GPS. Menggunakan ongkir dasar; admin akan konfirmasi.";
         calculatedShipping = Number(storeData.store?.minShippingFee || 5000);
         recalculateCheckout();
       },
@@ -966,17 +1034,15 @@
     const method = document.getElementById("modalShipping").value;
     const minDelivery = Number(storeData.store?.minDeliveryOrder || 30000);
     const warnEl = document.getElementById("minOrderWarning");
-    const sendBtn = document.getElementById("btnSendWa");
+    const sendBtn = document.getElementById("btnSendOrder");
 
     if (method === "Antar Kurir Toko" && subtotal < minDelivery) {
       warnEl.style.display = "block";
       warnEl.textContent = `Minimal belanja untuk layanan antar adalah ${formatRupiah(minDelivery)}. Tambah jumlah item atau pilih Ambil di Toko.`;
       sendBtn.disabled = true;
-      sendBtn.style.opacity = "0.5";
     } else {
       warnEl.style.display = "none";
-      sendBtn.disabled = false;
-      sendBtn.style.opacity = "1";
+      if (!isSubmittingOrder) sendBtn.disabled = false;
     }
 
     const shipFee = method === "Antar Kurir Toko" ? calculatedShipping : 0;
@@ -987,8 +1053,35 @@
     document.getElementById("sumTotal").textContent = formatRupiah(total);
   }
 
-  function submitOrderToWhatsApp() {
-    if (!selectedProduct) return;
+  async function sendOrderViaTelegramWorker(orderText) {
+    const workerUrl = getActiveWorkerUrl();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+
+    try {
+      const resp = await fetch(workerUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: orderText }),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!resp.ok) return { ok: false, error: `HTTP ${resp.status}` };
+      const data = await resp.json();
+      return { ok: Boolean(data && data.ok), error: data?.error || "" };
+    } catch (err) {
+      clearTimeout(timer);
+      return { ok: false, error: err.message || "Network error" };
+    }
+  }
+
+  async function submitOrder() {
+    if (!selectedProduct || isSubmittingOrder) return;
+
+    const buyerName = document.getElementById("modalBuyerName").value.trim() || "Pelanggan Web";
+    const buyerPhone = document.getElementById("modalBuyerPhone").value.trim();
+    saveBuyerProfile(buyerName === "Pelanggan Web" ? "" : buyerName, buyerPhone);
+
     const varSelect = document.getElementById("modalVariant");
     const opt = varSelect.options[varSelect.selectedIndex];
     const variantName = opt?.dataset.name || "Standar";
@@ -1018,6 +1111,8 @@
     const lines = [
       "*ORDER BARU - DS STORE*",
       `Kode Order : #${orderId}`,
+      `Nama : ${buyerName}`,
+      `No. WA : ${buyerPhone || "-"}`,
       `Produk : ${selectedProduct.name} [${selectedProduct.code}]`,
       `Varian : ${variantName}`,
       `Jumlah : ${qty} ${unit}`,
@@ -1031,8 +1126,30 @@
       `Catatan : ${finalNotes}`
     ];
 
+    const fullOrderText = lines.join("\n");
     const waPhone = (storeData.store?.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
-    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(fullOrderText)}`;
+
+    const sendBtn = document.getElementById("btnSendOrder");
+    const prevBtnText = sendBtn.textContent;
+    let sentViaTelegram = false;
+
+    if (isTelegramChannelActive()) {
+      isSubmittingOrder = true;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "⏳ Mengirim pesanan...";
+
+      const tgRes = await sendOrderViaTelegramWorker(fullOrderText);
+      isSubmittingOrder = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = prevBtnText;
+
+      if (tgRes.ok) {
+        sentViaTelegram = true;
+      } else {
+        console.warn("Worker Telegram gagal, auto-fallback ke WhatsApp:", tgRes.error);
+      }
+    }
 
     const draftOrder = {
       orderId,
@@ -1042,6 +1159,7 @@
       unit,
       total,
       shippingMethod: method,
+      sentVia: sentViaTelegram ? "telegram" : "whatsapp",
       waUrl,
       createdAt: Date.now()
     };
@@ -1049,7 +1167,10 @@
 
     closeModal();
     renderOrderTracker();
-    window.open(waUrl, "_blank");
+
+    if (!sentViaTelegram) {
+      window.open(waUrl, "_blank");
+    }
   }
 
   function getSavedOrder() {
@@ -1080,6 +1201,7 @@
       unit: existing && existing.orderId === clean ? existing.unit : "item",
       total: existing && existing.orderId === clean ? existing.total : 0,
       shippingMethod: existing && existing.orderId === clean ? (existing.shippingMethod || "") : "",
+      sentVia: existing && existing.orderId === clean ? (existing.sentVia || "telegram") : "telegram",
       waUrl: existing && existing.orderId === clean ? existing.waUrl : "",
       createdAt: Date.now()
     };
@@ -1101,20 +1223,25 @@
     const remote = ordersMap[cleanId] || ordersMap["#" + cleanId] || null;
 
     if (!remote) {
+      const isTgSent = saved.sentVia === "telegram";
       container.innerHTML = `
-        <div class="order-tracker tracker-unconfirmed">
+        <div class="order-tracker ${isTgSent ? "tracker-active" : "tracker-unconfirmed"}">
           <div class="tracker-header">
             <strong>Kode Order: #${cleanId}</strong>
-            <span class="badge bg-warn">BELUM MASUK ADMIN</span>
+            <span class="badge ${isTgSent ? "bg-blue" : "bg-warn"}">
+              ${isTgSent ? "TERKIRIM KE ADMIN" : "BELUM MASUK ADMIN"}
+            </span>
           </div>
           <div class="tracker-msg">
-            ⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>
-            Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.
+            ${isTgSent
+              ? `✅ <strong>Pesanan #${cleanId} (${saved.productName}) sudah dikirim ke sistem toko.</strong><br/>Menunggu admin menerima & memasukkan ke nomor antrean. Status di layar ini otomatis terbarui setiap 12 detik.`
+              : `⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.`
+            }
           </div>
           <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 12 detik</div>
           <div class="btn-row">
-            ${saved.waUrl ? `<button class="btn-primary" onclick="window.open('${saved.waUrl}', '_blank')">📲 Kirim Ulang ke WhatsApp</button>` : ""}
             <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Sekarang</button>
+            ${saved.waUrl ? `<button class="${isTgSent ? "btn-outline" : "btn-primary"}" onclick="window.open('${saved.waUrl}', '_blank')">📲 ${isTgSent ? "Chat / Kirim Bukti ke WA" : "Kirim Ulang ke WhatsApp"}</button>` : ""}
             <button class="btn-outline" onclick="clearSavedOrder()">Batalkan / Hapus</button>
           </div>
         </div>
@@ -1160,6 +1287,7 @@
         <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"} (auto 12 dtk)</div>
         <div class="btn-row">
           <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Terbaru</button>
+          ${saved.waUrl ? `<button class="btn-outline" onclick="window.open('${saved.waUrl}', '_blank')">💬 Hubungi Admin WA</button>` : ""}
           ${(isPaid || isCancelled) ? `<button class="btn-dark" onclick="clearSavedOrder()">✓ Tutup Status Ini</button>` : ""}
         </div>
       </div>
