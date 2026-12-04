@@ -1,17 +1,8 @@
 {
-  "updatedAt": 1796384482938,
+  "updatedAt": 1796384729493,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
   },
-  "orders": {
-    "DS-2877": {
-      "status": "LUNAS",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1840",
-      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
-      "cancelReason": "",
-      "updatedAt": "04\/12 18:41:22"
-    }
-  }
+  "orders": {}
 }
