@@ -1,17 +1,8 @@
 {
-  "updatedAt": 1796351810097,
+  "updatedAt": 1796351822686,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
   },
-  "orders": {
-    "DS-6304": {
-      "status": "LUNAS",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-0936",
-      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
-      "cancelReason": "",
-      "updatedAt": "04\/12 09:36:50"
-    }
-  }
+  "orders": {}
 }
