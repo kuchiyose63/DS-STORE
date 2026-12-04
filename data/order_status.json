@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796402744306,
+  "updatedAt": 1796402770341,
   "queue": {
-    "currentServing": "A-2344",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-1715": {
-      "status": "SIAP DIAMBIL",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-2344",
-      "note": "Pesanan sudah siap diambil di toko.",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:45:44"
+      "updatedAt": "04\/12 23:46:10"
     }
   }
 }
