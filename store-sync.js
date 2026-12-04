@@ -24,12 +24,9 @@
   async function fetchJsonNoCache(url) {
     const sep = url.includes("?") ? "&" : "?";
     const fullUrl = `${url}${sep}t=${Date.now()}`;
-    const res = await fetch(fullUrl, {
-      cache: "no-store",
-      headers: { "Pragma": "no-cache" }
-    });
+    const res = await fetch(fullUrl, { cache: "no-store" });
     if (!res.ok) {
-      throw new Error(`HTTP ${res.status} saat mengambil ${url}`);
+      throw new Error(`HTTP ${res.status}`);
     }
     return res.json();
   }
@@ -64,6 +61,7 @@
 
     if (isOpen) {
       containerEl.className = "store-banner store-banner--open";
+      containerEl.style.display = "flex";
       containerEl.innerHTML = `
         <strong>🟢 TOKO BUKA</strong>
         <span>Jam operasional: ${openHour} – ${closeHour} WIB</span>
@@ -72,6 +70,7 @@
       const msg = storeCfg?.closedMessage ||
         "Toko sedang tutup. Pesanan tetap diterima dan akan diproses saat jam buka.";
       containerEl.className = "store-banner store-banner--closed";
+      containerEl.style.display = "flex";
       containerEl.innerHTML = `
         <strong>🔴 TOKO TUTUP (${openHour} – ${closeHour} WIB)</strong>
         <span>${msg}</span>
