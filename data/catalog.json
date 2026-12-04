@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796364525798,
+  "updatedAt": 1796364566406,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -41,7 +41,7 @@
       "image": "images\/cilo-1k_163.jpg",
       "description": "Cilok Bumbu Kacang",
       "originalPrice": 12000,
-      "isFlashSale": false,
+      "isFlashSale": true,
       "isPreOrder": false,
       "preOrderNote": "1 hari",
       "poDeadline": "",
