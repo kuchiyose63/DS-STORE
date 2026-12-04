@@ -1,8 +1,17 @@
 {
-  "updatedAt": 1796406865946,
+  "updatedAt": 1796407015653,
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "A-0056",
+    "waitingCount": 1
   },
-  "orders": {}
+  "orders": {
+    "DS-2368": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-0056",
+      "note": "Pesanan sudah masuk antrean toko (A-0056).",
+      "cancelReason": "",
+      "updatedAt": "05\/12 00:56:55"
+    }
+  }
 }
