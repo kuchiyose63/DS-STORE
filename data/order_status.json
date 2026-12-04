@@ -1,8 +1,8 @@
 {
-  "updatedAt": 1796353219912,
+  "updatedAt": 1796353222597,
   "queue": {
     "currentServing": "A-1000",
-    "waitingCount": 2
+    "waitingCount": 1
   },
   "orders": {
     "DS-9843": {
@@ -11,15 +11,15 @@
       "queue": "A-1000",
       "note": "Pesanan sudah masuk antrean toko (A-1000).",
       "cancelReason": "",
-      "updatedAt": "04\/12 10:00:19"
+      "updatedAt": "04\/12 10:00:22"
     },
     "DS-5317": {
-      "status": "ANTREAN",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1000",
-      "note": "Pesanan sudah masuk antrean toko (A-1000).",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 10:00:19"
+      "updatedAt": "04\/12 10:00:22"
     },
     "DS-6304": {
       "status": "LUNAS",
@@ -27,7 +27,7 @@
       "queue": "A-1000",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 10:00:19"
+      "updatedAt": "04\/12 10:00:22"
     }
   }
 }
