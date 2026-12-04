@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796365147398,
+  "updatedAt": 1796365182817,
   "queue": {
     "currentServing": "A-1318",
     "waitingCount": 1
   },
   "orders": {
     "DS-9005": {
-      "status": "DIPROSES",
+      "status": "SIAP DIAMBIL",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1318",
-      "note": "Pesanan sedang disiapkan \/ dikemas oleh toko.",
+      "note": "Pesanan sudah siap diambil di toko.",
       "cancelReason": "",
-      "updatedAt": "04\/12 13:19:07"
+      "updatedAt": "04\/12 13:19:42"
     },
     "DS-7634": {
       "status": "BATAL",
@@ -19,7 +19,7 @@
       "queue": "A-1312",
       "note": "Pesanan dibatalkan oleh toko.",
       "cancelReason": "Stok produk habis",
-      "updatedAt": "04\/12 13:19:07"
+      "updatedAt": "04\/12 13:19:42"
     },
     "POS-3293": {
       "status": "LUNAS",
@@ -27,7 +27,7 @@
       "queue": "POS-130515",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 13:19:07"
+      "updatedAt": "04\/12 13:19:42"
     }
   }
 }
