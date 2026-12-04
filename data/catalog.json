@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796385698611,
+  "updatedAt": 1796385978699,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -30,7 +30,7 @@
       "price": 10000,
       "costPrice": 9000,
       "unit": "pcs",
-      "stock": 0,
+      "stock": 1,
       "variants": [
         {
           "name": "Standar",
