@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796402691775,
+  "updatedAt": 1796402744306,
   "queue": {
     "currentServing": "A-2344",
     "waitingCount": 1
   },
   "orders": {
     "DS-1715": {
-      "status": "ANTREAN",
+      "status": "SIAP DIAMBIL",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-2344",
-      "note": "Pesanan sudah masuk antrean toko (A-2344).",
+      "note": "Pesanan sudah siap diambil di toko.",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:44:51"
+      "updatedAt": "04\/12 23:45:44"
     }
   }
 }
