@@ -1,17 +1,8 @@
 {
-  "updatedAt": 1796353195033,
+  "updatedAt": 1796353201350,
   "queue": {
-    "currentServing": "A-0958",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
-  "orders": {
-    "DS-9843": {
-      "status": "DIPROSES",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-0958",
-      "note": "Pesanan sedang disiapkan \/ dikemas oleh toko.",
-      "cancelReason": "",
-      "updatedAt": "04\/12 09:59:55"
-    }
-  }
+  "orders": {}
 }
