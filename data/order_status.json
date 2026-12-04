@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796403104695,
+  "updatedAt": 1796405171652,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
@@ -11,7 +11,7 @@
       "queue": "A-2350",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:51:44"
+      "updatedAt": "05\/12 00:26:11"
     },
     "DS-9843": {
       "status": "LUNAS",
@@ -19,7 +19,7 @@
       "queue": "Q-001",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:51:44"
+      "updatedAt": "05\/12 00:26:11"
     },
     "POS-9918": {
       "status": "LUNAS",
@@ -27,7 +27,7 @@
       "queue": "POS-234811",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:51:44"
+      "updatedAt": "05\/12 00:26:11"
     },
     "DS-1715": {
       "status": "LUNAS",
@@ -35,7 +35,7 @@
       "queue": "A-2344",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:51:44"
+      "updatedAt": "05\/12 00:26:11"
     }
   }
 }
