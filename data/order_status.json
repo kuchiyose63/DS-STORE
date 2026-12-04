@@ -1,33 +1,57 @@
 {
-  "updatedAt": 1796372358996,
+  "updatedAt": 1796376766348,
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "A-1528",
+    "waitingCount": 7
   },
   "orders": {
     "DS-9005": {
-      "status": "BATAL",
+      "status": "ANTREAN",
       "shippingMethod": "Ambil di Toko",
-      "queue": "A-1318",
-      "note": "Pesanan dibatalkan oleh toko.",
-      "cancelReason": "Not respon",
-      "updatedAt": "04\/12 15:19:18"
+      "queue": "A-1528",
+      "note": "Pesanan sudah masuk antrean toko (A-1528).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 16:32:46"
     },
     "DS-7634": {
-      "status": "BATAL",
+      "status": "ANTREAN",
       "shippingMethod": "Ambil di Toko",
-      "queue": "A-1312",
-      "note": "Pesanan dibatalkan oleh toko.",
-      "cancelReason": "Stok produk habis",
-      "updatedAt": "04\/12 15:19:18"
-    },
-    "POS-3293": {
-      "status": "LUNAS",
-      "shippingMethod": "Kasir Toko (Offline)",
-      "queue": "POS-130515",
-      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
+      "queue": "A-1528",
+      "note": "Pesanan sudah masuk antrean toko (A-1528).",
       "cancelReason": "",
-      "updatedAt": "04\/12 15:19:18"
+      "updatedAt": "04\/12 16:32:46"
+    },
+    "DS-6232": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-1528",
+      "note": "Pesanan sudah masuk antrean toko (A-1528).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 16:32:46"
+    },
+    "DS-9843": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-1528",
+      "note": "Pesanan sudah masuk antrean toko (A-1528).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 16:32:46"
+    },
+    "DS-5317": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-1528",
+      "note": "Pesanan sudah masuk antrean toko (A-1528).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 16:32:46"
+    },
+    "DS-6304": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-1528",
+      "note": "Pesanan sudah masuk antrean toko (A-1528).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 16:32:46"
     }
   }
 }
