@@ -1,8 +1,17 @@
 {
-  "updatedAt": 1796364273541,
+  "updatedAt": 1796364317402,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
   },
-  "orders": {}
+  "orders": {
+    "POS-3293": {
+      "status": "LUNAS",
+      "shippingMethod": "Kasir Toko (Offline)",
+      "queue": "POS-130515",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
+      "cancelReason": "",
+      "updatedAt": "04\/12 13:05:17"
+    }
+  }
 }
