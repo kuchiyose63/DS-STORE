@@ -1,17 +1,25 @@
 {
-  "updatedAt": 1796402770341,
+  "updatedAt": 1796402893991,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
   },
   "orders": {
+    "POS-9918": {
+      "status": "LUNAS",
+      "shippingMethod": "Kasir Toko (Offline)",
+      "queue": "POS-234811",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
+      "cancelReason": "",
+      "updatedAt": "04\/12 23:48:13"
+    },
     "DS-1715": {
       "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-2344",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 23:46:10"
+      "updatedAt": "04\/12 23:48:13"
     }
   }
 }
