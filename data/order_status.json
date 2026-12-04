@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796384452193,
+  "updatedAt": 1796384470382,
   "queue": {
     "currentServing": "A-1840",
     "waitingCount": 1
   },
   "orders": {
     "DS-2877": {
-      "status": "DIPROSES",
+      "status": "SIAP DIAMBIL",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1840",
-      "note": "Pesanan sedang disiapkan \/ dikemas oleh toko.",
+      "note": "Pesanan sudah siap diambil di toko.",
       "cancelReason": "",
-      "updatedAt": "04\/12 18:40:52"
+      "updatedAt": "04\/12 18:41:10"
     }
   }
 }
