@@ -1,8 +1,17 @@
 {
-  "updatedAt": 1796384729493,
+  "updatedAt": 1796385546046,
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "Q-001",
+    "waitingCount": 1
   },
-  "orders": {}
+  "orders": {
+    "DS-4671": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "Q-001",
+      "note": "Pesanan sudah masuk antrean toko (Q-001).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 18:59:06"
+    }
+  }
 }
