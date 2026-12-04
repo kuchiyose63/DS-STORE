@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796402546379,
+  "updatedAt": 1796402601040,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -13,7 +13,7 @@
     "maxDeliveryKm": 15,
     "storeOpen": true,
     "openHour": "08:00",
-    "closeHour": "21:00",
+    "closeHour": "23:45",
     "closedMessage": "Toko sedang tutup. Pesanan tetap diterima dan akan diproses saat jam buka.",
     "courierOnline": true,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
