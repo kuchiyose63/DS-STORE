@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796385716546,
+  "updatedAt": 1796385803775,
   "queue": {
-    "currentServing": "Q-001",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-4671": {
-      "status": "SIAP DIAMBIL",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "Q-001",
-      "note": "Pesanan sudah siap diambil di toko.",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 19:01:56"
+      "updatedAt": "04\/12 19:03:23"
     }
   }
 }
