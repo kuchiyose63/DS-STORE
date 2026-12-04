@@ -68,6 +68,25 @@
     }
     .queue-banner strong { color: #1d4ed8; }
 
+    /* Banner Toko Tutup & Jam Operasional */
+    .store-closed-banner {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+    .store-closed-banner strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
     /* Banner Kurir Offline */
     .courier-banner {
       background: #fffbeb;
@@ -558,6 +577,17 @@
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .summary-total { font-weight: 800; font-size: 0.96rem; color: var(--accent-dark); border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px; }
     .warn-text { color: var(--danger); font-size: 0.78rem; margin-top: 4px; font-weight: 600; }
+    .closed-modal-note {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
+    }
     .channel-hint {
       font-size: 0.74rem;
       color: var(--muted);
@@ -584,6 +614,9 @@
     <div>Antrean Dilayani: <strong id="queueServing">-</strong></div>
     <div>Dalam Antrean: <strong id="queueWaiting">0</strong></div>
   </div>
+
+  <!-- Banner Toko Tutup & Jam Operasional -->
+  <div id="storeClosedBanner" class="store-closed-banner"></div>
 
   <!-- Banner Status Kurir Offline -->
   <div id="courierOfflineBanner" class="courier-banner"></div>
@@ -626,6 +659,7 @@
 <div id="checkoutModal" class="modal-backdrop">
   <div class="modal">
     <h2 id="modalProductTitle">Pesan Produk</h2>
+    <div id="modalClosedNote" class="closed-modal-note"></div>
     <div id="modalPoNotice" class="po-info-line" style="display:none; width:100%;"></div>
     <div id="modalPickupNotice" class="pickup-info-line" style="display:none; width:100%;"></div>
 
@@ -705,7 +739,7 @@
   const DEFAULT_WORKER_URL = "https://dsstoreorder.droidtester63.workers.dev";
   const STORAGE_KEY = "ds_store_active_order_v3";
   const BUYER_PROFILE_KEY = "ds_store_buyer_profile_v1";
-  const STORE_CACHE_KEY = "ds_store_catalog_cache_v3";
+  const STORE_CACHE_KEY = "ds_store_catalog_cache_v4";
   const LOCAL_SOLD_BONUS_KEY = "ds_store_sold_bonus_v1";
 
   let storeData = {
@@ -720,6 +754,10 @@
       shippingRatePerKm: 2500,
       minShippingFee: 5000,
       maxDeliveryKm: 15,
+      storeOpen: true,
+      openHour: "08:00",
+      closeHour: "21:00",
+      closedMessage: "Toko sedang tutup. Pesanan tetap diterima dan akan diproses saat jam buka.",
       courierOnline: true,
       courierOfflineMsg: "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya",
       bankInfo: "",
@@ -751,6 +789,63 @@
     return String(id || "").replace(/^#/, "").trim().toUpperCase();
   }
 
+  function parseMinutesOfDay(hmStr, fallbackMinutes) {
+    const m = String(hmStr || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return fallbackMinutes;
+    const h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    if (h < 0 || h > 23 || min < 0 || min > 59) return fallbackMinutes;
+    return h * 60 + min;
+  }
+
+  function getStoreOperationalState() {
+    const st = storeData.store || {};
+    const manualOpen = st.storeOpen !== false;
+    const openStr = (st.openHour || "08:00").trim();
+    const closeStr = (st.closeHour || "21:00").trim();
+
+    if (!manualOpen) {
+      return {
+        isOpen: false,
+        reason: "Toko ditutup sementara oleh admin",
+        openHour: openStr,
+        closeHour: closeStr,
+        customMsg: (st.closedMessage || "").trim()
+      };
+    }
+
+    const openMin = parseMinutesOfDay(openStr, 0);
+    const closeMin = parseMinutesOfDay(closeStr, 24 * 60);
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    let withinHours = true;
+    if (openMin < closeMin) {
+      withinHours = nowMin >= openMin && nowMin < closeMin;
+    } else if (openMin > closeMin) {
+      // Dukungan jadwal lewat tengah malam (misal 18:00 - 02:00)
+      withinHours = nowMin >= openMin || nowMin < closeMin;
+    }
+
+    if (!withinHours) {
+      return {
+        isOpen: false,
+        reason: `Di luar jam operasional (${openStr} - ${closeStr} WIB)`,
+        openHour: openStr,
+        closeHour: closeStr,
+        customMsg: (st.closedMessage || "").trim()
+      };
+    }
+
+    return {
+      isOpen: true,
+      reason: "",
+      openHour: openStr,
+      closeHour: closeStr,
+      customMsg: ""
+    };
+  }
+
   function isTelegramChannelActive() {
     const ch = String(storeData.store?.orderChannel || "telegram").trim().toLowerCase();
     return ch === "telegram";
@@ -762,10 +857,13 @@
   }
 
   function isCourierAvailable() {
-    return storeData.store?.courierOnline !== false;
+    return getStoreOperationalState().isOpen && storeData.store?.courierOnline !== false;
   }
 
   function getCourierOfflineMessage() {
+    if (!getStoreOperationalState().isOpen) {
+      return "Layanan antar kurir tidak tersedia saat toko tutup.";
+    }
     return (storeData.store?.courierOfflineMsg || "").trim() ||
       "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya";
   }
@@ -777,20 +875,16 @@
     return Number(p.price || 0);
   }
 
-  // Flash Sale dibedakan dari Promo Harga Coret biasa:
-  // Hanya produk dengan flag eksplisit isFlashSale === true yang masuk kotak & tab Flash Sale
   function isFlashSaleProduct(p) {
     return Boolean(p && p.isFlashSale === true);
   }
 
-  // Promo Harga Coret biasa (originalPrice > price)
   function isPromoPriceProduct(p) {
     const minP = getProductMinPrice(p);
     const orig = Number(p.originalPrice || 0);
     return orig > minP && minP > 0;
   }
 
-  // Hitung jumlah terjual: pakai p.soldCount jika ada, jika 0/kosong otomatis default > 10 acak konsisten per SKU
   function getProductSoldCount(p) {
     const explicitSold = Number(p.soldCount || 0);
     let bonusMap = {};
@@ -809,7 +903,7 @@
       hash = ((hash << 5) - hash) + key.charCodeAt(i);
       hash |= 0;
     }
-    const baseRandomAbove10 = 14 + (Math.abs(hash) % 45); // 14 s.d. 58 terjual
+    const baseRandomAbove10 = 14 + (Math.abs(hash) % 45);
     return baseRandomAbove10 + localExtra;
   }
 
@@ -821,7 +915,6 @@
     } catch (e) {}
   }
 
-  // Parse batas waktu PO (mendukung timestamp angka, ISO string, atau "YYYY-MM-DD HH:mm")
   function getPoDeadlineMs(p) {
     if (!p || !p.isPreOrder) return null;
     const raw = p.poDeadline || p.preOrderDeadline || "";
@@ -941,10 +1034,25 @@
     document.getElementById("queueServing").textContent = storeData.queue?.currentServing || "-";
     document.getElementById("queueWaiting").textContent = storeData.queue?.waitingCount ?? 0;
 
+    const opState = getStoreOperationalState();
+    const closedBanner = document.getElementById("storeClosedBanner");
+    if (!opState.isOpen) {
+      const msgBody = opState.customMsg ||
+        "Pesanan tetap dapat dikirim dan akan mulai diproses saat jam buka toko.";
+      closedBanner.style.display = "block";
+      closedBanner.innerHTML = `
+        <strong>🔒 TOKO SEDANG TUTUP • ${opState.reason}</strong>
+        <span>${msgBody} (Jam buka: ${opState.openHour} – ${opState.closeHour} WIB)</span>
+      `;
+    } else {
+      closedBanner.style.display = "none";
+    }
+
     const courierBanner = document.getElementById("courierOfflineBanner");
-    if (!isCourierAvailable()) {
+    if (opState.isOpen && storeData.store?.courierOnline === false) {
       courierBanner.style.display = "block";
-      courierBanner.textContent = "🛵 " + getCourierOfflineMessage();
+      courierBanner.textContent = "🛵 " + ((storeData.store?.courierOfflineMsg || "").trim() ||
+        "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya");
     } else {
       courierBanner.style.display = "none";
     }
@@ -1295,6 +1403,15 @@
     document.getElementById("modalBuyerName").value = savedBuyer.name || "";
     document.getElementById("modalBuyerPhone").value = savedBuyer.phone || "";
 
+    const opState = getStoreOperationalState();
+    const closedNote = document.getElementById("modalClosedNote");
+    if (!opState.isOpen) {
+      closedNote.style.display = "block";
+      closedNote.textContent = `🔒 Toko sedang tutup (${opState.openHour}–${opState.closeHour} WIB). Pesanan tetap dapat dikirim dan diproses saat jam buka.`;
+    } else {
+      closedNote.style.display = "none";
+    }
+
     const isPo = Boolean(selectedProduct.isPreOrder);
     const isPickupOnly = Boolean(selectedProduct.pickupOnly);
 
@@ -1353,7 +1470,7 @@
     } else if (!isCourierAvailable()) {
       if (deliveryOpt) {
         deliveryOpt.disabled = true;
-        deliveryOpt.textContent = "Antar Kurir Toko (Sedang Offline)";
+        deliveryOpt.textContent = "Antar Kurir Toko (Tidak Tersedia)";
       }
       courierWarn.style.display = "block";
       courierWarn.textContent = "🛵 " + getCourierOfflineMessage();
@@ -1572,8 +1689,10 @@
     const userNotes = document.getElementById("modalNotes").value.trim();
     const isPo = Boolean(selectedProduct.isPreOrder);
 
+    const opState = getStoreOperationalState();
+    const closedTag = !opState.isOpen ? `[ORDER SAAT TOKO TUTUP • JADWAL ${opState.openHour}]` : "";
     const poTag = isPo ? `[PRE-ORDER${selectedProduct.preOrderNote ? ": " + selectedProduct.preOrderNote : ""}]` : "";
-    const finalNotes = [poTag, userNotes].filter(Boolean).join(" ") || "-";
+    const finalNotes = [closedTag, poTag, userNotes].filter(Boolean).join(" ") || "-";
 
     const address = method === "Antar Kurir Toko"
       ? (document.getElementById("modalAddress").value.trim() || "Sesuai Pin Maps")
@@ -1775,32 +1894,29 @@
     `;
   }
 
-  // Inisialisasi instan tanpa menunggu network
   const hasCached = hydrateFromCacheFirst();
   if (!hasCached) {
     renderSkeletonCatalog();
   }
   refreshAll(false);
 
-  // Cek status order & antrean setiap 12 detik
   setInterval(() => {
     refreshOrderStatusOnly(false);
   }, 12000);
 
-  // Cek katalog terbaru setiap 60 detik
   setInterval(() => {
     refreshCatalogOnly(false);
   }, 60000);
 
-  // Update countdown PO tiap 1 detik
   setInterval(() => {
     tickAllPoCountdowns();
+    applyStoreHeaderAndBanners();
   }, 1000);
 
-  // Langsung cek ulang begitu layar/tab dibuka kembali oleh pembeli
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
       refreshOrderStatusOnly(false);
+      applyStoreHeaderAndBanners();
     }
   });
 </script>
