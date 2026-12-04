@@ -1,33 +1,17 @@
 {
-  "updatedAt": 1796384353023,
+  "updatedAt": 1796384355772,
   "queue": {
     "currentServing": "A-1837",
-    "waitingCount": 5
+    "waitingCount": 3
   },
   "orders": {
-    "DS-7634": {
-      "status": "ANTREAN",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1837",
-      "note": "Pesanan sudah masuk antrean toko (A-1837).",
-      "cancelReason": "",
-      "updatedAt": "04\/12 18:39:13"
-    },
-    "DS-6232": {
-      "status": "ANTREAN",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1837",
-      "note": "Pesanan sudah masuk antrean toko (A-1837).",
-      "cancelReason": "",
-      "updatedAt": "04\/12 18:39:13"
-    },
     "DS-9843": {
       "status": "ANTREAN",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1837",
       "note": "Pesanan sudah masuk antrean toko (A-1837).",
       "cancelReason": "",
-      "updatedAt": "04\/12 18:39:13"
+      "updatedAt": "04\/12 18:39:15"
     },
     "DS-5317": {
       "status": "ANTREAN",
@@ -35,7 +19,7 @@
       "queue": "A-1837",
       "note": "Pesanan sudah masuk antrean toko (A-1837).",
       "cancelReason": "",
-      "updatedAt": "04\/12 18:39:13"
+      "updatedAt": "04\/12 18:39:15"
     },
     "DS-6304": {
       "status": "ANTREAN",
@@ -43,7 +27,7 @@
       "queue": "A-1837",
       "note": "Pesanan sudah masuk antrean toko (A-1837).",
       "cancelReason": "",
-      "updatedAt": "04\/12 18:39:13"
+      "updatedAt": "04\/12 18:39:15"
     }
   }
 }
