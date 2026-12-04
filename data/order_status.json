@@ -1,17 +1,8 @@
 {
-  "updatedAt": 1796359574430,
+  "updatedAt": 1796359575803,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
   },
-  "orders": {
-    "DS-6232": {
-      "status": "MENUNGGU BAYAR",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1006",
-      "note": "Menunggu konfirmasi pembayaran dari pembeli.",
-      "cancelReason": "",
-      "updatedAt": "04\/12 11:46:14"
-    }
-  }
+  "orders": {}
 }
