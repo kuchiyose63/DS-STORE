@@ -1,8 +1,17 @@
 {
-  "updatedAt": 1796351860491,
+  "updatedAt": 1796352965738,
   "queue": {
-    "currentServing": "-",
-    "waitingCount": 0
+    "currentServing": "A-0955",
+    "waitingCount": 1
   },
-  "orders": {}
+  "orders": {
+    "DS-5317": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-0955",
+      "note": "Pesanan sudah masuk antrean toko (A-0955).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 09:56:05"
+    }
+  }
 }
