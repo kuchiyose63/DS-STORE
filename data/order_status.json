@@ -1,8 +1,8 @@
 {
-  "updatedAt": 1796378214859,
+  "updatedAt": 1796378217364,
   "queue": {
     "currentServing": "A-1649",
-    "waitingCount": 4
+    "waitingCount": 1
   },
   "orders": {
     "DS-9005": {
@@ -11,31 +11,31 @@
       "queue": "A-1649",
       "note": "Pesanan sudah masuk antrean toko (A-1649).",
       "cancelReason": "",
-      "updatedAt": "04\/12 16:56:54"
+      "updatedAt": "04\/12 16:56:57"
     },
     "DS-7634": {
-      "status": "ANTREAN",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1649",
-      "note": "Pesanan sudah masuk antrean toko (A-1649).",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 16:56:54"
+      "updatedAt": "04\/12 16:56:57"
     },
     "DS-6232": {
-      "status": "ANTREAN",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1649",
-      "note": "Pesanan sudah masuk antrean toko (A-1649).",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 16:56:54"
+      "updatedAt": "04\/12 16:56:57"
     },
     "DS-9843": {
-      "status": "ANTREAN",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1649",
-      "note": "Pesanan sudah masuk antrean toko (A-1649).",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 16:56:54"
+      "updatedAt": "04\/12 16:56:57"
     },
     "DS-5317": {
       "status": "LUNAS",
@@ -43,7 +43,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 16:56:54"
+      "updatedAt": "04\/12 16:56:57"
     },
     "DS-6304": {
       "status": "LUNAS",
@@ -51,7 +51,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 16:56:54"
+      "updatedAt": "04\/12 16:56:57"
     }
   }
 }
