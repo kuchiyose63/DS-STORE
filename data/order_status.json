@@ -1,17 +1,8 @@
 {
-  "updatedAt": 1796359586222,
+  "updatedAt": 1796359587877,
   "queue": {
-    "currentServing": "A-1146",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
-  "orders": {
-    "DS-6232": {
-      "status": "ANTREAN",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1146",
-      "note": "Pesanan sudah masuk antrean toko (A-1146).",
-      "cancelReason": "",
-      "updatedAt": "04\/12 11:46:26"
-    }
-  }
+  "orders": {}
 }
