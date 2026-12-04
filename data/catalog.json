@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796410102481,
+  "updatedAt": 1796410193571,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -83,7 +83,7 @@
       "poDeadline": "",
       "poMaxQuota": 0,
       "pickupOnly": false,
-      "soldCount": 46
+      "soldCount": 47
     }
   ]
 }
