@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796410210529,
+  "updatedAt": 1796410228083,
   "queue": {
-    "currentServing": "A-0150",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-9001": {
-      "status": "ANTREAN",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-0150",
-      "note": "Pesanan sudah masuk antrean toko (A-0150).",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "05\/12 01:50:10"
+      "updatedAt": "05\/12 01:50:28"
     },
     "DS-9368": {
       "status": "LUNAS",
@@ -19,7 +19,7 @@
       "queue": "A-0148",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "05\/12 01:50:10"
+      "updatedAt": "05\/12 01:50:28"
     }
   }
 }
