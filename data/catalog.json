@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796410328665,
+  "updatedAt": 1796410422515,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -79,9 +79,9 @@
       "originalPrice": 34000,
       "isFlashSale": false,
       "isPreOrder": true,
-      "preOrderNote": "",
+      "preOrderNote": "2",
       "poDeadline": "",
-      "poMaxQuota": 0,
+      "poMaxQuota": 15,
       "pickupOnly": false,
       "soldCount": 55
     }
