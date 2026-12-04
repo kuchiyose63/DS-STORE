@@ -1,8 +1,8 @@
 {
-  "updatedAt": 1796364266334,
+  "updatedAt": 1796364268035,
   "queue": {
     "currentServing": "A-1253",
-    "waitingCount": 3
+    "waitingCount": 2
   },
   "orders": {
     "DS-6232": {
@@ -11,7 +11,7 @@
       "queue": "A-1253",
       "note": "Pesanan sudah masuk antrean toko (A-1253).",
       "cancelReason": "",
-      "updatedAt": "04\/12 13:04:26"
+      "updatedAt": "04\/12 13:04:28"
     },
     "DS-5317": {
       "status": "ANTREAN",
@@ -19,7 +19,7 @@
       "queue": "A-1253",
       "note": "Pesanan sudah masuk antrean toko (A-1253).",
       "cancelReason": "",
-      "updatedAt": "04\/12 13:04:26"
+      "updatedAt": "04\/12 13:04:28"
     }
   }
 }
