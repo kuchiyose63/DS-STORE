@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796364997942,
+  "updatedAt": 1796365023151,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
   },
   "orders": {
     "DS-7634": {
-      "status": "LUNAS",
+      "status": "BATAL",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1312",
-      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
-      "cancelReason": "",
-      "updatedAt": "04\/12 13:16:37"
+      "note": "Pesanan dibatalkan oleh toko.",
+      "cancelReason": "Stok produk habis",
+      "updatedAt": "04\/12 13:17:03"
     },
     "POS-3293": {
       "status": "LUNAS",
@@ -19,7 +19,7 @@
       "queue": "POS-130515",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 13:16:37"
+      "updatedAt": "04\/12 13:17:03"
     }
   }
 }
