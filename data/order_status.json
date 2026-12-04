@@ -1,8 +1,8 @@
 {
-  "updatedAt": 1796353472979,
+  "updatedAt": 1796353478546,
   "queue": {
-    "currentServing": "A-1001",
-    "waitingCount": 1
+    "currentServing": "A-1004",
+    "waitingCount": 2
   },
   "orders": {
     "DS-9843": {
@@ -11,7 +11,15 @@
       "queue": "A-1001",
       "note": "Pesanan sudah siap diambil di toko.",
       "cancelReason": "",
-      "updatedAt": "04\/12 10:04:32"
+      "updatedAt": "04\/12 10:04:38"
+    },
+    "DS-5317": {
+      "status": "ANTREAN",
+      "shippingMethod": "Ambil di Toko",
+      "queue": "A-1004",
+      "note": "Pesanan sudah masuk antrean toko (A-1004).",
+      "cancelReason": "",
+      "updatedAt": "04\/12 10:04:38"
     }
   }
 }
