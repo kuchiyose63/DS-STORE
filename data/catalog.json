@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796407395059,
+  "updatedAt": 1796407460461,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -30,7 +30,7 @@
       "price": 10000,
       "costPrice": 10000,
       "unit": "pcs",
-      "stock": 40,
+      "stock": 39,
       "variants": [
         {
           "name": "Standar",
@@ -47,7 +47,7 @@
       "poDeadline": "",
       "poMaxQuota": 0,
       "pickupOnly": true,
-      "soldCount": 40
+      "soldCount": 41
     },
     {
       "code": "KOPI-R250",
