@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796351768039,
+  "updatedAt": 1796353441193,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -15,7 +15,7 @@
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
     "bankInfo": "",
     "qrisImage": "",
-    "orderChannel": "telegram",
+    "orderChannel": "whatsapp",
     "workerUrl": "https:\/\/dsstoreorder.droidtester63.workers.dev"
   },
   "products": [
