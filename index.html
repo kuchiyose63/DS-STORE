@@ -18,6 +18,7 @@
       --purple: #6d28d9;
       --warn: #d97706;
       --danger: #dc2626;
+      --flash: #ea580c;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -81,6 +82,105 @@
       display: none;
     }
 
+    /* Section Flash Sale Otomatis Paling Atas */
+    .flash-sale-section {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
+    }
+    .flash-sale-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .flash-sale-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #c2410c;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flash-sale-tag {
+      background: #ea580c;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .flash-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .flash-mini-card {
+      min-width: 175px;
+      max-width: 185px;
+      background: #fff;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .flash-mini-img {
+      width: 100%;
+      height: 110px;
+      background: #fff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .flash-mini-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .disc-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .flash-mini-body {
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .flash-mini-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .flash-mini-sold {
+      font-size: 0.68rem;
+      color: #ea580c;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
     /* Kartu Status Order Aktif */
     .order-tracker {
       border-radius: 14px;
@@ -141,6 +241,7 @@
     button:active { opacity: 0.8; }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; }
+    .btn-flash { background: var(--flash); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-dark { background: var(--primary); color: #fff; }
@@ -162,6 +263,35 @@
       background: #fff;
     }
 
+    /* Tab Menu Cepat (Semua / Flash Sale / Paling Laku / Pre-Order) */
+    .quick-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+    }
+    .quick-tab {
+      background: #fff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .quick-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .quick-tab.flash-tab.active {
+      background: var(--flash);
+      border-color: var(--flash);
+    }
+
     /* Filter & Pencarian */
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .controls input, .controls select {
@@ -172,6 +302,28 @@
       background: #fff;
     }
     .controls input { flex: 1; min-width: 140px; }
+
+    /* Skeleton Loader agar tidak pernah kosong */
+    .skeleton-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skel-bar {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
     /* Grid Produk */
     .product-grid {
@@ -257,8 +409,22 @@
     .stock-empty { background: var(--danger); }
 
     .product-body { padding: 13px; flex: 1; display: flex; flex-direction: column; }
+    .meta-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
     .product-cat { font-size: 0.72rem; color: var(--blue); font-weight: 700; text-transform: uppercase; }
-    .product-title { font-size: 1rem; font-weight: 700; margin: 3px 0; }
+    .sold-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .product-title { font-size: 1rem; font-weight: 700; margin: 4px 0; }
     .product-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; flex: 1; }
     .po-info-line {
       font-size: 0.75rem;
@@ -267,9 +433,22 @@
       background: #f5f3ff;
       border: 1px solid #ddd6fe;
       border-radius: 7px;
-      padding: 4px 8px;
+      padding: 5px 8px;
       margin-bottom: 8px;
+      display: block;
+    }
+    .po-countdown-badge {
       display: inline-block;
+      margin-top: 3px;
+      background: #6d28d9;
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .po-countdown-badge.expired {
+      background: #dc2626;
     }
     .pickup-info-line {
       font-size: 0.75rem;
@@ -377,7 +556,7 @@
     <img src="images/logo.jpg" alt="Logo" class="header-logo" onerror="this.style.display='none'" />
     <div>
       <h1 id="storeName">DS STORE</h1>
-      <p id="storeTagline">Memuat katalog toko...</p>
+      <p id="storeTagline">Online Shop Pilihan & Kebutuhan Harian</p>
     </div>
   </div>
 </header>
@@ -395,11 +574,23 @@
   <!-- Kartu Status Order Aktif -->
   <div id="trackerContainer"></div>
 
+  <!-- Section Flash Sale Otomatis Paling Atas (Muncul jika ada produk promo) -->
+  <div id="flashSaleSection" class="flash-sale-section" style="display:none;">
+    <div class="flash-sale-header">
+      <div class="flash-sale-title">⚡ FLASH SALE HARI INI</div>
+      <span class="flash-sale-tag" id="flashSaleCountBadge">PROMO TERBATAS</span>
+    </div>
+    <div id="flashSaleTrack" class="flash-scroll"></div>
+  </div>
+
   <!-- Lacak Kode Order Manual -->
   <div class="lookup-box">
     <input type="text" id="lookupCodeInput" placeholder="Cek kode order lain (contoh: DS-4821)" />
     <button class="btn-dark" onclick="lookupManualOrder()">Lacak</button>
   </div>
+
+  <!-- Quick Tabs (Flash Sale / Semua / Paling Laku / Pre-Order) -->
+  <div id="quickTabsBar" class="quick-tabs"></div>
 
   <!-- Filter Produk & Refresh Stok -->
   <div class="controls">
@@ -497,11 +688,13 @@
   const DEFAULT_WORKER_URL = "https://dsstoreorder.droidtester63.workers.dev";
   const STORAGE_KEY = "ds_store_active_order_v3";
   const BUYER_PROFILE_KEY = "ds_store_buyer_profile_v1";
+  const STORE_CACHE_KEY = "ds_store_catalog_cache_v2";
+  const LOCAL_SOLD_BONUS_KEY = "ds_store_sold_bonus_v1";
 
   let storeData = {
     store: {
       name: "DS STORE",
-      tagline: "Online Shop Pilihan",
+      tagline: "Online Shop Pilihan & Kebutuhan Harian",
       whatsapp: "6285881613647",
       address: "Ambil di Toko",
       storeLat: -6.244166,
@@ -522,13 +715,15 @@
     products: []
   };
 
+  let activeQuickTab = "ALL"; // ALL | FLASH | BESTSELLER | PO
   let selectedProduct = null;
   let buyerLat = null;
   let buyerLng = null;
   let calculatedShipping = 0;
   let lastCheckedAt = "";
   let initialProductHandled = false;
-  let isFetchingNow = false;
+  let isCatalogFetching = false;
+  let isStatusFetching = false;
   let isSubmittingOrder = false;
 
   function formatRupiah(num) {
@@ -558,6 +753,94 @@
       "Kurir sedang offline/sibuk ya Kak, langsung ke toko ya";
   }
 
+  function getProductMinPrice(p) {
+    if (Array.isArray(p.variants) && p.variants.length > 0) {
+      return Math.min(...p.variants.map(v => Number(v.price || p.price || 0)));
+    }
+    return Number(p.price || 0);
+  }
+
+  function isFlashSaleProduct(p) {
+    const minP = getProductMinPrice(p);
+    const orig = Number(p.originalPrice || 0);
+    return orig > minP && minP > 0;
+  }
+
+  // Hitung jumlah terjual: pakai p.soldCount jika ada, jika 0/kosong otomatis default > 10 acak konsisten per SKU
+  function getProductSoldCount(p) {
+    const explicitSold = Number(p.soldCount || 0);
+    let bonusMap = {};
+    try {
+      bonusMap = JSON.parse(localStorage.getItem(LOCAL_SOLD_BONUS_KEY) || "{}");
+    } catch (e) {}
+    const localExtra = Number(bonusMap[p.code] || 0);
+
+    if (explicitSold > 0) {
+      return explicitSold + localExtra;
+    }
+
+    const key = String(p.code || p.name || "ITEM");
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+      hash = ((hash << 5) - hash) + key.charCodeAt(i);
+      hash |= 0;
+    }
+    const baseRandomAbove10 = 14 + (Math.abs(hash) % 45); // 14 s.d. 58 terjual
+    return baseRandomAbove10 + localExtra;
+  }
+
+  function incrementLocalSoldCount(code, qty) {
+    try {
+      const map = JSON.parse(localStorage.getItem(LOCAL_SOLD_BONUS_KEY) || "{}");
+      map[code] = Number(map[code] || 0) + Math.max(1, Number(qty || 1));
+      localStorage.setItem(LOCAL_SOLD_BONUS_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  // Parse batas waktu PO (mendukung timestamp angka, ISO string, atau "YYYY-MM-DD HH:mm")
+  function getPoDeadlineMs(p) {
+    if (!p || !p.isPreOrder) return null;
+    const raw = p.poDeadline || p.preOrderDeadline || "";
+    if (typeof raw === "number" && raw > 0) return raw;
+    const str = String(raw || "").trim();
+    if (str) {
+      const normalized = str.includes("T") ? str : str.replace(" ", "T");
+      const parsed = Date.parse(normalized);
+      if (!Number.isNaN(parsed)) return parsed;
+    }
+    // Jika admin belum set tanggal spesifik di JSON, default tutup PO hari ini jam 21:00 WIB
+    const fallback = new Date();
+    fallback.setHours(21, 0, 0, 0);
+    if (fallback.getTime() < Date.now()) {
+      fallback.setDate(fallback.getDate() + 1);
+    }
+    return fallback.getTime();
+  }
+
+  function formatCountdownText(deadlineMs) {
+    if (!deadlineMs) return "";
+    const diff = deadlineMs - Date.now();
+    if (diff <= 0) return "PO DITUTUP";
+
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    const pad = n => String(n).padStart(2, "0");
+    if (days > 0) {
+      return `Tutup PO: ${days}h ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+    }
+    return `Tutup PO: ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+  }
+
+  function isPoExpired(p) {
+    if (!p || !p.isPreOrder) return false;
+    const dl = getPoDeadlineMs(p);
+    return dl !== null && Date.now() > dl;
+  }
+
   function getProductEffectiveStock(p) {
     if (Array.isArray(p.variants) && p.variants.length > 0) {
       const trackedVariants = p.variants.filter(v => typeof v.stock === "number" && v.stock >= 0);
@@ -575,102 +858,229 @@
     return `https://raw.githubusercontent.com/kuchiyose63/DS-STORE/main/${clean}`;
   }
 
-  async function fetchJsonRealtime(rawUrl, localUrl) {
+  function saveStoreCache() {
+    try {
+      localStorage.setItem(STORE_CACHE_KEY, JSON.stringify(storeData));
+    } catch (e) {}
+  }
+
+  function hydrateFromCacheFirst() {
+    try {
+      const raw = localStorage.getItem(STORE_CACHE_KEY);
+      if (!raw) return false;
+      const cached = JSON.parse(raw);
+      if (cached && Array.isArray(cached.products) && cached.products.length > 0) {
+        storeData = {
+          ...storeData,
+          ...cached,
+          store: { ...storeData.store, ...(cached.store || {}) },
+          queue: { ...storeData.queue, ...(cached.queue || {}) },
+          orders: cached.orders || {}
+        };
+        applyStoreHeaderAndBanners();
+        populateCategories();
+        renderFlashSaleSection();
+        renderQuickTabs();
+        renderProducts();
+        renderOrderTracker();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function renderSkeletonCatalog() {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = [1, 2].map(() => `
+      <div class="skeleton-card">
+        <div class="skel-bar" style="height:150px; width:100%;"></div>
+        <div class="skel-bar" style="height:14px; width:40%;"></div>
+        <div class="skel-bar" style="height:18px; width:75%;"></div>
+        <div class="skel-bar" style="height:34px; width:100%; margin-top:auto;"></div>
+      </div>
+    `).join("");
+  }
+
+  async function fetchRawNoCache(rawUrl) {
     const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    try {
-      const rawRes = await fetch(`${rawUrl}?cb=${bust}`, { cache: "no-store" });
-      if (rawRes.ok) return await rawRes.json();
-    } catch (e) {}
-
-    try {
-      const localRes = await fetch(`${localUrl}?cb=${bust}`, { cache: "no-store" });
-      if (localRes.ok) return await localRes.json();
-    } catch (e) {}
-
-    return null;
+    const resp = await fetch(`${rawUrl}?t=${bust}`, {
+      method: "GET",
+      cache: "no-store"
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return await resp.json();
   }
 
-  async function fetchLatestStoreData() {
-    const [catalogJson, statusJson] = await Promise.all([
-      fetchJsonRealtime(CATALOG_RAW_URL, "./data/catalog.json"),
-      fetchJsonRealtime(ORDER_STATUS_RAW_URL, "./data/order_status.json")
-    ]);
+  function applyStoreHeaderAndBanners() {
+    document.getElementById("storeName").textContent = storeData.store?.name || "DS STORE";
+    document.title = (storeData.store?.name || "DS STORE") + " - Katalog & Order Online";
+    document.getElementById("storeTagline").textContent = storeData.store?.tagline || "";
+    document.getElementById("queueServing").textContent = storeData.queue?.currentServing || "-";
+    document.getElementById("queueWaiting").textContent = storeData.queue?.waitingCount ?? 0;
 
-    if (catalogJson) {
-      if (catalogJson.store) {
-        storeData.store = { ...storeData.store, ...catalogJson.store };
-      }
-      if (Array.isArray(catalogJson.products)) {
-        storeData.products = catalogJson.products;
-      }
-      if (catalogJson.queue) {
-        storeData.queue = { ...storeData.queue, ...catalogJson.queue };
-      }
-      if (catalogJson.orders) {
-        storeData.orders = { ...storeData.orders, ...catalogJson.orders };
-      }
+    const courierBanner = document.getElementById("courierOfflineBanner");
+    if (!isCourierAvailable()) {
+      courierBanner.style.display = "block";
+      courierBanner.textContent = "🛵 " + getCourierOfflineMessage();
+    } else {
+      courierBanner.style.display = "none";
     }
-
-    if (statusJson) {
-      if (statusJson.queue) {
-        storeData.queue = { ...storeData.queue, ...statusJson.queue };
-      }
-      if (statusJson.orders) {
-        storeData.orders = { ...storeData.orders, ...statusJson.orders };
-      }
-    }
-
-    return storeData;
   }
 
-  async function refreshAll(isManual = false) {
-    if (isFetchingNow && !isManual) return;
-    isFetchingNow = true;
+  async function refreshCatalogOnly(isManual = false) {
+    if (isCatalogFetching && !isManual) return;
+    isCatalogFetching = true;
 
-    const btnCheck = document.getElementById("btnManualCheck");
     const btnCat = document.getElementById("btnRefreshCatalog");
-    if (isManual) {
-      if (btnCheck) btnCheck.textContent = "⏳ Mengecek...";
-      if (btnCat) btnCat.textContent = "⏳...";
-    }
+    if (isManual && btnCat) btnCat.textContent = "⏳...";
+
     try {
-      await fetchLatestStoreData();
-      const now = new Date();
-      lastCheckedAt = now.toTimeString().slice(0, 8);
+      const catalogJson = await fetchRawNoCache(CATALOG_RAW_URL);
+      if (catalogJson) {
+        if (catalogJson.store) {
+          storeData.store = { ...storeData.store, ...catalogJson.store };
+        }
+        if (Array.isArray(catalogJson.products)) {
+          storeData.products = catalogJson.products;
+        }
+        saveStoreCache();
+        applyStoreHeaderAndBanners();
+        populateCategories();
+        renderFlashSaleSection();
+        renderQuickTabs();
+        renderProducts();
 
-      document.getElementById("storeName").textContent = storeData.store?.name || "DS STORE";
-      document.title = (storeData.store?.name || "DS STORE") + " - Katalog & Order Online";
-      document.getElementById("storeTagline").textContent = storeData.store?.tagline || "";
-      document.getElementById("queueServing").textContent = storeData.queue?.currentServing || "-";
-      document.getElementById("queueWaiting").textContent = storeData.queue?.waitingCount ?? 0;
-
-      const courierBanner = document.getElementById("courierOfflineBanner");
-      if (!isCourierAvailable()) {
-        courierBanner.style.display = "block";
-        courierBanner.textContent = "🛵 " + getCourierOfflineMessage();
-      } else {
-        courierBanner.style.display = "none";
-      }
-
-      populateCategories();
-      renderProducts();
-      renderOrderTracker();
-
-      if (!initialProductHandled && storeData.products.length > 0) {
-        initialProductHandled = true;
-        const params = new URLSearchParams(window.location.search);
-        const sharedCode = params.get("produk");
-        if (sharedCode) {
-          const found = storeData.products.find(p => p.code.toLowerCase() === sharedCode.toLowerCase());
-          if (found) openCheckout(found.code);
+        if (!initialProductHandled && storeData.products.length > 0) {
+          initialProductHandled = true;
+          const params = new URLSearchParams(window.location.search);
+          const sharedCode = params.get("produk");
+          if (sharedCode) {
+            const found = storeData.products.find(p => p.code.toLowerCase() === sharedCode.toLowerCase());
+            if (found) openCheckout(found.code);
+          }
         }
       }
     } catch (err) {
-      console.error("Gagal memuat data terbaru:", err);
+      console.warn("Gagal memuat catalog.json:", err);
+      if (storeData.products.length === 0) {
+        document.getElementById("productGrid").innerHTML =
+          '<p style="color:#64748b; font-size:0.9rem;">Gagal memuat katalog. Ketuk tombol 🔄 Stok untuk mencoba lagi.</p>';
+      }
     } finally {
-      isFetchingNow = false;
+      isCatalogFetching = false;
       if (btnCat) btnCat.textContent = "🔄 Stok";
     }
+  }
+
+  async function refreshOrderStatusOnly(isManual = false) {
+    if (isStatusFetching && !isManual) return;
+    isStatusFetching = true;
+
+    const btnCheck = document.getElementById("btnManualCheck");
+    if (isManual && btnCheck) btnCheck.textContent = "⏳ Mengecek...";
+
+    try {
+      const statusJson = await fetchRawNoCache(ORDER_STATUS_RAW_URL);
+      if (statusJson) {
+        if (statusJson.queue) {
+          storeData.queue = { ...storeData.queue, ...statusJson.queue };
+        }
+        if (statusJson.orders && typeof statusJson.orders === "object") {
+          storeData.orders = statusJson.orders;
+        }
+        lastCheckedAt = new Date().toTimeString().slice(0, 8);
+        saveStoreCache();
+        applyStoreHeaderAndBanners();
+        renderOrderTracker();
+      }
+    } catch (err) {
+      console.warn("Gagal mengecek order_status.json:", err);
+    } finally {
+      isStatusFetching = false;
+    }
+  }
+
+  async function refreshAll(isManual = false) {
+    await Promise.all([
+      refreshCatalogOnly(isManual),
+      refreshOrderStatusOnly(isManual)
+    ]);
+  }
+
+  function renderFlashSaleSection() {
+    const section = document.getElementById("flashSaleSection");
+    const track = document.getElementById("flashSaleTrack");
+    const countBadge = document.getElementById("flashSaleCountBadge");
+
+    const flashItems = (storeData.products || []).filter(p => isFlashSaleProduct(p));
+    if (flashItems.length === 0) {
+      section.style.display = "none";
+      if (activeQuickTab === "FLASH") activeQuickTab = "ALL";
+      return;
+    }
+
+    section.style.display = "block";
+    countBadge.textContent = `${flashItems.length} ITEM PROMO`;
+
+    track.innerHTML = flashItems.map(p => {
+      const minP = getProductMinPrice(p);
+      const orig = Number(p.originalPrice || 0);
+      const discPct = orig > minP ? Math.round(((orig - minP) / orig) * 100) : 0;
+      const imgUrl = resolveAssetUrl(p.image);
+      const soldCount = getProductSoldCount(p);
+      const effStock = getProductEffectiveStock(p);
+      const isOut = !p.isPreOrder && effStock <= 0;
+
+      return `
+        <div class="flash-mini-card">
+          <div class="flash-mini-img">
+            ${imgUrl
+              ? `<img src="${imgUrl}" alt="${p.name}" onerror="this.style.display='none'" />`
+              : `<span style="font-size:0.75rem;color:#94a3b8;">Foto</span>`}
+            ${discPct > 0 ? `<span class="disc-badge">-${discPct}%</span>` : ""}
+          </div>
+          <div class="flash-mini-body">
+            <div class="flash-mini-name">${p.name}</div>
+            <div class="flash-mini-sold">🔥 Terjual ${soldCount}</div>
+            <span class="price-strike" style="font-size:0.72rem;">${formatRupiah(orig)}</span>
+            <div class="product-price" style="font-size:0.9rem; margin-bottom:6px;">${formatRupiah(minP)}</div>
+            <button class="btn-flash" style="width:100%; padding:6px 8px; font-size:0.75rem;" ${isOut ? "disabled" : ""} onclick="openCheckout('${p.code}')">
+              ${isOut ? "Habis" : "⚡ Ambil Promo"}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderQuickTabs() {
+    const bar = document.getElementById("quickTabsBar");
+    const hasFlash = (storeData.products || []).some(p => isFlashSaleProduct(p));
+    const hasPo = (storeData.products || []).some(p => Boolean(p.isPreOrder));
+
+    const tabs = [];
+    if (hasFlash) {
+      tabs.push({ id: "FLASH", label: "⚡ Flash Sale", isFlash: true });
+    }
+    tabs.push({ id: "ALL", label: "🛍️ Semua Produk", isFlash: false });
+    tabs.push({ id: "BESTSELLER", label: "🔥 Paling Laku", isFlash: false });
+    if (hasPo) {
+      tabs.push({ id: "PO", label: "⏳ Pre-Order", isFlash: false });
+    }
+
+    bar.innerHTML = tabs.map(t => `
+      <button type="button"
+        class="quick-tab ${t.isFlash ? "flash-tab" : ""} ${activeQuickTab === t.id ? "active" : ""}"
+        onclick="selectQuickTab('${t.id}')">
+        ${t.label}
+      </button>
+    `).join("");
+  }
+
+  function selectQuickTab(tabId) {
+    activeQuickTab = tabId;
+    renderQuickTabs();
+    renderProducts();
   }
 
   function populateCategories() {
@@ -687,24 +1097,36 @@
     const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
     const cat = document.getElementById("categoryFilter").value;
 
-    const list = (storeData.products || []).filter(p => {
+    let list = (storeData.products || []).filter(p => {
       const matchCat = cat === "ALL" || (p.category || "Umum") === cat;
       const matchKey = !keyword ||
         (p.name || "").toLowerCase().includes(keyword) ||
         (p.description || "").toLowerCase().includes(keyword);
-      return matchCat && matchKey;
+
+      let matchTab = true;
+      if (activeQuickTab === "FLASH") matchTab = isFlashSaleProduct(p);
+      else if (activeQuickTab === "PO") matchTab = Boolean(p.isPreOrder);
+
+      return matchCat && matchKey && matchTab;
     });
 
+    if (activeQuickTab === "BESTSELLER") {
+      list = [...list].sort((a, b) => getProductSoldCount(b) - getProductSoldCount(a));
+    }
+
     if (list.length === 0) {
-      grid.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Produk tidak ditemukan.</p>';
+      grid.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Produk tidak ditemukan pada filter ini.</p>';
       return;
     }
 
     grid.innerHTML = list.map(p => {
       const effectiveStock = getProductEffectiveStock(p);
       const isPo = Boolean(p.isPreOrder);
+      const poExpired = isPo && isPoExpired(p);
+      const poDeadlineMs = isPo ? getPoDeadlineMs(p) : null;
       const isPickupOnly = Boolean(p.pickupOnly);
-      const isOut = !isPo && effectiveStock <= 0;
+      const isOut = (!isPo && effectiveStock <= 0) || poExpired;
+      const soldCount = getProductSoldCount(p);
 
       const imgUrl = resolveAssetUrl(p.image);
 
@@ -717,13 +1139,16 @@
 
       const origPrice = Number(p.originalPrice || 0);
       const hasPromo = origPrice > minP;
+      const discPct = hasPromo ? Math.round(((origPrice - minP) / origPrice) * 100) : 0;
 
       const stockBadgeText = isPo
-        ? (effectiveStock > 0 ? `PO • Ready: ${effectiveStock}` : "PRE-ORDER")
+        ? (poExpired ? "PO Ditutup" : (effectiveStock > 0 ? `PO • Ready: ${effectiveStock}` : "PRE-ORDER"))
         : (isOut ? "Stok Habis" : `Stok: ${effectiveStock} ${p.unit || "pcs"}`);
 
-      const btnClass = isOut ? "btn-outline" : (isPo ? "btn-purple" : "btn-primary");
-      const btnLabel = isOut ? "Stok Habis" : (isPo ? "⏳ Pre-Order" : "🛒 Pesan");
+      const btnClass = isOut ? "btn-outline" : (isPo ? "btn-purple" : (hasPromo ? "btn-flash" : "btn-primary"));
+      const btnLabel = poExpired
+        ? "PO Ditutup"
+        : (isOut ? "Stok Habis" : (isPo ? "⏳ Pre-Order" : "🛒 Pesan"));
 
       return `
         <div class="product-card">
@@ -732,7 +1157,7 @@
               ? `<img src="${imgUrl}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span>Tidak ada foto</span>');" />`
               : `<span>Tidak ada foto</span>`}
             <div class="badge-stack-left">
-              ${hasPromo ? `<span class="promo-pill">PROMO</span>` : ""}
+              ${hasPromo ? `<span class="promo-pill">⚡ FLASH SALE -${discPct}%</span>` : ""}
               ${isPo ? `<span class="po-pill">PRE-ORDER</span>` : ""}
               ${isPickupOnly ? `<span class="pickup-pill">AMBIL DI TOKO</span>` : ""}
             </div>
@@ -741,11 +1166,21 @@
             </span>
           </div>
           <div class="product-body">
-            <div class="product-cat">${p.category || "Umum"}</div>
+            <div class="meta-top-row">
+              <div class="product-cat">${p.category || "Umum"}</div>
+              <span class="sold-pill">🔥 Terjual ${soldCount}</span>
+            </div>
             <div class="product-title">${p.name}</div>
             <div class="product-desc">${p.description || ""}</div>
             ${isPickupOnly ? `<div class="pickup-info-line">🏪 Hanya untuk ambil ke toko (tidak tahan lama)</div>` : ""}
-            ${isPo ? `<div class="po-info-line">⏳ Pre-Order${p.preOrderNote ? ` • ${p.preOrderNote}` : ""}</div>` : ""}
+            ${isPo ? `
+              <div class="po-info-line">
+                ⏳ Pre-Order${p.preOrderNote ? ` • ${p.preOrderNote}` : ""}<br/>
+                <span class="po-countdown-badge ${poExpired ? "expired" : ""}" data-po-deadline="${poDeadlineMs}">
+                  ${formatCountdownText(poDeadlineMs)}
+                </span>
+              </div>
+            ` : ""}
             <div class="price-block">
               ${hasPromo ? `<span class="price-strike">${formatRupiah(origPrice)}</span>` : ""}
               <div class="product-price">${priceText}</div>
@@ -764,15 +1199,26 @@
     }).join("");
   }
 
+  function tickAllPoCountdowns() {
+    const badges = document.querySelectorAll("[data-po-deadline]");
+    badges.forEach(el => {
+      const dl = Number(el.getAttribute("data-po-deadline") || 0);
+      if (!dl) return;
+      const txt = formatCountdownText(dl);
+      el.textContent = txt;
+      if (txt === "PO DITUTUP") {
+        el.classList.add("expired");
+      }
+    });
+  }
+
   function shareProduct(code, btnEl) {
     const prod = (storeData.products || []).find(p => p.code === code);
     if (!prod) return;
 
     const baseUrl = window.location.origin + window.location.pathname;
     const shareUrl = `${baseUrl}?produk=${encodeURIComponent(prod.code)}`;
-    const minP = (prod.variants && prod.variants.length)
-      ? Math.min(...prod.variants.map(v => Number(v.price || prod.price)))
-      : Number(prod.price || 0);
+    const minP = getProductMinPrice(prod);
     const shareText = `Cek *${prod.name}* (${formatRupiah(minP)}) di ${storeData.store?.name || "DS STORE"}:\n${shareUrl}`;
 
     if (navigator.share) {
@@ -810,6 +1256,10 @@
   function openCheckout(code) {
     selectedProduct = (storeData.products || []).find(p => p.code === code);
     if (!selectedProduct) return;
+    if (isPoExpired(selectedProduct)) {
+      alert("Maaf Kak, batas waktu Pre-Order untuk produk ini sudah berakhir.");
+      return;
+    }
 
     buyerLat = null;
     buyerLng = null;
@@ -827,8 +1277,9 @@
 
     const poNotice = document.getElementById("modalPoNotice");
     if (isPo) {
+      const dl = getPoDeadlineMs(selectedProduct);
       poNotice.style.display = "block";
-      poNotice.textContent = `⏳ Produk Pre-Order${selectedProduct.preOrderNote ? ` (${selectedProduct.preOrderNote})` : ""}`;
+      poNotice.innerHTML = `⏳ Produk Pre-Order${selectedProduct.preOrderNote ? ` (${selectedProduct.preOrderNote})` : ""} • <strong>${formatCountdownText(dl)}</strong>`;
     } else {
       poNotice.style.display = "none";
     }
@@ -1151,6 +1602,8 @@
       }
     }
 
+    incrementLocalSoldCount(selectedProduct.code, qty);
+
     const draftOrder = {
       orderId,
       productName: selectedProduct.name,
@@ -1166,6 +1619,8 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(draftOrder));
 
     closeModal();
+    renderFlashSaleSection();
+    renderProducts();
     renderOrderTracker();
 
     if (!sentViaTelegram) {
@@ -1207,7 +1662,7 @@
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
     document.getElementById("lookupCodeInput").value = "";
-    refreshAll(true);
+    refreshOrderStatusOnly(true);
   }
 
   function renderOrderTracker() {
@@ -1240,7 +1695,7 @@
           </div>
           <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 12 detik</div>
           <div class="btn-row">
-            <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Sekarang</button>
+            <button id="btnManualCheck" class="btn-blue" onclick="refreshOrderStatusOnly(true)">🔄 Cek Status Sekarang</button>
             ${saved.waUrl ? `<button class="${isTgSent ? "btn-outline" : "btn-primary"}" onclick="window.open('${saved.waUrl}', '_blank')">📲 ${isTgSent ? "Chat / Kirim Bukti ke WA" : "Kirim Ulang ke WhatsApp"}</button>` : ""}
             <button class="btn-outline" onclick="clearSavedOrder()">Batalkan / Hapus</button>
           </div>
@@ -1286,7 +1741,7 @@
         </div>
         <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"} (auto 12 dtk)</div>
         <div class="btn-row">
-          <button id="btnManualCheck" class="btn-blue" onclick="refreshAll(true)">🔄 Cek Status Terbaru</button>
+          <button id="btnManualCheck" class="btn-blue" onclick="refreshOrderStatusOnly(true)">🔄 Cek Status Terbaru</button>
           ${saved.waUrl ? `<button class="btn-outline" onclick="window.open('${saved.waUrl}', '_blank')">💬 Hubungi Admin WA</button>` : ""}
           ${(isPaid || isCancelled) ? `<button class="btn-dark" onclick="clearSavedOrder()">✓ Tutup Status Ini</button>` : ""}
         </div>
@@ -1294,10 +1749,34 @@
     `;
   }
 
+  // Inisialisasi instan tanpa menunggu network
+  const hasCached = hydrateFromCacheFirst();
+  if (!hasCached) {
+    renderSkeletonCatalog();
+  }
   refreshAll(false);
+
+  // Cek status order & antrean setiap 12 detik
   setInterval(() => {
-    refreshAll(false);
+    refreshOrderStatusOnly(false);
   }, 12000);
+
+  // Cek katalog terbaru setiap 60 detik
+  setInterval(() => {
+    refreshCatalogOnly(false);
+  }, 60000);
+
+  // Update countdown PO tiap 1 detik
+  setInterval(() => {
+    tickAllPoCountdowns();
+  }, 1000);
+
+  // Langsung cek ulang begitu layar/tab dibuka kembali oleh pembeli
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      refreshOrderStatusOnly(false);
+    }
+  });
 </script>
 
 </body>
