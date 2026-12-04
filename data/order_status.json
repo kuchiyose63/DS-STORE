@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796359573007,
+  "updatedAt": 1796359574430,
   "queue": {
     "currentServing": "-",
     "waitingCount": 0
@@ -11,15 +11,7 @@
       "queue": "A-1006",
       "note": "Menunggu konfirmasi pembayaran dari pembeli.",
       "cancelReason": "",
-      "updatedAt": "04\/12 11:46:13"
-    },
-    "DS-5317": {
-      "status": "LUNAS",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1005",
-      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
-      "cancelReason": "",
-      "updatedAt": "04\/12 11:46:13"
+      "updatedAt": "04\/12 11:46:14"
     }
   }
 }
