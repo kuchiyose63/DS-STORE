@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796409618705,
+  "updatedAt": 1796409939827,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -11,9 +11,9 @@
     "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
-    "storeOpen": false,
+    "storeOpen": true,
     "openHour": "08:00",
-    "closeHour": "02:55",
+    "closeHour": "21:00",
     "closedMessage": "Toko sedang tutup. Pesanan tetap diterima dan akan diproses saat jam buka.",
     "courierOnline": true,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
@@ -22,68 +22,5 @@
     "orderChannel": "telegram",
     "workerUrl": "https:\/\/dsstoreorder.droidtester63.workers.dev"
   },
-  "products": [
-    {
-      "code": "CILO-1K",
-      "name": "CILOK",
-      "category": "Jajanan",
-      "price": 10000,
-      "costPrice": 10000,
-      "unit": "pcs",
-      "stock": 39,
-      "variants": [
-        {
-          "name": "Standar",
-          "price": 10000,
-          "stock": -1
-        }
-      ],
-      "image": "images\/cilo-1k_163.jpg",
-      "description": "Cilok Bumbu Kacang",
-      "originalPrice": 12000,
-      "isFlashSale": true,
-      "isPreOrder": false,
-      "preOrderNote": "1 hari",
-      "poDeadline": "",
-      "poMaxQuota": 0,
-      "pickupOnly": true,
-      "soldCount": 41
-    },
-    {
-      "code": "KOPI-R250",
-      "name": "Kopi Robusta Lampung 250gr",
-      "category": "Kopi",
-      "price": 28000,
-      "costPrice": 20000,
-      "unit": "pouch",
-      "stock": 15,
-      "variants": [
-        {
-          "name": "Biji Utuh (Roasted)",
-          "price": 28000,
-          "stock": 5
-        },
-        {
-          "name": "Giling Kasar (French Press)",
-          "price": 29000,
-          "stock": 4
-        },
-        {
-          "name": "Giling Halus (Tubruk\/Espresso)",
-          "price": 30000,
-          "stock": 6
-        }
-      ],
-      "image": "images\/kopi-r250_52354.jpg",
-      "description": "Sangrai medium-dark, aroma kuat dan body tebal.",
-      "originalPrice": 34000,
-      "isFlashSale": false,
-      "isPreOrder": true,
-      "preOrderNote": "",
-      "poDeadline": "",
-      "poMaxQuota": 0,
-      "pickupOnly": false,
-      "soldCount": 54
-    }
-  ]
+  "products": []
 }
