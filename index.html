@@ -101,7 +101,7 @@
       display: none;
     }
 
-    /* Section Flash Sale Otomatis Paling Atas (Hanya produk isFlashSale: true) */
+    /* Section Flash Sale Otomatis Paling Atas */
     .flash-sale-section {
       background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
       border: 1.5px solid #fdba74;
@@ -289,7 +289,7 @@
       background: #fff;
     }
 
-    /* Tab Menu Cepat (Flash Sale / Semua / Paling Laku / Pre-Order) */
+    /* Tab Menu Cepat */
     .quick-tabs {
       display: flex;
       gap: 6px;
@@ -629,7 +629,7 @@
   <!-- Kartu Status Order Aktif -->
   <div id="trackerContainer"></div>
 
-  <!-- Section Flash Sale Otomatis Paling Atas (Hanya muncul jika ada produk isFlashSale: true) -->
+  <!-- Section Flash Sale Otomatis Paling Atas -->
   <div id="flashSaleSection" class="flash-sale-section" style="display:none;">
     <div class="flash-sale-header">
       <div class="flash-sale-title">⚡ FLASH SALE HARI INI</div>
@@ -644,7 +644,7 @@
     <button class="btn-dark" onclick="lookupManualOrder()">Lacak</button>
   </div>
 
-  <!-- Quick Tabs (Flash Sale / Semua / Paling Laku / Pre-Order) -->
+  <!-- Quick Tabs -->
   <div id="quickTabsBar" class="quick-tabs"></div>
 
   <!-- Filter Produk & Refresh Stok -->
@@ -829,7 +829,6 @@
     if (openMin < closeMin) {
       withinHours = nowMin >= openMin && nowMin < closeMin;
     } else if (openMin > closeMin) {
-      // Dukungan jadwal lewat tengah malam (misal 18:00 - 02:00)
       withinHours = nowMin >= openMin || nowMin < closeMin;
     }
 
@@ -1033,13 +1032,35 @@
     return await resp.json();
   }
 
+  async function fetchFastCatalog() {
+    const workerBase = getActiveWorkerUrl();
+    const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      const resp = await fetch(`${workerBase}/catalog?t=${bust}`, {
+        method: "GET",
+        cache: "no-store",
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
+          return data;
+        }
+      }
+    } catch (_) {}
+    return await fetchRawNoCache(CATALOG_RAW_URL);
+  }
+
   async function fetchFastOrderStatus() {
     const workerBase = getActiveWorkerUrl();
     const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 4500);
-      const resp = await fetch(`${workerBase}?action=status&t=${bust}`, {
+      const resp = await fetch(`${workerBase}/status?t=${bust}`, {
         method: "GET",
         cache: "no-store",
         signal: ctrl.signal
@@ -1094,7 +1115,7 @@
     if (isManual && btnCat) btnCat.textContent = "⏳...";
 
     try {
-      const catalogJson = await fetchRawNoCache(CATALOG_RAW_URL);
+      const catalogJson = await fetchFastCatalog();
       if (catalogJson) {
         if (catalogJson.store) {
           storeData.store = { ...storeData.store, ...catalogJson.store };
@@ -1126,7 +1147,7 @@
         }
       }
     } catch (err) {
-      console.warn("Gagal memuat catalog.json:", err);
+      console.warn("Gagal memuat katalog:", err);
       if (storeData.products.length === 0) {
         document.getElementById("productGrid").innerHTML =
           '<p style="color:#64748b; font-size:0.9rem;">Gagal memuat katalog. Ketuk tombol 🔄 Stok untuk mencoba lagi.</p>';
@@ -1818,6 +1839,8 @@
 
     if (!sentViaTelegram) {
       window.open(waUrl, "_blank");
+    } else {
+      setTimeout(() => refreshOrderStatusOnly(false), 1200);
     }
   }
 
@@ -1882,11 +1905,11 @@
           </div>
           <div class="tracker-msg">
             ${isTgSent
-              ? `✅ <strong>Pesanan #${cleanId} (${saved.productName}) sudah dikirim ke sistem toko.</strong><br/>Menunggu admin menerima & memasukkan ke nomor antrean. Status di layar ini otomatis terbarui setiap 12 detik.`
+              ? `✅ <strong>Pesanan #${cleanId} (${saved.productName}) sudah dikirim ke sistem toko.</strong><br/>Menunggu admin menerima & memasukkan ke nomor antrean. Status di layar ini otomatis terbarui setiap 6 detik.`
               : `⚠️ <strong>Notifikasi: Pesanan belum diterima admin.</strong><br/>Sistem belum mendeteksi pesan WhatsApp masuk untuk kode <strong>#${cleanId}</strong> (${saved.productName}). Jika Anda belum menekan tombol <strong>Kirim</strong> di WhatsApp, silakan kirim ulang sekarang agar pesanan diproses.`
             }
           </div>
-          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 12 detik</div>
+          <div class="tracker-meta">Terakhir dicek: ${lastCheckedAt || "Baru saja"} • Auto-cek tiap 6 detik</div>
           <div class="btn-row">
             <button id="btnManualCheck" class="btn-blue" onclick="refreshOrderStatusOnly(true)">🔄 Cek Status Sekarang</button>
             ${saved.waUrl ? `<button class="${isTgSent ? "btn-outline" : "btn-primary"}" onclick="window.open('${saved.waUrl}', '_blank')">📲 ${isTgSent ? "Chat / Kirim Bukti ke WA" : "Kirim Ulang ke WhatsApp"}</button>` : ""}
@@ -1905,6 +1928,10 @@
 
     const isPaid = statusUpper.includes("LUNAS") || statusUpper.includes("SELESAI");
     const isCancelled = statusUpper.includes("BATAL");
+    const isLockedInProcess = statusUpper.includes("PROSES") ||
+      statusUpper.includes("SIAP") ||
+      statusUpper.includes("ANTRE") ||
+      isPaid;
 
     let cardClass = "tracker-active";
     let badgeClass = "bg-blue";
@@ -1916,7 +1943,7 @@
       badgeClass = "bg-red";
     }
 
-    const queueLabel = remote.queue ? ` • Antrean ${remote.queue}` : "";
+    const queueLabel = remote.queue && remote.queue !== "-" ? ` • Antrean ${remote.queue}` : "";
     const cancelReasonHtml = (isCancelled && remote.cancelReason)
       ? `<div class="cancel-reason-box">Alasan Pembatalan: ${remote.cancelReason}</div>`
       : "";
@@ -1932,11 +1959,13 @@
           <span style="font-size:0.78rem; color:#475569;">Item: ${saved.productName}${saved.total ? " • Total: " + formatRupiah(saved.total) : ""}</span>
           ${cancelReasonHtml}
         </div>
-        <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"} (auto 12 dtk)</div>
+        <div class="tracker-meta">Update Admin: ${remote.updatedAt || "-"} • Dicek web: ${lastCheckedAt || "-"} (auto 6 dtk)</div>
         <div class="btn-row">
           <button id="btnManualCheck" class="btn-blue" onclick="refreshOrderStatusOnly(true)">🔄 Cek Status Terbaru</button>
           ${saved.waUrl ? `<button class="btn-outline" onclick="window.open('${saved.waUrl}', '_blank')">💬 Hubungi Admin WA</button>` : ""}
-          ${(isPaid || isCancelled) ? `<button class="btn-dark" onclick="clearSavedOrder()">✓ Tutup Status Ini</button>` : ""}
+          ${(isPaid || isCancelled)
+            ? `<button class="btn-dark" onclick="clearSavedOrder()">✓ Tutup Status Ini</button>`
+            : (!isLockedInProcess ? `<button class="btn-outline" onclick="clearSavedOrder()">Batalkan / Hapus</button>` : "")}
         </div>
       </div>
     `;
@@ -1950,11 +1979,11 @@
 
   setInterval(() => {
     refreshOrderStatusOnly(false);
-  }, 12000);
+  }, 6000);
 
   setInterval(() => {
     refreshCatalogOnly(false);
-  }, 60000);
+  }, 30000);
 
   setInterval(() => {
     tickAllPoCountdowns();
