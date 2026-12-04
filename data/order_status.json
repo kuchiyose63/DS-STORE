@@ -1,17 +1,17 @@
 {
-  "updatedAt": 1796380302716,
+  "updatedAt": 1796380457880,
   "queue": {
-    "currentServing": "A-1730",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-1543": {
-      "status": "DIPROSES",
+      "status": "LUNAS",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1730",
-      "note": "Pesanan sedang disiapkan \/ dikemas oleh toko.",
+      "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     },
     "DS-9005": {
       "status": "LUNAS",
@@ -19,7 +19,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     },
     "DS-7634": {
       "status": "LUNAS",
@@ -27,7 +27,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     },
     "DS-6232": {
       "status": "LUNAS",
@@ -35,7 +35,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     },
     "DS-9843": {
       "status": "LUNAS",
@@ -43,7 +43,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     },
     "DS-5317": {
       "status": "LUNAS",
@@ -51,7 +51,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     },
     "DS-6304": {
       "status": "LUNAS",
@@ -59,7 +59,7 @@
       "queue": "A-1649",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 17:31:42"
+      "updatedAt": "04\/12 17:34:17"
     }
   }
 }
