@@ -1,8 +1,8 @@
 {
-  "updatedAt": 1796353250494,
+  "updatedAt": 1796353254834,
   "queue": {
-    "currentServing": "A-1000",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
   "orders": {
     "DS-9843": {
@@ -11,7 +11,7 @@
       "queue": "A-1000",
       "note": "Pesanan dibatalkan oleh toko.",
       "cancelReason": "Stok produk habis",
-      "updatedAt": "04\/12 10:00:50"
+      "updatedAt": "04\/12 10:00:54"
     },
     "DS-5317": {
       "status": "BATAL",
@@ -19,15 +19,15 @@
       "queue": "A-1000",
       "note": "Pesanan dibatalkan oleh toko.",
       "cancelReason": "Stok produk habis",
-      "updatedAt": "04\/12 10:00:50"
+      "updatedAt": "04\/12 10:00:54"
     },
     "DS-6304": {
-      "status": "ANTREAN",
+      "status": "BATAL",
       "shippingMethod": "Ambil di Toko",
       "queue": "A-1000",
-      "note": "Pesanan sudah masuk antrean toko (A-1000).",
-      "cancelReason": "",
-      "updatedAt": "04\/12 10:00:50"
+      "note": "Pesanan dibatalkan oleh toko.",
+      "cancelReason": "Stok produk habis",
+      "updatedAt": "04\/12 10:00:54"
     }
   }
 }
