@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796384297493,
+  "updatedAt": 1796385416317,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -22,5 +22,31 @@
     "orderChannel": "telegram",
     "workerUrl": "https:\/\/dsstoreorder.droidtester63.workers.dev"
   },
-  "products": []
+  "products": [
+    {
+      "code": "SBMC-170",
+      "name": "BIORE BODYFOAM",
+      "category": "Umum",
+      "price": 10000,
+      "costPrice": 9000,
+      "unit": "pcs",
+      "stock": 1,
+      "variants": [
+        {
+          "name": "Standar",
+          "price": 10000,
+          "stock": -1
+        }
+      ],
+      "image": "images\/sbmc-170_13699.jpg",
+      "description": "Biore Sabun Mandi Cair 170ml\nBIORE RELAXING AROMATIC",
+      "originalPrice": 11200,
+      "isFlashSale": false,
+      "isPreOrder": false,
+      "preOrderNote": "",
+      "poDeadline": "",
+      "pickupOnly": false,
+      "soldCount": 9
+    }
+  ]
 }
