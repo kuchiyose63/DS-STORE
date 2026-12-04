@@ -1,17 +1,8 @@
 {
-  "updatedAt": 1796377595041,
+  "updatedAt": 1796377596560,
   "queue": {
-    "currentServing": "A-1528",
-    "waitingCount": 1
+    "currentServing": "-",
+    "waitingCount": 0
   },
-  "orders": {
-    "DS-9005": {
-      "status": "ANTREAN",
-      "shippingMethod": "Ambil di Toko",
-      "queue": "A-1528",
-      "note": "Pesanan sudah masuk antrean toko (A-1528).",
-      "cancelReason": "",
-      "updatedAt": "04\/12 16:46:35"
-    }
-  }
+  "orders": {}
 }
