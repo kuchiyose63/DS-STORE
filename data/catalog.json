@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796410528766,
+  "updatedAt": 1796410593502,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -11,7 +11,7 @@
     "shippingRatePerKm": 2500,
     "minShippingFee": 5000,
     "maxDeliveryKm": 15,
-    "storeOpen": true,
+    "storeOpen": false,
     "openHour": "08:00",
     "closeHour": "03:47",
     "closedMessage": "Toko sedang tutup. Pesanan tetap diterima dan akan diproses saat jam buka.",
