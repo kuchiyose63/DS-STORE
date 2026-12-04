@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796390645674,
+  "updatedAt": 1796401496299,
   "queue": {
     "currentServing": "A-1915",
     "waitingCount": 1
@@ -11,7 +11,7 @@
       "queue": "POS-202402",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-9820": {
       "status": "LUNAS",
@@ -19,7 +19,7 @@
       "queue": "A-1917",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-2050": {
       "status": "LUNAS",
@@ -27,7 +27,7 @@
       "queue": "A-1916",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-7700": {
       "status": "SIAP DIAMBIL",
@@ -35,7 +35,7 @@
       "queue": "A-1915",
       "note": "Pesanan sudah siap diambil di toko.",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-9728": {
       "status": "LUNAS",
@@ -43,7 +43,7 @@
       "queue": "A-1913",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-4749": {
       "status": "BATAL",
@@ -51,7 +51,7 @@
       "queue": "A-1911",
       "note": "Pesanan dibatalkan oleh toko.",
       "cancelReason": "Kurir sedang offline \/ sibuk",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-7291": {
       "status": "LUNAS",
@@ -59,7 +59,7 @@
       "queue": "A-1909",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-6251": {
       "status": "LUNAS",
@@ -67,7 +67,7 @@
       "queue": "A-1907",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     },
     "DS-4671": {
       "status": "LUNAS",
@@ -75,7 +75,7 @@
       "queue": "Q-001",
       "note": "Pesanan selesai & pembayaran LUNAS. Terima kasih!",
       "cancelReason": "",
-      "updatedAt": "04\/12 20:24:05"
+      "updatedAt": "04\/12 23:24:56"
     }
   }
 }
