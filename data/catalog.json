@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796410649596,
+  "updatedAt": 1796430411168,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -23,6 +23,32 @@
     "workerUrl": "https:\/\/dsstoreorder.droidtester63.workers.dev"
   },
   "products": [
+    {
+      "code": "PAGI-CU70",
+      "name": "CLOSEUP PASTA GIGI GEL",
+      "category": "Umum",
+      "price": 8500,
+      "costPrice": 8000,
+      "unit": "pcs",
+      "stock": 10,
+      "variants": [
+        {
+          "name": "Standar",
+          "price": 8500,
+          "stock": -1
+        }
+      ],
+      "image": "images\/pagi-cu70_8473.jpg",
+      "description": "CLOSEUP PASTA GIGI GEL 70g",
+      "originalPrice": 0,
+      "isFlashSale": false,
+      "isPreOrder": false,
+      "preOrderNote": "",
+      "poDeadline": "",
+      "poMaxQuota": 0,
+      "pickupOnly": false,
+      "soldCount": 30
+    },
     {
       "code": "CILO-1K",
       "name": "CILOK",
