@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796430411168,
+  "updatedAt": 1796430543572,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -23,6 +23,32 @@
     "workerUrl": "https:\/\/dsstoreorder.droidtester63.workers.dev"
   },
   "products": [
+    {
+      "code": "SBMC-BI170",
+      "name": "BIORE BODY FOAM",
+      "category": "Umum",
+      "price": 10000,
+      "costPrice": 9000,
+      "unit": "pcs",
+      "stock": 10,
+      "variants": [
+        {
+          "name": "Standar",
+          "price": 10000,
+          "stock": -1
+        }
+      ],
+      "image": "images\/sbmc-bi170_40239.jpg",
+      "description": "BIORE BODY FOAM 170ml",
+      "originalPrice": 11200,
+      "isFlashSale": false,
+      "isPreOrder": false,
+      "preOrderNote": "",
+      "poDeadline": "",
+      "poMaxQuota": 0,
+      "pickupOnly": false,
+      "soldCount": 53
+    },
     {
       "code": "PAGI-CU70",
       "name": "CLOSEUP PASTA GIGI GEL",
