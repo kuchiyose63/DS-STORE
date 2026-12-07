@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796606914840,
+  "updatedAt": 1796607014539,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -67,7 +67,7 @@
       "image": "images\/pagi-cu70_8473.jpg",
       "description": "CLOSEUP PASTA GIGI GEL 70g",
       "originalPrice": 0,
-      "isFlashSale": false,
+      "isFlashSale": true,
       "isPreOrder": false,
       "preOrderNote": "",
       "poDeadline": "",
