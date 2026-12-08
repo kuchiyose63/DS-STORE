@@ -49,19 +49,18 @@
       min-width: 0;
     }
     .store-logo {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      object-fit: cover;
-      background: #e54826;
-      color: #fff;
+      background: #ffffff;
+      color: #0f172a;
       font-weight: 800;
       font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.25);
       overflow: hidden;
     }
     .store-logo img {
@@ -197,31 +196,78 @@
       cursor: pointer;
     }
 
-    /* Bar Lacak Order */
+    /* Panel Status Order Aktif & Lacak */
+    .order-board {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .order-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .order-board-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+    }
     .track-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .track-input {
       flex: 1;
-      padding: 9px 13px;
+      padding: 8px 12px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 13px;
-      background: #fff;
+      border-radius: 10px;
+      font-size: 12.5px;
+      background: #f8fafc;
     }
     .btn-track {
-      padding: 9px 15px;
+      padding: 8px 14px;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       background: #1e293b;
       color: #fff;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
     }
+    .order-feed {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .order-chip-card {
+      min-width: 215px;
+      max-width: 240px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      flex-shrink: 0;
+      font-size: 11.5px;
+    }
+    .st-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .st-antrian { background: #fef3c7; color: #b45309; }
+    .st-diproses { background: #dbeafe; color: #1d4ed8; }
+    .st-diantar { background: #ede9fe; color: #6d28d9; }
+    .st-selesai { background: #dcfce7; color: #15803d; }
+    .st-batal { background: #fee2e2; color: #b91c1c; }
 
     /* Filter Tabs & Search */
     .cats {
@@ -349,10 +395,10 @@
     }
     .po-countdown-pill {
       display: inline-block;
-      margin-top: 2px;
+      margin-top: 3px;
       background: #6d28d9;
       color: #fff;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 5px;
       font-size: 10px;
       font-weight: 800;
@@ -524,7 +570,6 @@
       cursor: not-allowed;
     }
 
-    /* Overlay Gangguan / Offline */
     #systemOfflineBanner {
       display: none;
       position: fixed;
@@ -556,7 +601,9 @@
   <header>
     <div class="header-top">
       <div class="brand-wrap">
-        <div class="store-logo" id="hdrLogoBox">DS</div>
+        <div class="store-logo" id="hdrLogoBox">
+          <img src="images/logo.jpg" alt="Logo Toko" onerror="this.parentElement.textContent='DS'" />
+        </div>
         <div style="min-width:0;">
           <h1 class="store-title" id="hdrStoreName">DS STORE</h1>
           <p class="store-tagline" id="hdrTagline">Memuat katalog...</p>
@@ -567,7 +614,7 @@
   </header>
 
   <div class="container">
-    <!-- Status Antrean Real-time -->
+    <!-- Bar Antrean Real-time -->
     <div class="queue-bar">
       <div class="queue-item">Antrean Diproses: <b id="lblActiveQueue">-</b></div>
       <div class="queue-item">Dalam Antrean: <b id="lblQueueCount">0</b></div>
@@ -584,10 +631,17 @@
       <div id="flashSaleList" class="fs-scroll"></div>
     </div>
 
-    <!-- Lacak Status Order -->
-    <div class="track-bar">
-      <input type="text" id="inpQuickTrack" class="track-input" placeholder="Cek kode order (contoh: ORD-4821)" />
-      <button class="btn-track" onclick="quickTrackOrder()">Lacak</button>
+    <!-- Papan Status Pesanan Live & Pelacakan Kode -->
+    <div class="order-board">
+      <div class="order-board-head">
+        <span class="order-board-title">Status Pesanan Terbaru</span>
+        <span style="font-size:11px; color:#64748b;" id="lblOrderSyncTime">Live Firebase</span>
+      </div>
+      <div class="track-bar">
+        <input type="text" id="inpQuickTrack" class="track-input" placeholder="Cari kode order (contoh: ORD-4821)" />
+        <button class="btn-track" onclick="quickTrackOrder()">Lacak</button>
+      </div>
+      <div id="liveOrderFeed" class="order-feed"></div>
     </div>
 
     <!-- Filter Kategori & Mode Produk -->
@@ -682,11 +736,11 @@
     </div>
   </div>
 
-  <!-- Modal Lacak Status Pesanan -->
+  <!-- Modal Detail Status Pesanan -->
   <div id="trackModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Status Pesanan Anda</h3>
+        <h3>Detail Status Pesanan</h3>
         <button class="btn-close" onclick="closeTrackModal()">✕</button>
       </div>
       <div class="field">
@@ -705,25 +759,20 @@ const FETCH_TIMEOUT_MS = 6000;
 let STORE_CFG = {};
 let PRODUCTS = [];
 let ALL_ORDERS = {};
-let SELECTED_FILTER = "SEMUA"; // "SEMUA" | "FLASH_SALE" | "PRE_ORDER" | "TERLARIS" | kategori
+let SELECTED_FILTER = "SEMUA";
 let ACTIVE_PRODUCT = null;
 
 function formatRp(num) {
   return "Rp " + Number(num || 0).toLocaleString("id-ID");
 }
 
-// Sensor privasi nomor WA (contoh: 081234567890 -> 0812••••7890)
+// Sensor privasi nomor WA (081234567890 -> 0812••••7890)
 function maskPhone(raw) {
   const str = String(raw || "").trim();
   if (!str) return "-";
   return str.replace(/(\+?62|0)8\d{2}(\d{3,6})(\d{3,4})/g, (_, prefix, mid, tail) => {
     return `${prefix}8${"*".repeat(Math.min(5, mid.length))}${tail}`;
   });
-}
-
-function maskSenderText(senderStr) {
-  const s = String(senderStr || "-");
-  return maskPhone(s);
 }
 
 async function fetchJson(url, options = {}) {
@@ -740,15 +789,88 @@ async function fetchJson(url, options = {}) {
   }
 }
 
+// Parsing semua kemungkinan format waktu tutup PO dari APK
 function parsePoDeadlineMs(prod) {
-  // Mendukung berbagai format field deadline PO dari APK (epoch ms atau ISO/tanggal string)
-  const raw = prod.poDeadlineMs || prod.preOrderDeadlineMs || prod.poEndTime || prod.poDeadline || prod.closePoAt || "";
-  if (!raw) return 0;
-  if (typeof raw === "number") return raw > 1e11 ? raw : raw * 1000;
-  const num = Number(raw);
-  if (!isNaN(num) && num > 0) return num > 1e11 ? num : num * 1000;
-  const parsed = Date.parse(String(raw));
-  return isNaN(parsed) ? 0 : parsed;
+  const candidates = [
+    prod.poDeadlineMs,
+    prod.preOrderDeadlineMs,
+    prod.poEndTime,
+    prod.poEndMs,
+    prod.poCloseMs,
+    prod.poDeadline,
+    prod.poCloseTime,
+    prod.poCloseDate,
+    prod.preOrderEnd,
+    prod.closePoAt
+  ];
+
+  for (const raw of candidates) {
+    if (raw === undefined || raw === null || raw === "") continue;
+
+    // 1. Jika angka timestamp (detik atau milidetik)
+    if (typeof raw === "number" && raw > 0) {
+      return raw > 1e11 ? raw : raw * 1000;
+    }
+
+    const str = String(raw).trim();
+    if (!str) continue;
+
+    const asNum = Number(str);
+    if (!isNaN(asNum) && asNum > 0) {
+      return asNum > 1e11 ? asNum : asNum * 1000;
+    }
+
+    // 2. Jika hanya jam "HH:mm" (misal "20:00" atau "21:30"), anggap hari ini (atau besok jika sudah lewat)
+    const timeOnly = str.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (timeOnly) {
+      const now = new Date();
+      const target = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        Number(timeOnly[1]),
+        Number(timeOnly[2]),
+        Number(timeOnly[3] || 0)
+      );
+      return target.getTime();
+    }
+
+    // 3. Jika format tanggal Indonesia "DD/MM/YYYY HH:mm" atau "DD-MM-YYYY HH:mm"
+    const idDate = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[\sT]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (idDate) {
+      const target = new Date(
+        Number(idDate[3]),
+        Number(idDate[2]) - 1,
+        Number(idDate[1]),
+        Number(idDate[4] || 23),
+        Number(idDate[5] || 59),
+        Number(idDate[6] || 0)
+      );
+      if (!isNaN(target.getTime())) return target.getTime();
+    }
+
+    // 4. Format ISO / standar Date.parse
+    const parsed = Date.parse(str.replace(" ", "T"));
+    if (!isNaN(parsed) && parsed > 0) return parsed;
+  }
+
+  // 5. Fallback: cek pola jam di dalam teks preOrderNote (misal "Tutup jam 20:00" atau "PO s/d 21:00")
+  const note = String(prod.preOrderNote || "");
+  const noteTime = note.match(/(?:jam|pukul|tutup|s\/d|sd)\s*(\d{1,2})[:.](\d{2})/i);
+  if (noteTime) {
+    const now = new Date();
+    const target = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      Number(noteTime[1]),
+      Number(noteTime[2]),
+      0
+    );
+    return target.getTime();
+  }
+
+  return 0;
 }
 
 function formatCountdown(deadlineMs) {
@@ -766,7 +888,7 @@ function formatCountdown(deadlineMs) {
     : `Tutup PO: ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
 }
 
-// Update semua countdown timer PO setiap 1 detik
+// Perbarui countdown PO setiap detik
 setInterval(() => {
   document.querySelectorAll("[data-po-deadline]").forEach(el => {
     const ms = Number(el.getAttribute("data-po-deadline") || 0);
@@ -778,7 +900,6 @@ setInterval(() => {
 
 async function initApp() {
   try {
-    // Baca langsung dari Firebase RTDB (node "store" utama dengan fallback "store_config")
     const [storeNode, storeCfgLegacy, prodsNode, ordersNode] = await Promise.all([
       fetchJson(`${FIREBASE_DB_URL}/store.json`).catch(() => null),
       fetchJson(`${FIREBASE_DB_URL}/store_config.json`).catch(() => null),
@@ -794,6 +915,7 @@ async function initApp() {
     document.getElementById("systemOfflineBanner").style.display = "none";
     renderHeaderAndQueue();
     renderFlashSaleBanner();
+    renderLiveOrdersBoard();
     renderFilterChips();
     renderCatalog();
 
@@ -818,15 +940,11 @@ function renderHeaderAndQueue() {
   document.getElementById("hdrStoreName").textContent = storeName;
   document.getElementById("hdrTagline").textContent = STORE_CFG.tagline || "Online Shop Pilihan & Kebutuhan Harian";
 
-  // Logo Toko (URL gambar atau Base64 dari Firebase; fallback ke inisial DS)
-  const logoUrl = (STORE_CFG.logo || STORE_CFG.logoUrl || STORE_CFG.storeLogo || "").trim();
+  // Logo Toko: prioritaskan logo dari Firebase jika valid, fallback ke images/logo.jpg
+  const remoteLogo = (STORE_CFG.logo || STORE_CFG.logoUrl || STORE_CFG.storeLogo || "").trim();
+  const logoSrc = remoteLogo || "images/logo.jpg";
   const logoBox = document.getElementById("hdrLogoBox");
-  if (logoUrl) {
-    logoBox.innerHTML = `<img src="${logoUrl}" alt="${storeName}" onerror="this.parentElement.textContent='DS'">`;
-  } else {
-    const initials = storeName.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase() || "DS";
-    logoBox.textContent = initials;
-  }
+  logoBox.innerHTML = `<img src="${logoSrc}" alt="${storeName}" onerror="if(this.src.indexOf('images/logo.jpg')===-1){this.src='images/logo.jpg';}else{this.parentElement.textContent='DS';}">`;
 
   const isOpen = STORE_CFG.effectivelyOpen !== false && STORE_CFG.storeOpen !== false;
   const openH = STORE_CFG.openHour || "08:00";
@@ -846,7 +964,6 @@ function renderHeaderAndQueue() {
     notice.style.display = "none";
   }
 
-  // Hitung Antrean Aktif dari node orders Firebase
   const orderList = Object.values(ALL_ORDERS || {}).filter(Boolean);
   const activeOrders = orderList.filter(o => {
     const st = String(o.status || "").toUpperCase();
@@ -855,6 +972,55 @@ function renderHeaderAndQueue() {
   const processing = activeOrders.find(o => String(o.status || "").toUpperCase() === "DIPROSES") || activeOrders[0];
   document.getElementById("lblActiveQueue").textContent = processing ? (processing.queueNumber || processing.webOrderId) : "-";
   document.getElementById("lblQueueCount").textContent = activeOrders.length;
+}
+
+function renderLiveOrdersBoard() {
+  const feed = document.getElementById("liveOrderFeed");
+  const list = Object.entries(ALL_ORDERS || {})
+    .map(([key, val]) => ({ ...(val || {}), _key: key }))
+    .filter(o => o && (o.webOrderId || o._key))
+    .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
+    .slice(0, 12);
+
+  if (list.length === 0) {
+    feed.innerHTML = `<div style="font-size:12px; color:#64748b; padding:4px 0;">Belum ada pesanan masuk hari ini.</div>`;
+    return;
+  }
+
+  feed.innerHTML = "";
+  list.forEach(o => {
+    const code = o.webOrderId || o._key;
+    const rawSt = String(o.displayStatus || o.status || "ANTRIAN").toUpperCase();
+    let pillCls = "st-antrian";
+    if (rawSt.includes("PROSES")) pillCls = "st-diproses";
+    else if (rawSt.includes("ANTAR") || rawSt.includes("SIAP")) pillCls = "st-diantar";
+    else if (rawSt.includes("SELESAI") || rawSt.includes("LUNAS")) pillCls = "st-selesai";
+    else if (rawSt.includes("BATAL")) pillCls = "st-batal";
+
+    const safeBuyer = maskPhone(o.sender || o.buyerName || "Pelanggan");
+
+    const card = document.createElement("div");
+    card.className = "order-chip-card";
+    card.style.cursor = "pointer";
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+        <b style="color:#0f172a;">#${code}</b>
+        <span class="st-pill ${pillCls}">${rawSt}</span>
+      </div>
+      <div style="color:#334155; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+        ${o.productName || "Produk"} (${o.variant || "Standar"}) ×${o.qty || 1}
+      </div>
+      <div style="color:#64748b; font-size:10.5px; margin-top:2px;">
+        ${safeBuyer} • ${o.shippingMethod || "-"}
+      </div>
+    `;
+    card.onclick = () => {
+      document.getElementById("inpTrackId").value = code;
+      document.getElementById("trackModal").style.display = "flex";
+      performTrackOrder();
+    };
+    feed.appendChild(card);
+  });
 }
 
 function getEffectiveMinPrice(p) {
@@ -949,14 +1115,11 @@ function renderCatalog() {
     return true;
   });
 
-  // Urutkan: Flash Sale selalu naik ke atas, lalu terlaris jika tab Paling Laku dipilih
   filtered.sort((a, b) => {
     if (SELECTED_FILTER === "TERLARIS") {
       return Number(b.soldCount || 0) - Number(a.soldCount || 0);
     }
-    const fsDiff = (b.isFlashSale ? 1 : 0) - (a.isFlashSale ? 1 : 0);
-    if (fsDiff !== 0) return fsDiff;
-    return 0;
+    return (b.isFlashSale ? 1 : 0) - (a.isFlashSale ? 1 : 0);
   });
 
   if (filtered.length === 0) {
@@ -1001,7 +1164,7 @@ function renderCatalog() {
         <h3 class="prod-name">${p.name}</h3>
         ${isPo ? `
           <div class="po-timer-box">
-            <div>${p.preOrderNote || "Sistem Pre-Order"}</div>
+            <div>${p.preOrderNote || "Produk Pre-Order"}</div>
             ${poDeadlineMs > 0 ? `<span class="po-countdown-pill" data-po-deadline="${poDeadlineMs}">${formatCountdown(poDeadlineMs)}</span>` : ""}
           </div>
         ` : ""}
@@ -1132,7 +1295,6 @@ function recalcCheckout() {
   }
   const total = subtotal + shippingFee;
 
-  // Validasi Minimum Order Pesan Antar dari pengaturan APK
   const minDeliveryAmount = Number(
     STORE_CFG.minDeliveryOrder || STORE_CFG.minOrderDelivery || STORE_CFG.minDeliveryAmount || 0
   );
@@ -1232,8 +1394,10 @@ async function submitCheckout() {
   closeOrderModal();
   localStorage.setItem("ds_last_order_id", orderId);
   document.getElementById("inpQuickTrack").value = orderId;
+  ALL_ORDERS[orderId] = payload;
+  renderHeaderAndQueue();
+  renderLiveOrdersBoard();
 
-  // Buka WhatsApp Admin Toko dengan format rincian pesanan
   const adminWa = String(STORE_CFG.whatsapp || STORE_CFG.adminWhatsapp || "6285881613647").replace(/[^0-9]/g, "");
   const waMsg = [
     `Halo *${STORE_CFG.name || "DS STORE"}*, saya mau pesan:`,
@@ -1287,8 +1451,7 @@ async function performTrackOrder() {
       return;
     }
 
-    // Sensor privasi nomor WA saat ditampilkan di layar pelacakan publik
-    const safeSender = maskSenderText(orderData.sender || orderData.buyerName || "-");
+    const safeSender = maskPhone(orderData.sender || orderData.buyerName || "-");
 
     box.innerHTML = `
       <div>Kode Order: <b>#${orderData.webOrderId || rawCode}</b> (${orderData.queueNumber || "-"})</div>
