@@ -87,21 +87,6 @@
 
     .container { max-width: 960px; margin: 0 auto; padding: 12px 14px; }
 
-    .queue-bar {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-    }
-    .queue-item { color: #334155; font-weight: 600; }
-    .queue-item b { color: #0f172a; font-weight: 800; }
-
     .notice-bar {
       background: #fef3c7;
       color: #92400e;
@@ -216,7 +201,7 @@
       cursor: pointer;
     }
 
-    /* Panel Status Order (1 Order Terakhir Saja) */
+    /* Panel Status Pesanan Pribadi Pembeli */
     .order-board {
       background: #fff;
       border: 1px solid var(--border);
@@ -730,11 +715,6 @@
   </header>
 
   <div class="container">
-    <div class="queue-bar">
-      <div class="queue-item">Antrean Diproses: <b id="lblActiveQueue">-</b></div>
-      <div class="queue-item">Dalam Antrean: <b id="lblQueueCount">0</b></div>
-    </div>
-
     <div id="closedNotice" class="notice-bar"></div>
 
     <!-- Banner Flash Sale + Countdown Timer -->
@@ -746,14 +726,14 @@
       <div id="flashSaleList" class="fs-scroll"></div>
     </div>
 
-    <!-- Papan Status Pesanan Live (1 Order Terakhir Saja) -->
+    <!-- Papan Status Pesanan Pribadi (Hanya Pesanan Milik Pengunjung Ini) -->
     <div class="order-board">
       <div class="order-board-head">
-        <span class="order-board-title">Status Pesanan Terbaru</span>
+        <span class="order-board-title">Status Pesanan Saya</span>
         <span class="live-clock-badge" id="lblOrderSyncTime">Live --:--:--</span>
       </div>
       <div class="track-bar">
-        <input type="text" id="inpQuickTrack" class="track-input" placeholder="Cari kode order (contoh: ORD-4821)" />
+        <input type="text" id="inpQuickTrack" class="track-input" placeholder="Masukkan kode order Anda (contoh: ORD-4821)" />
         <button class="btn-track" onclick="quickTrackOrder()">Lacak</button>
       </div>
       <div id="liveOrderFeed" class="order-feed"></div>
@@ -914,7 +894,7 @@ const DEFAULT_STORE_LNG = 106.7179;
 
 let STORE_CFG = {};
 let PRODUCTS = [];
-let PUBLIC_ORDERS = {};
+let MY_ACTIVE_ORDER = null;
 let SELECTED_FILTER = "SEMUA";
 let ACTIVE_PRODUCT = null;
 let lastOrderSnapshotHash = "";
@@ -926,6 +906,21 @@ let buyerMarker = null;
 let storeMarker = null;
 let selectedBuyerLat = null;
 let selectedBuyerLng = null;
+
+function sanitizeOrderCode(raw) {
+  return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+}
+
+function getSavedMyOrderId() {
+  return sanitizeOrderCode(localStorage.getItem("ds_last_order_id") || "");
+}
+
+function setSavedMyOrderId(code) {
+  const clean = sanitizeOrderCode(code);
+  if (clean) {
+    localStorage.setItem("ds_last_order_id", clean);
+  }
+}
 
 function showToast(msg) {
   const el = document.getElementById("toastMsg");
@@ -1267,29 +1262,32 @@ setInterval(tickAllCountdowns, 1000);
 
 async function syncAllFromFirebase(showErrorIfFailed = false) {
   try {
-    const [storeNode, prodsNode, publicOrdersNode] = await Promise.all([
+    const myOrderId = getSavedMyOrderId();
+    const [storeNode, prodsNode, myOrderNode] = await Promise.all([
       fetchJson(`${FIREBASE_DB_URL}/store.json`),
       fetchJson(`${FIREBASE_DB_URL}/products.json`),
-      fetchJson(`${FIREBASE_DB_URL}/public_orders.json`).catch(() => ({}))
+      myOrderId
+        ? fetchJson(`${FIREBASE_DB_URL}/public_orders/${myOrderId}.json`).catch(() => null)
+        : Promise.resolve(null)
     ]);
 
     const nextStore = storeNode || {};
     const rawProds = prodsNode ? (Array.isArray(prodsNode) ? prodsNode : Object.values(prodsNode)) : [];
     const nextProds = rawProds.filter(Boolean);
-    const nextOrders = publicOrdersNode || {};
+    const nextMyOrder = myOrderNode && typeof myOrderNode === "object" ? myOrderNode : null;
 
     const catHash = JSON.stringify({ s: nextStore, p: nextProds });
-    const ordHash = JSON.stringify(nextOrders);
+    const ordHash = JSON.stringify({ id: myOrderId, o: nextMyOrder });
 
     STORE_CFG = nextStore;
     PRODUCTS = nextProds;
-    PUBLIC_ORDERS = nextOrders;
+    MY_ACTIVE_ORDER = nextMyOrder;
 
     document.getElementById("systemOfflineBanner").style.display = "none";
 
     if (!initialLoaded || catHash !== lastCatalogSnapshotHash) {
       lastCatalogSnapshotHash = catHash;
-      renderHeaderAndQueue();
+      renderHeaderNotice();
       renderFlashSaleBanner();
       renderFilterChips();
       renderCatalog();
@@ -1297,15 +1295,13 @@ async function syncAllFromFirebase(showErrorIfFailed = false) {
 
     if (!initialLoaded || ordHash !== lastOrderSnapshotHash) {
       lastOrderSnapshotHash = ordHash;
-      renderHeaderAndQueue();
-      renderLiveOrdersBoard();
+      renderMyOrderBoard();
     }
 
     if (!initialLoaded) {
       initialLoaded = true;
-      const lastId = localStorage.getItem("ds_last_order_id");
-      if (lastId) {
-        document.getElementById("inpQuickTrack").value = lastId;
+      if (myOrderId) {
+        document.getElementById("inpQuickTrack").value = myOrderId;
       }
       const params = new URLSearchParams(window.location.search);
       const directCode = params.get("produk");
@@ -1323,15 +1319,7 @@ async function syncAllFromFirebase(showErrorIfFailed = false) {
   }
 }
 
-function isOrderActive(statusRaw) {
-  const st = String(statusRaw || "").toUpperCase();
-  if (!st) return false;
-  if (st.includes("LUNAS") || st.includes("SELESAI") || st.includes("BATAL")) return false;
-  return st.includes("ANTRE") || st.includes("ANTRI") || st.includes("PROSES") ||
-         st.includes("ANTAR") || st.includes("SIAP") || st.includes("MENUNGGU") || st.includes("BARU");
-}
-
-function renderHeaderAndQueue() {
+function renderHeaderNotice() {
   const storeName = STORE_CFG.name || "DS STORE";
   document.getElementById("hdrStoreName").textContent = storeName;
   document.getElementById("hdrTagline").textContent = STORE_CFG.tagline || "Online Shop Pilihan & Kebutuhan Harian";
@@ -1357,30 +1345,24 @@ function renderHeaderAndQueue() {
   } else {
     notice.style.display = "none";
   }
-
-  const orderList = Object.values(PUBLIC_ORDERS || {}).filter(Boolean);
-  const activeOrders = orderList.filter(o => isOrderActive(o.displayStatus || o.status));
-  const processing = activeOrders.find(o => String(o.displayStatus || o.status || "").toUpperCase().includes("PROSES")) || activeOrders[0];
-  document.getElementById("lblActiveQueue").textContent = processing ? (processing.queueNumber || processing.webOrderId) : "-";
-  document.getElementById("lblQueueCount").textContent = activeOrders.length;
 }
 
-function renderLiveOrdersBoard() {
+function renderMyOrderBoard() {
   const feed = document.getElementById("liveOrderFeed");
-  const list = Object.entries(PUBLIC_ORDERS || {})
-    .map(([key, val]) => ({ ...(val || {}), _key: key }))
-    .filter(o => o && (o.webOrderId || o._key))
-    .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
-    .slice(0, 1);
+  const savedCode = getSavedMyOrderId();
 
-  if (list.length === 0) {
-    feed.innerHTML = `<div style="font-size:12px; color:#64748b; padding:4px 0;">Belum ada pesanan terbaru.</div>`;
+  if (!savedCode || !MY_ACTIVE_ORDER) {
+    feed.innerHTML = `
+      <div style="font-size:12px; color:#64748b; padding:4px 0;">
+        Belum ada pesanan Anda di perangkat ini. Masukkan kode order Anda di atas untuk melacak status.
+      </div>
+    `;
     return;
   }
 
   feed.innerHTML = "";
-  const o = list[0];
-  const code = o.webOrderId || o._key;
+  const o = MY_ACTIVE_ORDER;
+  const code = o.webOrderId || savedCode;
   const rawSt = String(o.displayStatus || o.status || "Antrean").toUpperCase();
   let pillCls = "st-antrian";
   if (rawSt.includes("PROSES")) pillCls = "st-diproses";
@@ -1395,7 +1377,7 @@ function renderLiveOrdersBoard() {
   card.style.cursor = "pointer";
   card.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-      <b style="color:#0f172a;">#${code}</b>
+      <b style="color:#0f172a;">#${code}${o.queueNumber ? ` • Antrean ${o.queueNumber}` : ""}</b>
       <span class="st-pill ${pillCls}">${rawSt}</span>
     </div>
     <div style="color:#334155; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
@@ -1887,12 +1869,11 @@ async function submitCheckout() {
   btn.disabled = false;
   btn.textContent = "Kirim Pesanan";
   closeOrderModal();
-  localStorage.setItem("ds_last_order_id", orderId);
+  setSavedMyOrderId(orderId);
   document.getElementById("inpQuickTrack").value = orderId;
-  PUBLIC_ORDERS[orderId] = publicPayload;
-  lastOrderSnapshotHash = JSON.stringify(PUBLIC_ORDERS);
-  renderHeaderAndQueue();
-  renderLiveOrdersBoard();
+  MY_ACTIVE_ORDER = publicPayload;
+  lastOrderSnapshotHash = JSON.stringify({ id: orderId, o: MY_ACTIVE_ORDER });
+  renderMyOrderBoard();
 
   const adminWa = String(STORE_CFG.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
   const waMsg = [
@@ -1920,7 +1901,7 @@ async function submitCheckout() {
 }
 
 function quickTrackOrder() {
-  const val = (document.getElementById("inpQuickTrack").value || "").trim();
+  const val = sanitizeOrderCode(document.getElementById("inpQuickTrack").value);
   if (val) {
     document.getElementById("inpTrackId").value = val;
     document.getElementById("trackModal").style.display = "flex";
@@ -1931,7 +1912,7 @@ function quickTrackOrder() {
 }
 
 function openTrackModal() {
-  const lastId = localStorage.getItem("ds_last_order_id") || "";
+  const lastId = getSavedMyOrderId();
   if (lastId) document.getElementById("inpTrackId").value = lastId;
   document.getElementById("trackResult").style.display = "none";
   document.getElementById("trackModal").style.display = "flex";
@@ -1942,7 +1923,7 @@ function closeTrackModal() {
 }
 
 async function performTrackOrder() {
-  const rawCode = (document.getElementById("inpTrackId").value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  const rawCode = sanitizeOrderCode(document.getElementById("inpTrackId").value);
   if (!rawCode) return;
 
   const box = document.getElementById("trackResult");
@@ -1955,6 +1936,12 @@ async function performTrackOrder() {
       box.innerHTML = `<span style="color:#dc2626;">Pesanan <b>#${rawCode}</b> tidak ditemukan. Pastikan kode benar.</span>`;
       return;
     }
+
+    setSavedMyOrderId(rawCode);
+    document.getElementById("inpQuickTrack").value = rawCode;
+    MY_ACTIVE_ORDER = orderData;
+    lastOrderSnapshotHash = JSON.stringify({ id: rawCode, o: MY_ACTIVE_ORDER });
+    renderMyOrderBoard();
 
     const safeSender = getSafeDisplayBuyerName(orderData.buyerName || orderData.sender || "-");
 
