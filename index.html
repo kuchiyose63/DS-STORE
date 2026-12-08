@@ -16,6 +16,7 @@
       --danger: #dc2626;
       --warning: #d97706;
       --po: #6d28d9;
+      --fs: #ea580c;
     }
     * { box-sizing: border-box; }
     body {
@@ -69,7 +70,7 @@
       object-fit: cover;
       display: block;
     }
-    .store-title { font-size: 17px; font-weight: 800; margin: 0; letter-spacing: 0.2px; }
+    .store-title { font-size: 17px; font-weight: 800; margin: 0; }
     .store-tagline { font-size: 11.5px; color: #cbd5e1; margin: 2px 0 0; }
     .status-pill {
       padding: 5px 11px;
@@ -84,7 +85,6 @@
 
     .container { max-width: 960px; margin: 0 auto; padding: 12px 14px; }
 
-    /* Bar Antrean Real-time */
     .queue-bar {
       background: #fff;
       border: 1px solid var(--border);
@@ -96,7 +96,6 @@
       justify-content: space-between;
       gap: 10px;
       font-size: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .queue-item { color: #334155; font-weight: 600; }
     .queue-item b { color: #0f172a; font-weight: 800; }
@@ -113,7 +112,7 @@
       display: none;
     }
 
-    /* Banner Flash Sale Hari Ini (Paling Atas) */
+    /* Banner Flash Sale */
     .fs-banner {
       background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
       border: 1.5px solid #fdba74;
@@ -126,21 +125,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
     .fs-title {
       font-size: 13px;
       font-weight: 900;
       color: #c2410c;
-      letter-spacing: 0.3px;
     }
-    .fs-badge {
-      background: #ea580c;
+    .fs-timer-pill {
+      background: #dc2626;
       color: #fff;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
     .fs-scroll {
       display: flex;
@@ -149,8 +150,8 @@
       padding-bottom: 4px;
     }
     .fs-card {
-      min-width: 155px;
-      max-width: 165px;
+      min-width: 158px;
+      max-width: 168px;
       background: #fff;
       border: 1px solid #fed7aa;
       border-radius: 12px;
@@ -181,7 +182,14 @@
       border-radius: 6px;
     }
     .fs-card-body { padding: 8px; flex: 1; display: flex; flex-direction: column; }
-    .fs-name { font-size: 12px; font-weight: 700; margin-bottom: 3px; line-height: 1.25; }
+    .fs-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; line-height: 1.25; }
+    .fs-mini-timer {
+      font-size: 10px;
+      font-weight: 800;
+      color: #dc2626;
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
     .fs-price { font-size: 13px; font-weight: 800; color: #c2410c; }
     .fs-btn {
       margin-top: 6px;
@@ -196,14 +204,13 @@
       cursor: pointer;
     }
 
-    /* Panel Status Order Aktif & Lacak */
+    /* Panel Status Order */
     .order-board {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
     .order-board-head {
       display: flex;
@@ -211,16 +218,8 @@
       justify-content: space-between;
       margin-bottom: 8px;
     }
-    .order-board-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .track-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .order-board-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+    .track-bar { display: flex; gap: 8px; margin-bottom: 8px; }
     .track-input {
       flex: 1;
       padding: 8px 12px;
@@ -240,15 +239,10 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .order-feed {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
+    .order-feed { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
     .order-chip-card {
-      min-width: 215px;
-      max-width: 240px;
+      min-width: 220px;
+      max-width: 245px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 11px;
@@ -269,7 +263,6 @@
     .st-selesai { background: #dcfce7; color: #15803d; }
     .st-batal { background: #fee2e2; color: #b91c1c; }
 
-    /* Filter Tabs & Search */
     .cats {
       display: flex;
       gap: 6px;
@@ -288,27 +281,11 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .cat-chip.active {
-      background: #0f172a;
-      color: #fff;
-      border-color: #0f172a;
-    }
-    .cat-chip.chip-fs.active {
-      background: #ea580c;
-      border-color: #ea580c;
-      color: #fff;
-    }
-    .cat-chip.chip-po.active {
-      background: var(--po);
-      border-color: var(--po);
-      color: #fff;
-    }
+    .cat-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .cat-chip.chip-fs.active { background: #ea580c; border-color: #ea580c; color: #fff; }
+    .cat-chip.chip-po.active { background: var(--po); border-color: var(--po); color: #fff; }
 
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-input {
       flex: 1;
       padding: 9px 13px;
@@ -318,7 +295,6 @@
       background: #fff;
     }
 
-    /* Grid Produk */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -331,7 +307,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     .card.is-fs { border: 1.5px solid #fb923c; }
     .card.is-po { border: 1.5px solid #c4b5fd; }
@@ -355,11 +330,7 @@
       flex-direction: column;
       gap: 4px;
     }
-    .badge-top-right {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-    }
+    .badge-top-right { position: absolute; top: 8px; right: 8px; }
     .tag {
       font-size: 10px;
       font-weight: 800;
@@ -373,16 +344,32 @@
     .tag-po-badge { background: #ede9fe; color: var(--po); border: 1px solid #c4b5fd; }
     .tag-pickup { background: #fef3c7; color: #b45309; }
 
-    .card-body {
-      padding: 10px 11px 11px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    .card-body { padding: 10px 11px 11px; display: flex; flex-direction: column; flex: 1; }
     .prod-cat { font-size: 10.5px; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
-    .prod-name { font-size: 13.5px; font-weight: 800; margin: 0 0 6px; line-height: 1.3; color: #0f172a; }
+    .prod-name { font-size: 13.5px; font-weight: 800; margin: 0 0 6px; line-height: 1.3; }
 
-    /* Box Countdown Timer Pre-Order */
+    .fs-timer-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      color: #9a3412;
+      font-weight: 700;
+    }
+    .fs-countdown-pill {
+      display: inline-block;
+      margin-top: 2px;
+      background: #ea580c;
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
     .po-timer-box {
       background: #f5f3ff;
       border: 1px solid #ddd6fe;
@@ -395,7 +382,7 @@
     }
     .po-countdown-pill {
       display: inline-block;
-      margin-top: 3px;
+      margin-top: 2px;
       background: #6d28d9;
       color: #fff;
       padding: 2px 7px;
@@ -405,25 +392,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .prod-strike {
-      font-size: 11px;
-      color: var(--danger);
-      text-decoration: line-through;
-      font-weight: 600;
-    }
-    .prod-price {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
+    .prod-strike { font-size: 11px; color: var(--danger); text-decoration: line-through; }
+    .prod-price { font-size: 14.5px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
     .card.is-po .prod-price { color: var(--po); }
 
-    .card-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 6px;
-    }
+    .card-actions { margin-top: auto; display: flex; gap: 6px; }
     .btn-order {
       flex: 1;
       padding: 8px 10px;
@@ -436,23 +409,18 @@
       cursor: pointer;
     }
     .btn-order.btn-po { background: var(--po); }
-    .btn-order:disabled {
-      background: #cbd5e1;
-      color: #64748b;
-      cursor: not-allowed;
-    }
+    .btn-order:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
     .btn-share {
       padding: 8px 10px;
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       border-radius: 9px;
-      background: #f8fafc;
-      color: #334155;
+      background: #f1f5f9;
+      color: #0f172a;
       font-weight: 700;
       font-size: 11.5px;
       cursor: pointer;
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -472,12 +440,7 @@
       overflow-y: auto;
       padding: 18px;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .modal-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
     .btn-close {
       background: #f1f5f9;
@@ -488,19 +451,9 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .field { margin-bottom: 10px; }
-    .field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #334155;
-    }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; color: #334155; }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 9px 11px;
@@ -538,11 +491,7 @@
       display: none;
     }
     .qris-box img { max-width: 180px; border-radius: 8px; }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
     .btn-cancel-modal {
       padding: 11px 16px;
       border: 1px solid var(--border);
@@ -564,10 +513,22 @@
       font-size: 13.5px;
       cursor: pointer;
     }
-    .btn-submit-wa:disabled {
-      background: #cbd5e1;
-      color: #64748b;
-      cursor: not-allowed;
+    .btn-submit-wa:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
     }
 
     #systemOfflineBanner {
@@ -586,14 +547,16 @@
 </head>
 <body>
 
+  <div id="toastMsg" class="toast-msg"></div>
+
   <div id="systemOfflineBanner">
     <div style="max-width:420px; background:#1E293B; border:1px solid #334155; border-radius:18px; padding:24px;">
-      <h2 style="margin:0 0 8px; font-size:18px; color:#F8FAFC;">Koneksi Server Terputus</h2>
+      <h2 style="margin:0 0 8px; font-size:18px; color:#F8FAFC;">Koneksi Firebase Terputus</h2>
       <p id="systemOfflineDetail" style="margin:0 0 18px; font-size:13px; line-height:1.5; color:#CBD5E1;">
-        Katalog tidak dapat dimuat dari Firebase. Periksa koneksi internet Anda lalu muat ulang halaman.
+        Katalog tidak dapat dimuat dari Firebase Realtime Database. Periksa koneksi internet Anda lalu coba lagi.
       </p>
-      <button onclick="window.location.reload()" style="width:100%; padding:12px 16px; border:none; border-radius:12px; background:#0f766e; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">
-        Muat Ulang Halaman
+      <button onclick="syncAllFromFirebase(true)" style="width:100%; padding:12px 16px; border:none; border-radius:12px; background:#0f766e; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">
+        Coba Hubungkan Ulang
       </button>
     </div>
   </div>
@@ -614,7 +577,6 @@
   </header>
 
   <div class="container">
-    <!-- Bar Antrean Real-time -->
     <div class="queue-bar">
       <div class="queue-item">Antrean Diproses: <b id="lblActiveQueue">-</b></div>
       <div class="queue-item">Dalam Antrean: <b id="lblQueueCount">0</b></div>
@@ -622,20 +584,20 @@
 
     <div id="closedNotice" class="notice-bar"></div>
 
-    <!-- Banner Flash Sale Hari Ini (Paling Atas) -->
+    <!-- Banner Flash Sale + Countdown Timer -->
     <div id="flashSaleBanner" class="fs-banner">
       <div class="fs-head">
         <span class="fs-title">FLASH SALE HARI INI</span>
-        <span class="fs-badge">STOK TERBATAS</span>
+        <span class="fs-timer-pill" id="bannerFsTimer">Berakhir dalam --:--:--</span>
       </div>
       <div id="flashSaleList" class="fs-scroll"></div>
     </div>
 
-    <!-- Papan Status Pesanan Live & Pelacakan Kode -->
+    <!-- Papan Status Pesanan Live -->
     <div class="order-board">
       <div class="order-board-head">
         <span class="order-board-title">Status Pesanan Terbaru</span>
-        <span style="font-size:11px; color:#64748b;" id="lblOrderSyncTime">Live Firebase</span>
+        <span style="font-size:11px; color:#0f766e; font-weight:700;" id="lblOrderSyncTime">Firebase Live</span>
       </div>
       <div class="track-bar">
         <input type="text" id="inpQuickTrack" class="track-input" placeholder="Cari kode order (contoh: ORD-4821)" />
@@ -644,15 +606,12 @@
       <div id="liveOrderFeed" class="order-feed"></div>
     </div>
 
-    <!-- Filter Kategori & Mode Produk -->
     <div id="categoryBar" class="cats"></div>
 
-    <!-- Pencarian Produk -->
     <div class="toolbar">
       <input type="text" id="searchInput" class="search-input" placeholder="Cari produk..." oninput="renderCatalog()" />
     </div>
 
-    <!-- Grid Katalog -->
     <div id="productGrid" class="grid"></div>
   </div>
 
@@ -731,7 +690,7 @@
         <button class="btn-submit-wa" id="btnSubmitOrder" onclick="submitCheckout()">Pesan via WhatsApp</button>
       </div>
       <div style="text-align:center; font-size:11px; color:#64748b; margin-top:6px;">
-        Pesanan otomatis tercatat di sistem & diarahkan ke chat WhatsApp admin toko
+        Pesanan langsung tersimpan di Firebase & dapat dipantau statusnya di halaman ini
       </div>
     </div>
   </div>
@@ -755,18 +714,32 @@
 <script>
 const FIREBASE_DB_URL = "https://dsstorev3-default-rtdb.asia-southeast1.firebasedatabase.app";
 const FETCH_TIMEOUT_MS = 6000;
+const LIVE_POLL_MS = 5000;
 
 let STORE_CFG = {};
 let PRODUCTS = [];
 let ALL_ORDERS = {};
 let SELECTED_FILTER = "SEMUA";
 let ACTIVE_PRODUCT = null;
+let lastOrderSnapshotHash = "";
+let lastCatalogSnapshotHash = "";
+let initialLoaded = false;
+
+function showToast(msg) {
+  const el = document.getElementById("toastMsg");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    el.style.display = "none";
+  }, 2600);
+}
 
 function formatRp(num) {
   return "Rp " + Number(num || 0).toLocaleString("id-ID");
 }
 
-// Sensor privasi nomor WA (081234567890 -> 0812••••7890)
 function maskPhone(raw) {
   const str = String(raw || "").trim();
   if (!str) return "-";
@@ -789,29 +762,37 @@ async function fetchJson(url, options = {}) {
   }
 }
 
-// Parsing semua kemungkinan format waktu tutup PO dari APK
-function parsePoDeadlineMs(prod) {
-  const candidates = [
-    prod.poDeadlineMs,
-    prod.preOrderDeadlineMs,
-    prod.poEndTime,
-    prod.poEndMs,
-    prod.poCloseMs,
-    prod.poDeadline,
-    prod.poCloseTime,
-    prod.poCloseDate,
-    prod.preOrderEnd,
-    prod.closePoAt
-  ];
+// Parsing waktu berakhir untuk PO maupun Flash Sale
+function parseDeadlineMs(prod, mode = "PO") {
+  const candidates = mode === "FS"
+    ? [
+        prod.flashSaleEndMs,
+        prod.fsEndMs,
+        prod.flashSaleDeadlineMs,
+        prod.flashSaleEnd,
+        prod.flashSaleDeadline,
+        prod.fsEndTime,
+        prod.endTime,
+        prod.deadlineMs
+      ]
+    : [
+        prod.poDeadlineMs,
+        prod.preOrderDeadlineMs,
+        prod.poEndTime,
+        prod.poEndMs,
+        prod.poCloseMs,
+        prod.poDeadline,
+        prod.poCloseTime,
+        prod.poCloseDate,
+        prod.preOrderEnd,
+        prod.closePoAt
+      ];
 
   for (const raw of candidates) {
     if (raw === undefined || raw === null || raw === "") continue;
-
-    // 1. Jika angka timestamp (detik atau milidetik)
     if (typeof raw === "number" && raw > 0) {
       return raw > 1e11 ? raw : raw * 1000;
     }
-
     const str = String(raw).trim();
     if (!str) continue;
 
@@ -820,22 +801,21 @@ function parsePoDeadlineMs(prod) {
       return asNum > 1e11 ? asNum : asNum * 1000;
     }
 
-    // 2. Jika hanya jam "HH:mm" (misal "20:00" atau "21:30"), anggap hari ini (atau besok jika sudah lewat)
     const timeOnly = str.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
     if (timeOnly) {
       const now = new Date();
-      const target = new Date(
+      let target = new Date(
         now.getFullYear(),
         now.getMonth(),
         now.getDate(),
         Number(timeOnly[1]),
         Number(timeOnly[2]),
         Number(timeOnly[3] || 0)
-      );
-      return target.getTime();
+      ).getTime();
+      if (target <= Date.now()) target += 86400000;
+      return target;
     }
 
-    // 3. Jika format tanggal Indonesia "DD/MM/YYYY HH:mm" atau "DD-MM-YYYY HH:mm"
     const idDate = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[\sT]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
     if (idDate) {
       const target = new Date(
@@ -849,34 +829,35 @@ function parsePoDeadlineMs(prod) {
       if (!isNaN(target.getTime())) return target.getTime();
     }
 
-    // 4. Format ISO / standar Date.parse
     const parsed = Date.parse(str.replace(" ", "T"));
     if (!isNaN(parsed) && parsed > 0) return parsed;
   }
 
-  // 5. Fallback: cek pola jam di dalam teks preOrderNote (misal "Tutup jam 20:00" atau "PO s/d 21:00")
-  const note = String(prod.preOrderNote || "");
-  const noteTime = note.match(/(?:jam|pukul|tutup|s\/d|sd)\s*(\d{1,2})[:.](\d{2})/i);
+  // Fallback jam dalam catatan produk
+  const note = String(prod.preOrderNote || prod.flashSaleNote || "");
+  const noteTime = note.match(/(?:jam|pukul|tutup|s\/d|sd|berakhir)\s*(\d{1,2})[:.](\d{2})/i);
   if (noteTime) {
     const now = new Date();
-    const target = new Date(
+    let target = new Date(
       now.getFullYear(),
       now.getMonth(),
       now.getDate(),
       Number(noteTime[1]),
       Number(noteTime[2]),
       0
-    );
-    return target.getTime();
+    ).getTime();
+    if (target <= Date.now()) target += 86400000;
+    return target;
   }
 
-  return 0;
+  // Fallback durasi harian (akhir hari ini pukul 23:59:59) agar countdown tetap berjalan jika flag aktif tanpa timestamp
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59).getTime();
 }
 
-function formatCountdown(deadlineMs) {
+function formatCountdownText(deadlineMs, prefix = "Berakhir") {
   if (!deadlineMs || deadlineMs <= 0) return "";
-  const diff = deadlineMs - Date.now();
-  if (diff <= 0) return "PO Ditutup";
+  const diff = Math.max(0, deadlineMs - Date.now());
   const totalSec = Math.floor(diff / 1000);
   const days = Math.floor(totalSec / 86400);
   const hrs = Math.floor((totalSec % 86400) / 3600);
@@ -884,21 +865,28 @@ function formatCountdown(deadlineMs) {
   const secs = totalSec % 60;
   const pad = n => String(n).padStart(2, "0");
   return days > 0
-    ? `Tutup PO: ${days}h ${pad(hrs)}:${pad(mins)}:${pad(secs)}`
-    : `Tutup PO: ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    ? `${prefix}: ${days}h ${pad(hrs)}:${pad(mins)}:${pad(secs)}`
+    : `${prefix}: ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
 }
 
-// Perbarui countdown PO setiap detik
-setInterval(() => {
+function tickAllCountdowns() {
+  document.querySelectorAll("[data-fs-deadline]").forEach(el => {
+    const ms = Number(el.getAttribute("data-fs-deadline") || 0);
+    if (ms > 0) {
+      el.textContent = formatCountdownText(ms, el.getAttribute("data-prefix") || "Sisa");
+    }
+  });
   document.querySelectorAll("[data-po-deadline]").forEach(el => {
     const ms = Number(el.getAttribute("data-po-deadline") || 0);
     if (ms > 0) {
-      el.textContent = formatCountdown(ms);
+      el.textContent = formatCountdownText(ms, "Tutup PO");
     }
   });
-}, 1000);
+}
 
-async function initApp() {
+setInterval(tickAllCountdowns, 1000);
+
+async function syncAllFromFirebase(showErrorIfFailed = false) {
   try {
     const [storeNode, storeCfgLegacy, prodsNode, ordersNode] = await Promise.all([
       fetchJson(`${FIREBASE_DB_URL}/store.json`).catch(() => null),
@@ -907,31 +895,57 @@ async function initApp() {
       fetchJson(`${FIREBASE_DB_URL}/orders.json`).catch(() => ({}))
     ]);
 
-    STORE_CFG = storeNode || storeCfgLegacy || {};
+    const nextStore = storeNode || storeCfgLegacy || {};
     const rawProds = prodsNode ? (Array.isArray(prodsNode) ? prodsNode : Object.values(prodsNode)) : [];
-    PRODUCTS = rawProds.filter(Boolean);
-    ALL_ORDERS = ordersNode || {};
+    const nextProds = rawProds.filter(Boolean);
+    const nextOrders = ordersNode || {};
+
+    const catHash = JSON.stringify({ s: nextStore, p: nextProds });
+    const ordHash = JSON.stringify(nextOrders);
+
+    STORE_CFG = nextStore;
+    PRODUCTS = nextProds;
+    ALL_ORDERS = nextOrders;
 
     document.getElementById("systemOfflineBanner").style.display = "none";
-    renderHeaderAndQueue();
-    renderFlashSaleBanner();
-    renderLiveOrdersBoard();
-    renderFilterChips();
-    renderCatalog();
 
-    const lastId = localStorage.getItem("ds_last_order_id");
-    if (lastId) {
-      document.getElementById("inpQuickTrack").value = lastId;
+    if (!initialLoaded || catHash !== lastCatalogSnapshotHash) {
+      lastCatalogSnapshotHash = catHash;
+      renderHeaderAndQueue();
+      renderFlashSaleBanner();
+      renderFilterChips();
+      renderCatalog();
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const directCode = params.get("produk");
-    if (directCode) {
-      const found = PRODUCTS.find(p => (p.code || "").toLowerCase() === directCode.toLowerCase());
-      if (found) openOrderModal(found);
+    if (!initialLoaded || ordHash !== lastOrderSnapshotHash) {
+      lastOrderSnapshotHash = ordHash;
+      renderHeaderAndQueue();
+      renderLiveOrdersBoard();
     }
+
+    const now = new Date();
+    document.getElementById("lblOrderSyncTime").textContent =
+      `Live ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+
+    if (!initialLoaded) {
+      initialLoaded = true;
+      const lastId = localStorage.getItem("ds_last_order_id");
+      if (lastId) {
+        document.getElementById("inpQuickTrack").value = lastId;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const directCode = params.get("produk");
+      if (directCode) {
+        const found = PRODUCTS.find(p => (p.code || "").toLowerCase() === directCode.toLowerCase());
+        if (found) openOrderModal(found);
+      }
+    }
+
+    tickAllCountdowns();
   } catch (err) {
-    document.getElementById("systemOfflineBanner").style.display = "flex";
+    if (!initialLoaded || showErrorIfFailed) {
+      document.getElementById("systemOfflineBanner").style.display = "flex";
+    }
   }
 }
 
@@ -940,7 +954,6 @@ function renderHeaderAndQueue() {
   document.getElementById("hdrStoreName").textContent = storeName;
   document.getElementById("hdrTagline").textContent = STORE_CFG.tagline || "Online Shop Pilihan & Kebutuhan Harian";
 
-  // Logo Toko: prioritaskan logo dari Firebase jika valid, fallback ke images/logo.jpg
   const remoteLogo = (STORE_CFG.logo || STORE_CFG.logoUrl || STORE_CFG.storeLogo || "").trim();
   const logoSrc = remoteLogo || "images/logo.jpg";
   const logoBox = document.getElementById("hdrLogoBox");
@@ -967,7 +980,7 @@ function renderHeaderAndQueue() {
   const orderList = Object.values(ALL_ORDERS || {}).filter(Boolean);
   const activeOrders = orderList.filter(o => {
     const st = String(o.status || "").toUpperCase();
-    return st === "ANTRIAN" || st === "DIPROSES" || st === "DIANTAR" || st === "SIAP_AMBIL";
+    return st === "ANTRIAN" || st === "DIPROSES" || st === "DIANTAR" || st === "SIAP_AMBIL" || st === "BARU";
   });
   const processing = activeOrders.find(o => String(o.status || "").toUpperCase() === "DIPROSES") || activeOrders[0];
   document.getElementById("lblActiveQueue").textContent = processing ? (processing.queueNumber || processing.webOrderId) : "-";
@@ -980,10 +993,10 @@ function renderLiveOrdersBoard() {
     .map(([key, val]) => ({ ...(val || {}), _key: key }))
     .filter(o => o && (o.webOrderId || o._key))
     .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
-    .slice(0, 12);
+    .slice(0, 15);
 
   if (list.length === 0) {
-    feed.innerHTML = `<div style="font-size:12px; color:#64748b; padding:4px 0;">Belum ada pesanan masuk hari ini.</div>`;
+    feed.innerHTML = `<div style="font-size:12px; color:#64748b; padding:4px 0;">Belum ada pesanan di Firebase.</div>`;
     return;
   }
 
@@ -1044,11 +1057,19 @@ function renderFlashSaleBanner() {
     return;
   }
   banner.style.display = "block";
+
+  const mainFsDeadline = parseDeadlineMs(fsProducts[0], "FS");
+  const bannerTimerEl = document.getElementById("bannerFsTimer");
+  bannerTimerEl.setAttribute("data-fs-deadline", String(mainFsDeadline));
+  bannerTimerEl.setAttribute("data-prefix", "Sisa");
+  bannerTimerEl.textContent = formatCountdownText(mainFsDeadline, "Sisa");
+
   list.innerHTML = "";
   fsProducts.forEach(p => {
     const minPrice = getEffectiveMinPrice(p);
     const orig = Number(p.originalPrice || 0);
     const discPct = orig > minPrice ? Math.round(((orig - minPrice) / orig) * 100) : 0;
+    const itemDeadline = parseDeadlineMs(p, "FS");
 
     const card = document.createElement("div");
     card.className = "fs-card";
@@ -1059,7 +1080,7 @@ function renderFlashSaleBanner() {
       </div>
       <div class="fs-card-body">
         <div class="fs-name">${p.name}</div>
-        <div style="font-size:10px; color:#64748b; margin-bottom:2px;">Terjual ${p.soldCount || 0}</div>
+        <div class="fs-mini-timer" data-fs-deadline="${itemDeadline}" data-prefix="Sisa">${formatCountdownText(itemDeadline, "Sisa")}</div>
         ${orig > minPrice ? `<div class="prod-strike">${formatRp(orig)}</div>` : ""}
         <div class="fs-price">${formatRp(minPrice)}</div>
         <button class="fs-btn">Ambil FS</button>
@@ -1136,7 +1157,8 @@ function renderCatalog() {
     const isPo = Boolean(p.isPreOrder);
     const isFs = Boolean(p.isFlashSale);
     const outOfStock = !isPo && stock <= 0;
-    const poDeadlineMs = isPo ? parsePoDeadlineMs(p) : 0;
+    const poDeadlineMs = isPo ? parseDeadlineMs(p, "PO") : 0;
+    const fsDeadlineMs = isFs ? parseDeadlineMs(p, "FS") : 0;
 
     const priceLabel = maxPrice > minPrice
       ? `${formatRp(minPrice)} - ${formatRp(maxPrice)}`
@@ -1162,10 +1184,16 @@ function renderCatalog() {
       <div class="card-body">
         <div class="prod-cat">${(p.category || "UMUM").toUpperCase()} • Terjual ${p.soldCount || 0}</div>
         <h3 class="prod-name">${p.name}</h3>
+        ${isFs ? `
+          <div class="fs-timer-box">
+            <div>Promo Flash Sale</div>
+            <span class="fs-countdown-pill" data-fs-deadline="${fsDeadlineMs}" data-prefix="Sisa">${formatCountdownText(fsDeadlineMs, "Sisa")}</span>
+          </div>
+        ` : ""}
         ${isPo ? `
           <div class="po-timer-box">
-            <div>${p.preOrderNote || "Produk Pre-Order"}</div>
-            ${poDeadlineMs > 0 ? `<span class="po-countdown-pill" data-po-deadline="${poDeadlineMs}">${formatCountdown(poDeadlineMs)}</span>` : ""}
+            <div>${p.preOrderNote || "Sistem Pre-Order"}</div>
+            <span class="po-countdown-pill" data-po-deadline="${poDeadlineMs}">${formatCountdownText(poDeadlineMs, "Tutup PO")}</span>
           </div>
         ` : ""}
         ${origPrice > minPrice ? `<div class="prod-strike">${formatRp(origPrice)}</div>` : ""}
@@ -1174,25 +1202,42 @@ function renderCatalog() {
           <button class="btn-order ${isPo ? "btn-po" : ""}" ${outOfStock ? "disabled" : ""}>
             ${outOfStock ? "Habis" : (isPo ? "Pre-Order" : "Pesan")}
           </button>
-          <button class="btn-share" title="Bagikan Produk">Share</button>
+          <button type="button" class="btn-share" title="Bagikan Produk">Share</button>
         </div>
       </div>
     `;
     card.querySelector(".btn-order").onclick = () => openOrderModal(p);
-    card.querySelector(".btn-share").onclick = () => shareProduct(p);
+    card.querySelector(".btn-share").onclick = (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      shareProduct(p);
+    };
     grid.appendChild(card);
   });
 }
 
 function shareProduct(prod) {
   const baseUrl = window.location.origin + window.location.pathname;
-  const shareUrl = `${baseUrl}?produk=${encodeURIComponent(prod.code || "")}`;
+  const queryPart = prod.code ? `?produk=${encodeURIComponent(prod.code)}` : `?nama=${encodeURIComponent(prod.name || "")}`;
+  const shareUrl = `${baseUrl}${queryPart}`;
   const shareText = `${prod.name} — ${formatRp(getEffectiveMinPrice(prod))}\nPesan di ${STORE_CFG.name || "DS STORE"}:\n${shareUrl}`;
+
   if (navigator.share) {
-    navigator.share({ title: prod.name, text: shareText, url: shareUrl }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(shareText);
-    alert("Link produk disalin ke clipboard!");
+    navigator.share({ title: prod.name || "DS STORE", text: shareText, url: shareUrl })
+      .then(() => showToast("Link produk dibagikan"))
+      .catch(() => copyTextFallback(shareText));
+  } else {
+    copyTextFallback(shareText);
+  }
+}
+
+function copyTextFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast("Link produk disalin ke clipboard"))
+      .catch(() => prompt("Salin link produk berikut:", text));
+  } else {
+    prompt("Salin link produk berikut:", text);
   }
 }
 
@@ -1203,12 +1248,12 @@ function openOrderModal(prod) {
 
   const poWrap = document.getElementById("modalPoBadgeWrap");
   if (prod.isPreOrder) {
-    const dl = parsePoDeadlineMs(prod);
+    const dl = parseDeadlineMs(prod, "PO");
     poWrap.style.display = "block";
     poWrap.innerHTML = `
       <div class="po-timer-box" style="margin-bottom:0;">
         <div>${prod.preOrderNote || "Produk Pre-Order"}</div>
-        ${dl > 0 ? `<span class="po-countdown-pill" data-po-deadline="${dl}">${formatCountdown(dl)}</span>` : ""}
+        <span class="po-countdown-pill" data-po-deadline="${dl}">${formatCountdownText(dl, "Tutup PO")}</span>
       </div>
     `;
   } else {
@@ -1385,7 +1430,7 @@ async function submitCheckout() {
   } catch (err) {
     btn.disabled = false;
     btn.textContent = "Pesan via WhatsApp";
-    alert("Gagal terhubung ke server Firebase. Periksa koneksi internet Anda lalu coba lagi.");
+    alert("Gagal menyimpan pesanan ke Firebase. Periksa koneksi internet Anda lalu coba lagi.");
     return;
   }
 
@@ -1395,8 +1440,10 @@ async function submitCheckout() {
   localStorage.setItem("ds_last_order_id", orderId);
   document.getElementById("inpQuickTrack").value = orderId;
   ALL_ORDERS[orderId] = payload;
+  lastOrderSnapshotHash = JSON.stringify(ALL_ORDERS);
   renderHeaderAndQueue();
   renderLiveOrdersBoard();
+  showToast(`Pesanan #${orderId} tercatat di Firebase`);
 
   const adminWa = String(STORE_CFG.whatsapp || STORE_CFG.adminWhatsapp || "6285881613647").replace(/[^0-9]/g, "");
   const waMsg = [
@@ -1469,7 +1516,8 @@ async function performTrackOrder() {
   }
 }
 
-initApp();
+syncAllFromFirebase(false);
+setInterval(() => syncAllFromFirebase(false), LIVE_POLL_MS);
 </script>
 </body>
 </html>
