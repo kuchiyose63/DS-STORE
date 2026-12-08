@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796607014539,
+  "updatedAt": 1796701308229,
   "store": {
     "name": "DS STORE",
     "tagline": "Online Shop Pilihan & Kebutuhan Harian",
@@ -13,9 +13,9 @@
     "maxDeliveryKm": 15,
     "storeOpen": true,
     "openHour": "08:00",
-    "closeHour": "03:47",
+    "closeHour": "21:00",
     "closedMessage": "Toko sedang tutup. Pesanan tetap diterima dan akan diproses saat jam buka.",
-    "courierOnline": false,
+    "courierOnline": true,
     "courierOfflineMsg": "Kurir sedang offline\/sibuk ya Kak, langsung ke toko ya",
     "bankInfo": "",
     "qrisImage": "",
@@ -24,65 +24,13 @@
   },
   "products": [
     {
-      "code": "SBMC-BI170",
-      "name": "BIORE BODY FOAM",
-      "category": "Umum",
-      "price": 10000,
-      "costPrice": 9000,
-      "unit": "pcs",
-      "stock": 10,
-      "variants": [
-        {
-          "name": "Standar",
-          "price": 10000,
-          "stock": -1
-        }
-      ],
-      "image": "images\/sbmc-bi170_40239.jpg",
-      "description": "BIORE BODY FOAM 170ml",
-      "originalPrice": 11200,
-      "isFlashSale": false,
-      "isPreOrder": false,
-      "preOrderNote": "",
-      "poDeadline": "",
-      "poMaxQuota": 0,
-      "pickupOnly": false,
-      "soldCount": 53
-    },
-    {
-      "code": "PAGI-CU70",
-      "name": "CLOSEUP PASTA GIGI GEL",
-      "category": "Umum",
-      "price": 8500,
-      "costPrice": 8000,
-      "unit": "pcs",
-      "stock": 10,
-      "variants": [
-        {
-          "name": "Standar",
-          "price": 8500,
-          "stock": -1
-        }
-      ],
-      "image": "images\/pagi-cu70_8473.jpg",
-      "description": "CLOSEUP PASTA GIGI GEL 70g",
-      "originalPrice": 0,
-      "isFlashSale": true,
-      "isPreOrder": false,
-      "preOrderNote": "",
-      "poDeadline": "",
-      "poMaxQuota": 0,
-      "pickupOnly": false,
-      "soldCount": 30
-    },
-    {
       "code": "CILO-1K",
       "name": "CILOK",
       "category": "Jajanan",
       "price": 10000,
       "costPrice": 10000,
       "unit": "pcs",
-      "stock": 39,
+      "stock": 40,
       "variants": [
         {
           "name": "Standar",
@@ -93,13 +41,13 @@
       "image": "images\/cilo-1k_163.jpg",
       "description": "Cilok Bumbu Kacang",
       "originalPrice": 12000,
-      "isFlashSale": false,
+      "isFlashSale": true,
       "isPreOrder": false,
       "preOrderNote": "1 hari",
       "poDeadline": "",
       "poMaxQuota": 0,
       "pickupOnly": false,
-      "soldCount": 40
+      "soldCount": 39
     },
     {
       "code": "KOPI-R250",
@@ -131,11 +79,11 @@
       "originalPrice": 34000,
       "isFlashSale": false,
       "isPreOrder": true,
-      "preOrderNote": "2",
+      "preOrderNote": "",
       "poDeadline": "",
-      "poMaxQuota": 15,
+      "poMaxQuota": 0,
       "pickupOnly": false,
-      "soldCount": 56
+      "soldCount": 47
     }
   ]
 }
