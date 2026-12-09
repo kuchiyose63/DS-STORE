@@ -229,15 +229,39 @@
       gap: 6px;
       margin-bottom: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
-    .track-input {
+    .track-input-wrap {
+      position: relative;
       flex: 1 1 160px;
       min-width: 0;
-      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+    }
+    .track-input {
+      width: 100%;
+      padding: 8px 30px 8px 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 12.5px;
       background: #f8fafc;
+      -webkit-text-security: disc;
+    }
+    .btn-clear-wa {
+      position: absolute;
+      right: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .track-date-input {
       flex: 0 0 auto;
@@ -747,7 +771,10 @@
         <span class="live-clock-badge" id="lblOrderSyncTime">Live --:--:--</span>
       </div>
       <div class="track-bar">
-        <input type="password" inputmode="numeric" id="inpQuickTrackWa" class="track-input" placeholder="No. WhatsApp Anda (•••)" autocomplete="off" />
+        <div class="track-input-wrap">
+          <input type="tel" inputmode="numeric" id="inpQuickTrackWa" class="track-input" placeholder="No. WhatsApp Anda (•••)" autocomplete="off" />
+          <button type="button" class="btn-clear-wa" title="Hapus & Reset" onclick="clearTrackInput()">✕</button>
+        </div>
         <input type="date" id="inpQuickTrackDate" class="track-date-input" title="Tanggal Pesanan" />
         <button class="btn-track" onclick="quickTrackOrder()">Lacak</button>
       </div>
@@ -898,7 +925,7 @@
 
 <script>
 const FIREBASE_DB_URL = "https://dsstorev3-default-rtdb.asia-southeast1.firebasedatabase.app";
-const GAS_BACKEND_URL = "https://script.google.com/macros/s/AKfycbyY4mdLFgHUKzjpxgtYNY1huU-1L3zIIN4jHgOKEXgso5USg7gqazCsB3yxiD_2bXA/exec";
+const GAS_BACKEND_URL = "https://script.google.com/macros/s/AKfycbxYcHMaI16u2orBlxp1w1h8bs0klnm05KzKinT1MfdWM8PXBPAvpH9eocH1svgFFPA/exec";
 const FETCH_TIMEOUT_MS = 8000;
 const LIVE_POLL_MS = 6000;
 
@@ -929,22 +956,39 @@ function getTodayDateLocal() {
   return `${y}-${m}-${d}`;
 }
 
-function getSavedTrackPhone() {
-  return String(localStorage.getItem("ds_last_track_wa") || "").replace(/[^0-9]/g, "");
+function getSessionTrackPhone() {
+  return String(sessionStorage.getItem("ds_session_track_wa") || "").replace(/[^0-9]/g, "");
 }
 
-function getSavedTrackDate() {
-  return String(localStorage.getItem("ds_last_track_date") || "").trim();
+function getSessionTrackDate() {
+  return String(sessionStorage.getItem("ds_session_track_date") || "").trim();
 }
 
-function setSavedTrackFilter(phoneDigits, dateStr) {
+function setSessionTrackFilter(phoneDigits, dateStr) {
   const cleanPhone = String(phoneDigits || "").replace(/[^0-9]/g, "");
   if (cleanPhone) {
-    localStorage.setItem("ds_last_track_wa", cleanPhone);
+    sessionStorage.setItem("ds_session_track_wa", cleanPhone);
+  } else {
+    sessionStorage.removeItem("ds_session_track_wa");
   }
   if (dateStr) {
-    localStorage.setItem("ds_last_track_date", dateStr);
+    sessionStorage.setItem("ds_session_track_date", dateStr);
   }
+}
+
+function clearTrackInput() {
+  localStorage.removeItem("ds_last_track_wa");
+  localStorage.removeItem("ds_last_track_date");
+  sessionStorage.removeItem("ds_session_track_wa");
+  sessionStorage.removeItem("ds_session_track_date");
+  MY_ACTIVE_ORDERS = [];
+  lastOrderSnapshotHash = "";
+  const waEl = document.getElementById("inpQuickTrackWa");
+  if (waEl) {
+    waEl.value = "";
+    waEl.focus();
+  }
+  renderMyOrderBoard();
 }
 
 function showToast(msg) {
@@ -1285,24 +1329,39 @@ function tickAllCountdowns() {
 updateLiveClockLabel();
 setInterval(tickAllCountdowns, 1000);
 
+function isFinalOrderItem(o) {
+  if (!o) return false;
+  if (o.isFinal === true) return true;
+  const st = String(o.displayStatus || o.status || "").trim().toUpperCase();
+  return st.includes("LUNAS") || st.includes("SELESAI") || st.includes("BATAL") || st.includes("ARSIP");
+}
+
+function limitOrdersForDisplay(list) {
+  const arr = Array.isArray(list) ? list.filter(Boolean) : [];
+  if (arr.length === 0) return [];
+  const active = arr.filter(o => !isFinalOrderItem(o));
+  return active.length > 0 ? active : [arr[0]];
+}
+
 async function fetchOrdersByPhoneAndDate(phoneDigits, dateStr) {
   if (!phoneDigits || phoneDigits.length < 9) return [];
   const query = new URLSearchParams({ phone: phoneDigits });
   if (dateStr) query.set("date", dateStr);
   const res = await fetchJson(`${GAS_BACKEND_URL}?${query.toString()}`);
-  return res && res.ok && Array.isArray(res.orders) ? res.orders : [];
+  const rawOrders = res && res.ok && Array.isArray(res.orders) ? res.orders : [];
+  return limitOrdersForDisplay(rawOrders);
 }
 
 async function syncAllFromFirebase(showErrorIfFailed = false) {
   try {
-    const savedWa = getSavedTrackPhone();
-    const savedDate = getSavedTrackDate() || getTodayDateLocal();
+    const sessionWa = getSessionTrackPhone();
+    const sessionDate = getSessionTrackDate() || getTodayDateLocal();
 
     const [storeNode, prodsNode, ordersList] = await Promise.all([
       fetchJson(`${FIREBASE_DB_URL}/store.json`),
       fetchJson(`${FIREBASE_DB_URL}/products.json`),
-      savedWa.length >= 9
-        ? fetchOrdersByPhoneAndDate(savedWa, savedDate).catch(() => [])
+      sessionWa.length >= 9
+        ? fetchOrdersByPhoneAndDate(sessionWa, sessionDate).catch(() => [])
         : Promise.resolve([])
     ]);
 
@@ -1311,7 +1370,7 @@ async function syncAllFromFirebase(showErrorIfFailed = false) {
     const nextProds = rawProds.filter(Boolean);
 
     const catHash = JSON.stringify({ s: nextStore, p: nextProds });
-    const ordHash = JSON.stringify({ w: savedWa, d: savedDate, o: ordersList });
+    const ordHash = JSON.stringify({ w: sessionWa, d: sessionDate, o: ordersList });
 
     STORE_CFG = nextStore;
     PRODUCTS = nextProds;
@@ -1334,13 +1393,15 @@ async function syncAllFromFirebase(showErrorIfFailed = false) {
 
     if (!initialLoaded) {
       initialLoaded = true;
+      localStorage.removeItem("ds_last_track_wa");
+      localStorage.removeItem("ds_last_track_date");
       const dateInput = document.getElementById("inpQuickTrackDate");
       if (dateInput && !dateInput.value) {
-        dateInput.value = savedDate;
+        dateInput.value = sessionDate;
       }
       const waInput = document.getElementById("inpQuickTrackWa");
-      if (waInput && savedWa) {
-        waInput.value = savedWa;
+      if (waInput && sessionWa) {
+        waInput.value = sessionWa;
       }
       const params = new URLSearchParams(window.location.search);
       const directCode = params.get("produk");
@@ -1388,9 +1449,9 @@ function renderHeaderNotice() {
 
 function renderMyOrderBoard() {
   const feed = document.getElementById("liveOrderFeed");
-  const savedWa = getSavedTrackPhone();
+  const sessionWa = getSessionTrackPhone();
 
-  if (!savedWa || !Array.isArray(MY_ACTIVE_ORDERS) || MY_ACTIVE_ORDERS.length === 0) {
+  if (!sessionWa || !Array.isArray(MY_ACTIVE_ORDERS) || MY_ACTIVE_ORDERS.length === 0) {
     feed.innerHTML = `
       <div style="font-size:12px; color:#64748b; padding:4px 0;">
         Masukkan No. WhatsApp dan tanggal pesanan Anda di atas untuk melacak status secara aman.
@@ -1905,11 +1966,11 @@ async function submitCheckout() {
   const publicPayload = result.publicOrder;
 
   closeOrderModal();
-  setSavedTrackFilter(cleanWaDigits, orderDate);
+  setSessionTrackFilter(cleanWaDigits, orderDate);
   document.getElementById("inpQuickTrackWa").value = cleanWaDigits;
   document.getElementById("inpQuickTrackDate").value = orderDate;
 
-  MY_ACTIVE_ORDERS = [publicPayload, ...MY_ACTIVE_ORDERS.filter(x => x.webOrderId !== orderId)];
+  MY_ACTIVE_ORDERS = limitOrdersForDisplay([publicPayload, ...MY_ACTIVE_ORDERS.filter(x => x.webOrderId !== orderId)]);
   lastOrderSnapshotHash = JSON.stringify({ w: cleanWaDigits, d: orderDate, o: MY_ACTIVE_ORDERS });
   renderMyOrderBoard();
   syncAllFromFirebase(false);
@@ -1964,17 +2025,18 @@ async function quickTrackOrder() {
       return;
     }
 
-    setSavedTrackFilter(rawWa, dateVal);
-    MY_ACTIVE_ORDERS = res.orders;
+    const displayOrders = limitOrdersForDisplay(res.orders);
+    setSessionTrackFilter(rawWa, dateVal);
+    MY_ACTIVE_ORDERS = displayOrders;
     lastOrderSnapshotHash = JSON.stringify({ w: rawWa, d: dateVal, o: MY_ACTIVE_ORDERS });
     renderMyOrderBoard();
-    showToast(`Ditemukan ${res.orders.length} pesanan`);
+    showToast(`Menampilkan ${displayOrders.length} pesanan`);
   } catch (err) {
     feed.innerHTML = `<div style="font-size:12px; color:#dc2626; padding:4px 0;">Gagal terhubung ke server pelacakan. Coba lagi.</div>`;
   }
 }
 
-document.getElementById("inpQuickTrackDate").value = getSavedTrackDate() || getTodayDateLocal();
+document.getElementById("inpQuickTrackDate").value = getTodayDateLocal();
 syncAllFromFirebase(false);
 setInterval(() => syncAllFromFirebase(false), LIVE_POLL_MS);
 </script>
