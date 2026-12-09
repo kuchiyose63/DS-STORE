@@ -885,6 +885,7 @@
 
 <script>
 const FIREBASE_DB_URL = "https://dsstorev3-default-rtdb.asia-southeast1.firebasedatabase.app";
+const GAS_BACKEND_URL = "https://script.google.com/macros/s/AKfycbzR-breOk3SgsZngKAMwKZLQMYH31CtojSEu79WcsNylmwwMupEw-HAAi9Afv0YO8co/exec";
 const FETCH_TIMEOUT_MS = 6000;
 const LIVE_POLL_MS = 5000;
 
@@ -1794,86 +1795,63 @@ async function submitCheckout() {
        (selectedBuyerLat !== null ? `https://maps.google.com/?q=${selectedBuyerLat},${selectedBuyerLng}` : "-"))
     : "-";
 
-  const orderId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
-  const queueNo = "Q-" + String(Math.floor(100 + Math.random() * 900));
-  const senderFull = `${buyerName} (${buyerWa})`;
   const notes = (document.getElementById("inpNotes").value || "-").trim() || "-";
   const paymentMethod = document.getElementById("inpPayment").value;
-  const nowTs = Date.now();
 
-  const privatePayload = {
-    webOrderId: orderId,
-    queueNumber: queueNo,
-    sender: senderFull,
+  const requestBody = {
     buyerName,
+    buyerWa,
     productCode: ACTIVE_PRODUCT.code,
-    productName: ACTIVE_PRODUCT.name,
     variant: calc.chosenVar.name,
     qty: calc.qty,
-    unit: ACTIVE_PRODUCT.unit || "pcs",
-    productSubtotal: calc.subtotal,
     shippingMethod: calc.shipMethod,
-    shippingFee: calc.shippingFee,
     distanceKm: isDelivery ? calc.km : 0,
     address,
     mapsUrl,
-    sellPrice: calc.total,
     paymentMethod,
-    notes,
-    status: "Antrean",
-    displayStatus: "Antrean",
-    cancelReason: "",
-    timestamp: nowTs
-  };
-
-  const publicPayload = {
-    webOrderId: orderId,
-    queueNumber: queueNo,
-    buyerName: getSafeDisplayBuyerName(buyerName),
-    productName: ACTIVE_PRODUCT.name,
-    variant: calc.chosenVar.name,
-    qty: calc.qty,
-    unit: ACTIVE_PRODUCT.unit || "pcs",
-    shippingMethod: calc.shipMethod,
-    sellPrice: calc.total,
-    status: "Antrean",
-    displayStatus: "Antrean",
-    cancelReason: "",
-    timestamp: nowTs
+    notes
   };
 
   const btn = document.getElementById("btnSubmitOrder");
   btn.disabled = true;
-  btn.textContent = "Mengirim ke Firebase...";
+  btn.textContent = "Memproses Pesanan...";
 
+  let result = null;
   try {
-    await Promise.all([
-      fetchJson(`${FIREBASE_DB_URL}/orders/${orderId}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(privatePayload)
-      }),
-      fetchJson(`${FIREBASE_DB_URL}/public_orders/${orderId}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(publicPayload)
-      })
-    ]);
+    const res = await fetch(GAS_BACKEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(requestBody)
+    });
+    result = await res.json();
   } catch (err) {
     btn.disabled = false;
     btn.textContent = "Kirim Pesanan";
-    alert("Gagal menyimpan pesanan ke Firebase. Periksa koneksi internet Anda lalu coba lagi.");
+    alert("Gagal terhubung ke server pesanan. Periksa koneksi internet Anda lalu coba lagi.");
     return;
   }
 
   btn.disabled = false;
   btn.textContent = "Kirim Pesanan";
+
+  if (!result || !result.ok) {
+    alert((result && result.message) || "Pesanan gagal diproses.");
+    syncAllFromFirebase(false);
+    return;
+  }
+
+  const orderId = result.orderId;
+  const queueNo = result.queueNumber;
+  const finalTotal = Number(result.total ?? calc.total);
+  const publicPayload = result.publicOrder;
+
   closeOrderModal();
   setSavedMyOrderId(orderId);
   document.getElementById("inpQuickTrack").value = orderId;
   MY_ACTIVE_ORDER = publicPayload;
   lastOrderSnapshotHash = JSON.stringify({ id: orderId, o: MY_ACTIVE_ORDER });
   renderMyOrderBoard();
+  syncAllFromFirebase(false);
 
   const adminWa = String(STORE_CFG.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
   const waMsg = [
@@ -1886,7 +1864,7 @@ async function submitCheckout() {
     isDelivery && mapsUrl !== "-" ? `Maps: ${mapsUrl}` : null,
     `Pembayaran: ${paymentMethod}`,
     `Catatan: ${notes}`,
-    `Total Bayar: *${formatRp(calc.total)}*`
+    `Total Bayar: *${formatRp(finalTotal)}*`
   ].filter(Boolean).join("\n");
 
   document.getElementById("btnOpenWaConfirm").href = `https://wa.me/${adminWa}?text=${encodeURIComponent(waMsg)}`;
@@ -1894,7 +1872,7 @@ async function submitCheckout() {
     <div style="margin-bottom:4px;">Kode Order: <b>#${orderId}</b> (${queueNo})</div>
     <div style="margin-bottom:4px;">Produk: <b>${ACTIVE_PRODUCT.name} (${calc.chosenVar.name}) × ${calc.qty}</b></div>
     <div style="margin-bottom:4px;">Pengiriman: <b>${calc.shipMethod}${isDelivery ? ` (${calc.km.toFixed(1)} km)` : ""}</b></div>
-    <div style="font-size:15px; color:#0f766e; margin-top:6px;">Total Bayar: <b>${formatRp(calc.total)}</b></div>
+    <div style="font-size:15px; color:#0f766e; margin-top:6px;">Total Bayar: <b>${formatRp(finalTotal)}</b></div>
     <div style="font-size:11.5px; color:#475569; margin-top:6px;">Simpan kode order Anda untuk melacak status pesanan di halaman ini.</div>
   `;
   document.getElementById("successModal").style.display = "flex";
