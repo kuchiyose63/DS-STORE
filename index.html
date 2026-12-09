@@ -918,7 +918,10 @@
       </div>
       <div id="trackResult" class="summary-box" style="margin-top:4px;"></div>
       <div class="modal-actions">
-        <button class="btn-cancel-modal" style="width:100%;" onclick="closeTrackModal()">Tutup</button>
+        <button class="btn-cancel-modal" onclick="closeTrackModal()">Tutup</button>
+        <a id="btnTrackHubAdmin" href="#" target="_blank" rel="noopener" class="btn-submit-wa" style="text-align:center; text-decoration:none; display:inline-block;">
+          Hubungi Admin
+        </a>
       </div>
     </div>
   </div>
@@ -1428,7 +1431,10 @@ function renderHeaderNotice() {
   const logoBox = document.getElementById("hdrLogoBox");
   logoBox.innerHTML = `<img src="${logoSrc}" alt="${storeName}" onerror="if(this.src.indexOf('images/logo.jpg')===-1){this.src='images/logo.jpg';}else{this.parentElement.textContent='DS';}">`;
 
-  const isOpen = STORE_CFG.effectivelyOpen !== false && STORE_CFG.storeOpen !== false;
+  // Sakelar Status Toko Buka dari APK Admin langsung override jam buka/tutup
+  const isOpen = typeof STORE_CFG.storeOpen === "boolean"
+    ? STORE_CFG.storeOpen
+    : STORE_CFG.effectivelyOpen !== false;
   const openH = STORE_CFG.openHour || "08:00";
   const closeH = STORE_CFG.closeHour || "21:00";
   const pill = document.getElementById("hdrStatusPill");
@@ -1494,6 +1500,7 @@ function renderMyOrderBoard() {
 
 function showOrderDetailModal(orderData) {
   const safeSender = getSafeDisplayBuyerName(orderData.buyerName || orderData.sender || "-");
+  const statusLabel = orderData.displayStatus || orderData.status || "-";
   const box = document.getElementById("trackResult");
   box.innerHTML = `
     <div>Kode Order: <b>#${orderData.webOrderId || "-"}</b> (${orderData.queueNumber || "-"})</div>
@@ -1503,10 +1510,29 @@ function showOrderDetailModal(orderData) {
     <div>Pengiriman: <b>${orderData.shippingMethod || "-"}</b></div>
     <div>Total: <b>${formatRp(orderData.sellPrice)}</b></div>
     <div style="margin-top:6px; font-size:14px; color:#0f766e;">
-      Status Terkini: <b>${orderData.displayStatus || orderData.status}</b>
+      Status Terkini: <b>${statusLabel}</b>
     </div>
     ${orderData.cancelReason ? `<div style="color:#dc2626; margin-top:4px;">Alasan Batal: ${orderData.cancelReason}</div>` : ""}
   `;
+
+  const btnHubAdmin = document.getElementById("btnTrackHubAdmin");
+  if (btnHubAdmin) {
+    const rawAdminWa = String(STORE_CFG.whatsapp || "6285881613647").replace(/[^0-9]/g, "");
+    const adminWa = rawAdminWa.startsWith("0") ? "62" + rawAdminWa.slice(1) : (rawAdminWa || "6285881613647");
+    const waText = [
+      `Halo Admin *${STORE_CFG.name || "DS STORE"}*, saya ingin menanyakan status pesanan saya:`,
+      `Kode Order: *#${orderData.webOrderId || "-"}* (${orderData.queueNumber || "-"})`,
+      `Pemesan: *${safeSender}*`,
+      `Tanggal: ${orderData.orderDate || "-"}`,
+      `Produk: *${orderData.productName || "-"}* (${orderData.variant || "Standar"}) x${orderData.qty || 1}`,
+      `Pengiriman: ${orderData.shippingMethod || "-"}`,
+      `Total: *${formatRp(orderData.sellPrice)}*`,
+      `Status Terkini: *${statusLabel}*`,
+      orderData.cancelReason ? `Alasan Batal: ${orderData.cancelReason}` : null
+    ].filter(Boolean).join("\n");
+    btnHubAdmin.href = `https://wa.me/${adminWa}?text=${encodeURIComponent(waText)}`;
+  }
+
   document.getElementById("trackModal").style.display = "flex";
 }
 
